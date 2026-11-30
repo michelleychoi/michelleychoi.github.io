@@ -16,7 +16,7 @@ addProject({
     "A redesign proposal for the Cornell MakerHub in Beebe Hall: a wordmark, a moodboard, and AI mockups of a space where students collaborate, connect, and create.",
   // heroVideo: loops (muted) at the top of the project page instead of the cover image
   heroVideo: { src: "assets/digital/makerhub/playthrough.mp4?v=202611160351", poster: "assets/digital/makerhub/playthrough-poster.jpg?v=202611160351", ratio: "16/9", alt: "Walkthrough of the MakerHub redesign" },
-  cover: { src: "assets/digital/makerhub/cover-card.jpg", ratio: "16/10", alt: "Red CU MakerHub Beebe Hall title slide" },
+  cover: { src: "assets/digital/makerhub/cover-card-dusk.jpg", ratio: "16/10", alt: "MakerHub courtyard at dusk, string lights over the terrace" }, // was cover-card.jpg (red title slide),
 
   sections: [
     { group: "The Brief", type: "brief", heading: "Project Brief", items: [
