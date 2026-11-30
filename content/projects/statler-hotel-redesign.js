@@ -13,8 +13,9 @@ addProject({
   // blurb: short line on the Digital/Physical overview cards (summary shows on the project page)
   blurb: "Social Threshold: turning the Statler Hotel's underused Regent Lounge into a warm social anchor.",
   summaryLabel: "Context",
+  summaryExtend: 140, // px past the title's right edge (bob wanted it a little wider)
   summary:
-    "As part of a collaborative design project, I was tasked with reimagining the Statler Hotel's Regent Lounge, an underused space with an easy-to-miss entrance, into a warm social hub that guests can find and actually use. This project provided me an opportunity to apply our skills in a real-world setting and contribute to my community through thoughtful design.",
+    "As part of a collaborative design project, I was tasked with reimagining the Statler Hotel's Regent Lounge into a warm social hub that guests can find and actually use.",
   cover: { src: "assets/digital/statler/cover.jpg", ratio: "16/10", alt: "Rendered lounge with leather chairs and a wood-slat café counter" },
 
   // brief sits beside a smaller cover photo at the top (bob, 2026-11-23)
@@ -52,7 +53,11 @@ addProject({
         { src: "assets/digital/statler/model-bar.jpg", ratio: "1510/754", caption: "Frame B: counter extends into the kitchen, a basic draft of the bar and seating extension" }
       ]},
       { type: "text", heading: "First Ideas",
-        body: "My first concept pushed the bar out to the lounge's front line, so guests would see it the moment they walked in. I cleared out the wall and put in a partition, which keeps the spaces separate but opens up the entrance to the open seating. I also spaced that seating out more (Frame A). The bar wraps around the corner to meet the partition (in the back of Frame A), then extends into the back room as kitchen counter space for small eats or extra bar space, with draft seating behind it (Frame B)." }
+        body: "My first concept pushed the bar out to the lounge's front line, so guests would see it the moment they walked in.",
+        points: [
+          { lead: "I cleared out the wall and put in a partition,", text: "which keeps the spaces separate but opens up the entrance to the open seating. I also spaced that seating out more (Frame A)." },
+          { lead: "The bar wraps around the corner to meet the partition", text: "(in the back of Frame A), then extends into the back room as kitchen counter space for small eats or extra bar space, with draft seating behind it (Frame B)." }
+        ] }
     ]},
     { group: "Early Concept", type: "video", heading: "The Flythrough of the Early Concepts",
       src: "assets/digital/statler/flythrough.mp4", poster: "assets/digital/statler/flythrough-poster.jpg", scrollPlay: true, rate: 1.25 }, // plays from the start when scrolled to, a bit faster
