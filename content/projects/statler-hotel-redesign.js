@@ -27,7 +27,7 @@ addProject({
   sections: [
 
     // 01 the existing lounge: bob's pain points beside the flip plan, then real photos of the space (rework, 2026-11-30)
-    { group: "The Original Space", type: "rows", heading: "The Floorplan", items: [
+    { group: "The Original Space", type: "rows", items: [ // no heading above Pain Points (bob, 2026-11-30)
       { label: "Before", title: "Pain Points", points: [
         "Cramped bar with little seating, overwhelmed on alumni weekends",
         "An underwhelming, hard-to-notice grand staircase",
@@ -93,7 +93,7 @@ addProject({
       { src: "assets/digital/statler/bar-clean.jpg", ratio: "1152/639", caption: "Final: the wraparound bar" },
       { src: "assets/digital/statler/lobby-stairs-3.jpg", ratio: "1152/639", caption: "Today" },
       { src: "assets/digital/statler/model-stairs.jpg", ratio: "1152/639", caption: "First concept" },
-      { src: "assets/digital/statler/staircase-v2.jpg", ratio: "1152/639", caption: "Final: the grand stair" }
+      { src: "assets/digital/statler/staircase-v2.jpg", ratio: "1152/639", caption: "Final: the grand stair (AI mockup)" } // café + bar finals are Enscape renders; this one is AI (bob, 2026-11-30)
     ]},
 
     { group: "Detailed to Scale", type: "screens", wide: true, heading: "Millwork & Stair", items: [
