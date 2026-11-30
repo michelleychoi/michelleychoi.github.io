@@ -33,7 +33,7 @@
     const ph = (c, f) => `<div class="gfi-ph ${c}"><img src="${GFI}screen-${f}.png" alt="" loading="lazy"></div>`;
     return `<div class="gfi-cover" role="img" aria-label="${esc(img.alt || "Go For It cover")}">
       <div class="gfi-t"><b>Go For It.</b><i>Gamify the Mundane Challenge</i></div>
-      ${ph("l", "countdown")}${ph("m", "task")}${ph("r", "leaderboard")}</div>`;
+      ${ph("l", "countdown")}${ph("m", "task-centered")}${ph("r", "leaderboard")}</div>`;
   }
   function media(img, label) {
     if (img && img.live) return `<div class="media" style="aspect-ratio:16/10">${liveCover(img)}</div>`;
