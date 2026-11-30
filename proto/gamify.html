@@ -170,6 +170,8 @@ canvas.g{display:block}
 .rate{margin-top:10px;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
 .rate span{height:34px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:13px}
 .rate span.f{background:var(--name);border-color:var(--name);color:#fff}
+/* softer camera island (2026-11-30) */
+.island{background:rgba(0,0,0,.45)}
 </style></head><body>
 
 </head><body>
@@ -422,9 +424,18 @@ function fit(){const k=Math.min(innerWidth/410,innerHeight/904);stage.style.tran
 addEventListener('resize',fit);fit();
 
 // lock-screen glyph scatter
-(function(){const c=$('#lockfield');c.width=780;c.height=1688;c.style.width='390px';c.style.height='844px';const g=c.getContext('2d');g.scale(2,2);
+/* lock screen: circles in the same spots as the original glyph field (same seed + layout), each drifting slowly around its spot */
+(function(){const c=$('#lockfield');const W=390,H=844;c.width=W*2;c.height=H*2;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');g.scale(2,2);
  let a=11;const R=()=>{a=(a*16807)%2147483647;return a/2147483647};
- for(let y=10;y<844;y+=26)for(let x=10;x<390;x+=26){const k=R();const e=Math.min(x,390-x)/195;if(k>0.75-e*0.6)continue;g.save();g.translate(x+R()*8,y+R()*8);Glyphs.draw(g,5+R()*5,Math.floor(R()*1e6),['#fff'],'#fff');g.restore();}})();
+ const dots=[];
+ for(let y=10;y<844;y+=26)for(let x=10;x<390;x+=26){const k=R();const e=Math.min(x,390-x)/195;if(k>0.75-e*0.6)continue;const px=x+R()*8,py=y+R()*8,s=5+R()*5,sd=R();
+  dots.push({x:px,y:py,r:1.2+Math.pow(sd,2)*5.3+(s-5)*.25,ax:2+sd*4,ay:3+((sd*7)%1)*5,kx:1+((sd*13)%1<.5?0:1),ky:1+((sd*29)%1<.5?0:1),px:sd*40,py:sd*90})}
+ const T=24000,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function draw(now){const t=(window.__lockT!=null?window.__lockT:now)/T*6.283;g.clearRect(0,0,W,H);g.fillStyle='#fff';
+  for(const d of dots){g.beginPath();g.arc(d.x+d.ax*Math.sin(t*d.kx+d.px),d.y+d.ay*Math.cos(t*d.ky+d.py),d.r,0,6.283);g.fill()}
+  if(!still&&window.__lockT==null)requestAnimationFrame(draw)}
+ window.__lockDraw=draw;requestAnimationFrame(draw)})();
+
 
 // ---------- data ----------
 const CARDS=[
