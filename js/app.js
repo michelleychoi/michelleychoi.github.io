@@ -519,6 +519,8 @@
         // wide: text starts closer to the heading and runs further right
         // points: optional bullets under the body, each { lead (bold), text } (Statler First Ideas, 2026-11-30)
         if (s.points) return `<div class="s-text${s.wide ? " wide" : ""}"><h2>${esc(s.heading || "")}</h2><div class="s-text-body">${s.body ? `<p>${txt(s.body)}</p>` : ""}<ul class="s-pts">${s.points.map((pt) => `<li>${pt.lead ? `<b>${esc(pt.lead)}</b> ` : ""}${esc(pt.text || "")}</li>`).join("")}</ul></div></div>`;
+        // body may be an array of paragraphs (Statler reflection, 2026-11-30)
+        if (Array.isArray(s.body)) return `<div class="s-text${s.wide ? " wide" : ""}"><h2>${esc(s.heading || "")}</h2><div class="s-text-body">${s.body.map((b) => `<p>${txt(b)}</p>`).join("")}</div></div>`;
         return `<div class="s-text${s.wide ? " wide" : ""}"><h2>${esc(s.heading || "")}</h2><p>${txt(s.body)}</p></div>`;
       case "image": {
         const fig = `<figure${s.maxWidth ? ` style="max-width:${esc(s.maxWidth)}${s.center ? ";margin-inline:auto;text-align:center" : ""}"` : ""}>${media(s, s.caption)}${s.caption ? `<figcaption class="mono">${esc(s.caption)}</figcaption>` : ""}</figure>`;

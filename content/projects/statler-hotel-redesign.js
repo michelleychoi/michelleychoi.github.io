@@ -131,7 +131,8 @@ addProject({
       { type: "image",
         src: "assets/digital/statler/final-board.jpg", ratio: "3/4", caption: "The full board as presented" },
       { type: "text", heading: "Presenting to Statler Management",
-        body: "Presenting this redesign to Statler management meant explaining every move in terms they care about: where guests get lost, where staff get stuck, and why the bar runs out of room on alumni weekends. Walking them through the before and after plans taught me to lead with the problem and let the floorplan prove the fix. Next time, I'd test the guest path in person, timing how long a first-time visitor takes to find the lounge before and after." }
+        body: ["Presenting this redesign to Statler management meant explaining every move in terms they care about: where guests get lost, where staff get stuck, and why the bar runs out of room on alumni weekends. Walking them through the before and after plans taught me to lead with the problem and let the floorplan prove the fix. Next time, I'd test the guest path in person, timing how long a first-time visitor takes to find the lounge before and after.",
+          "If I took it further, I'd pull the bar off the wall into a standalone island in the center of the room, so the windows stay open and every seat gets the view."] }
     ]}
   ]
 });
