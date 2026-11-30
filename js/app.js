@@ -498,7 +498,7 @@
         return `<div class="pair"${s.cols ? ` style="--pair-cols:${s.cols.split(" ").map((r) => { const [w, h] = r.split("/").map(Number); return (w / (h || 1)).toFixed(3) + "fr"; }).join(" ")}"` : ""}>${s.items.map((it) => `<div>${section(it)}</div>`).join("")}</div>`;
       case "gallery":
         return `<div class="s-block">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}
-          <div class="gallery ${s.justify ? "just" : "c" + (s.columns === 3 ? 3 : 2)}">${s.images.map((im) =>
+          <div class="gallery ${s.justify ? "just" : "c" + (s.columns === 3 ? 3 : s.columns === 1 ? 1 : 2)}">${s.images.map((im) =>
             `<figure${s.justify ? ` style="flex:${(([a, b]) => (+a / (+b || 1)) || 1)(String(im.ratio || "1").split("/"))} 1 0"` : ""}>${media(im, im.caption)}${im.caption ? `<figcaption class="mono">${esc(im.caption)}</figcaption>` : ""}</figure>`).join("")}</div></div>`;
       case "stats":
         return `<div class="stats">${s.items.map((i) => `<div class="stat"><span class="mono muted">${esc(i.label)}</span><b>${esc(i.value)}</b></div>`).join("")}</div>`;
@@ -600,7 +600,8 @@
       }
       case "video":
         return s.src
-          ? `<figure><video src="${esc(s.src)}" controls playsinline style="width:100%"></video>${s.caption ? `<figcaption class="mono">${esc(s.caption)}</figcaption>` : ""}</figure>`
+          // heading/intro optional; poster shows before play (Statler flythrough, 2026-11-30)
+          ? `${s.heading ? `<div class="s-block"><h2>${esc(s.heading)}</h2>${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}` : ""}<figure><video src="${esc(s.src)}"${s.poster ? ` poster="${esc(s.poster)}"` : ""} controls playsinline preload="metadata" style="width:100%;display:block"></video>${s.caption ? `<figcaption class="mono">${esc(s.caption)}</figcaption>` : ""}</figure>${s.heading ? "</div>" : ""}`
           : ph("", s.ratio || "16/9", "Video");
       default: return "";
     }

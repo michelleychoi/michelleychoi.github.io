@@ -23,9 +23,8 @@ addProject({
 
   sections: [
 
-    // before/after plans in one section: text on the left, plans stacked on the right ("rows" type, 2026-11-23)
-    { group: "The Spaces", type: "rows", heading: "The Floorplan", items: [
-      // pain points beside the clean plan; clicking the plan flips it to bob's hand-annotated version
+    // 01 the existing lounge: bob's pain points beside the flip plan, then real photos of the space (rework, 2026-11-30)
+    { group: "The Original Space", type: "rows", heading: "The Floorplan", items: [
       { label: "Before", title: "Pain Points", points: [
         "Cramped bar with little seating, overwhelmed on alumni weekends",
         "An underwhelming, hard-to-notice grand staircase",
@@ -36,26 +35,61 @@ addProject({
       ],
         src: "assets/digital/statler/floorplan-before-clean.jpg?v=202611230810", ratio: "1414/980", caption: "The original layout and how guests moved through it",
         back: { src: "assets/digital/statler/floorplan-before.jpg?v=202611230810", ratio: "1414/980", alt: "The original layout with my handwritten notes" },
-        flipLabel: "Original floorplan. Press to flip to my annotated notes.", flipHint: "↻ Click the plan to see my notes", flipBackHint: "↻ Click to flip back" },
+        flipLabel: "Original floorplan. Press to flip to my annotated notes.", flipHint: "↻ Click the plan to see my notes", flipBackHint: "↻ Click to flip back" }
+    ]},
+    { group: "The Original Space", type: "gallery", heading: "The Lounge Today", columns: 2, justify: true, images: [
+      { src: "assets/digital/statler/lobby-photo-1.jpg", ratio: "600/400", caption: "The existing lobby lounge" },
+      { src: "assets/digital/statler/lobby-photo-2.jpg", ratio: "862/575", caption: "The existing window seating" }
+    ]},
+
+    // 02 progress: first ideas, white SketchUp model, flythrough
+    // SketchUp models stacked on the left, First Ideas beside them on the right (bob, 2026-11-30)
+    { group: "Early Concept", type: "pair", cols: "3/2 2/2", items: [
+      { type: "gallery", columns: 1, images: [
+        { src: "assets/digital/statler/model-lounge.jpg", ratio: "1587/830", caption: "SketchUp model: open seating area and entrance" },
+        { src: "assets/digital/statler/model-bar.jpg", ratio: "1510/754", caption: "SketchUp model: bar & kitchen" }
+      ]},
+      { type: "text", heading: "First Ideas",
+        body: "My first concept pushed the bar out to the lounge's front line, so guests would see it the moment they walked in. I also opened up the entrance to the open seating area to make it easier to notice." }
+    ]},
+    { group: "Early Concept", type: "video", heading: "The Flythrough of the Early Concepts",
+      src: "assets/digital/statler/flythrough.mp4", poster: "assets/digital/statler/flythrough-poster.jpg" },
+
+    // 03 the pivot after Statler's feedback
+    { group: "Statler's Feedback", type: "cols", heading: "What Statler Asked For",
+      intro: "Statler admins told me the lounge seating mostly gets ignored, so the plan changed in three ways.",
+      items: [
+        { title: "Cut the Lounge Seating", points: ["Minimize it, since guests rarely use it"] },
+        { title: "More Bar", points: ["A wraparound bar with seats on every side"] },
+        { title: "Add a Café", points: ["A café counter near the entrance"] }
+      ]},
+
+    // 04 final design: what changed + final plan, hi-res renders, before/after
+    { group: "The Final Design", type: "rows", heading: "Final Floorplan", items: [
       { label: "After", title: "What I Changed",
         points: [
           "Bigger wraparound bar with seats on every side, built for alumni-weekend crowds",
-          "Grand stair opened up as the room’s focal point, wooden slats increase view",
+          "Grand stair opened up as the room’s focal point",
           "Wall replaced with wooden slat partition to open up entrance and draw first timers inward",
-          "Separate staff route, so guests no longer cross the room for food",
-          "Small two-person tables for couples and small groups",
+          "Separate staff route",
           "Lounge seating tucked into nooks along the path to the bar"
         ],
         src: "assets/digital/statler/floorplan-hd.jpg?v=202611230810", ratio: "2952/1596", caption: "Circulation from the entrance, past the café and stairs, to the bar" }
     ]},
-    // café full width, bar and staircase side by side below (bob's pick "E", 2026-11-23)
-    { group: "The Spaces", type: "gallery", heading: "Three Zones", columns: 3, images: [
-      { src: "assets/digital/statler/cafe.jpg", ratio: "1152/639", caption: "Café" },
-      { src: "assets/digital/statler/bar.jpg", ratio: "1152/639", caption: "Bar" },
-      { src: "assets/digital/statler/staircase.jpg", ratio: "1152/654", caption: "Staircase" }
+    // progression per zone, left to right: today's photo -> first SketchUp concept -> final render (bob, 2026-11-30)
+    { group: "The Final Design", type: "gallery", heading: "From Today to Final", columns: 3, images: [
+      { src: "assets/digital/statler/lobby-photo-2.jpg", ratio: "1152/639", caption: "Today" },
+      { src: "assets/digital/statler/model-bar.jpg", ratio: "1152/639", caption: "First concept" },
+      { src: "assets/digital/statler/cafe-clean.jpg", ratio: "1152/639", caption: "Final: the café" },
+      { src: "assets/digital/statler/lobby-photo-1.jpg", ratio: "1152/639", caption: "Today" },
+      { src: "assets/digital/statler/model-lounge.jpg", ratio: "1152/639", caption: "First concept" },
+      { src: "assets/digital/statler/bar-clean.jpg", ratio: "1152/639", caption: "Final: the wraparound bar" },
+      { src: "assets/digital/statler/lobby-stairs-3.jpg", ratio: "1152/639", caption: "Today" },
+      { src: "assets/digital/statler/model-stairs.jpg", ratio: "1152/639", caption: "First concept" },
+      { src: "assets/digital/statler/staircase-v2.jpg", ratio: "1152/639", caption: "Final: the grand stair" }
     ]},
 
-    { group: "Key Details", type: "screens", wide: true, heading: "Millwork & Stair", items: [
+    { group: "Detailed to Scale", type: "screens", wide: true, heading: "Millwork & Stair", items: [
       { label: "A", title: "Wine Bar", src: "assets/digital/statler/wine-bar.jpg", ratio: "1030/555",
         body: "The bar is the destination, so it gets the richest finishes.",
         points: ["Walnut millwork with built-in wine display shelving", "Marble service counter and backsplash", "Ambient backlighting for warmth and to show off the bottles"] },
