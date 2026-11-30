@@ -7,7 +7,7 @@ addProject({
   kicker: "Interior Design Challenge · Hospitality",
   year: "2025",
   tags: "Interior design · Hospitality", // short details shown on the home Design screen
-  role: "Interior Designer",
+  role: "Design Consultant",
   tools: "SketchUp, Enscape, Adobe Illustrator",
   // blurb: short line on the Digital/Physical overview cards (summary shows on the project page)
   blurb: "Social Threshold: turning the Statler Hotel's underused Regent Lounge into a warm social anchor.",
