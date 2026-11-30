@@ -1331,3 +1331,27 @@ body { transition: background-color .15s linear; }
 .pg-btn { aspect-ratio: auto; background: none; }
 .pg-btn img { height: auto; }
 .lightbox.plain figcaption { font-family: var(--body); font-style: normal; font-size: 1rem; letter-spacing: .02em; }
+
+/* === Design screen, image only (option A, bob 2026-11-30): Go For It big on the left, the other two stacked on
+   the right with edges lining up. Titles/details hidden; a small label pill shows on hover (always on phones).
+   Turn off with FEAT_IMG_ONLY = false in js/app.js. Mockups: mockups/design-image-only/ === */
+.imgonly .f-txt, .imgonly .f-sm > div:not(.pc-img) { display: none !important; }
+.imgonly a.f-hero, .imgonly a.f-sm { position: relative; display: block; }
+.imgonly .f-row { display: contents; }
+.imgonly .pc-img { position: relative; overflow: hidden; }
+.imgonly .hl { position: absolute; left: 14px; bottom: 14px; z-index: 5; padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,.92); color: #1b1a22; font: 600 13px/1.1 Inter, sans-serif; letter-spacing: 0; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; translate: 0 6px; transition: opacity .3s, translate .3s; pointer-events: none; white-space: nowrap; }
+.imgonly .hl em { font-style: normal; font-weight: 400; opacity: .6; margin-left: 6px; }
+.imgonly a:hover > .hl, .imgonly a:focus-visible > .hl { opacity: 1; translate: 0 0; }
+@media (min-width: 761px) {
+  .ph-in.feat.imgonly { --g: clamp(16px,1.6vw,24px); grid-template-columns: calc((100% - 2.6 * var(--g)) / 3 * 2 + 1.6 * var(--g)) 1fr; grid-template-rows: auto minmax(0,1fr) auto auto minmax(0,1.3fr); gap: 0 var(--g); }
+  .imgonly .ph-head { grid-column: 1 / -1; }
+  .imgonly .f-hero { grid-column: 1; grid-row: 3 / 5; }
+  .imgonly .f-sm { grid-column: 2; grid-row: 3; margin-bottom: var(--g); }
+  .imgonly .f-sm + .f-sm { grid-row: 4; margin-bottom: 0; }
+  .imgonly .pc-img { width: 100% !important; height: auto !important; aspect-ratio: 16/10; }
+  .imgonly .f-hero .pc-img { height: 100% !important; }
+}
+@media (max-width: 760px) {
+  .imgonly .f-hero { margin: 16px 0 14px; } .imgonly .f-sm { margin-bottom: 14px; }
+  .imgonly .hl { opacity: 1; translate: 0 0; left: 10px; bottom: 10px; font-size: 12px; padding: 6px 11px; }
+}

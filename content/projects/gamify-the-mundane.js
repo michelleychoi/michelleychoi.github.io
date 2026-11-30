@@ -5,6 +5,7 @@ addProject({
   slug: "gamify-the-mundane",
   tab: "digital",
   title: "Gamify the Mundane Challenge",
+  label: "Go For It", // name on the hover label of the home Design screen
   kicker: "Design challenge · App concept · Figma",
   year: "2026",
   tags: "App concept · Figma", // short details shown on the home Design screen
