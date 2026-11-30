@@ -1112,8 +1112,9 @@ html.phased, html.phased body { height: 100%; overflow: hidden; overscroll-behav
 .try-phone .live-chip { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); z-index: 2; }
 .tap-note { position: absolute; right: -170px; top: 61%; width: 150px; font-family: "Caveat", cursive; font-weight: 600; font-size: 1.55rem; line-height: 1.05; color: var(--name); transform: rotate(-4deg); }
 .tap-note svg { display: block; margin: 0 0 4px -6px; }
-.tap-note { transition: opacity .4s ease; }
-.tap-note.gone { opacity: 0; pointer-events: none; }
+/* swipes out left with the lock screen when the notification is tapped (same easing), slides back on Restart */
+.tap-note { transition: translate .55s cubic-bezier(.2,.8,.2,1), opacity .4s ease; }
+.tap-note.gone { translate: -90px 0; opacity: 0; pointer-events: none; }
 .embed.dressed { grid-template-columns: auto minmax(0, 1fr); }
 .embed.dressed .try-phone { justify-self: start; }
 /* the whole phone fits inside the screen, under the top bar */
