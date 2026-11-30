@@ -495,6 +495,24 @@
       <div class="chips">${s.items.map((it) => `<div class="chip"><b>${esc(it.stat)}</b><span>${txt(it.short)}</span><small class="mono">${esc(it.cite)}</small></div>`).join("")}</div></div></div>`;
   }
 
+  // caption "Label: name" -> bold one part. boldCap: "label" (Today/Final) or "name" (the area)
+  const capSplit = (c, mode) => {
+    if (!mode) return esc(c);
+    const i = c.indexOf(": ");
+    if (i < 0) return mode === "label" ? `<b>${esc(c)}</b>` : esc(c);
+    const a = esc(c.slice(0, i + 1)), b = esc(c.slice(i + 2));
+    return mode === "label" ? `<b>${a}</b> ${b}` : `${a} <b>${b}</b>`;
+  };
+  // progress table (Statler "From Today to Final", 2026-11-30): stage names across the top, area names down the left
+  // cols: ["Today", "First concept", "Final"]; rows: [{ name, images: [{ src, alt, note }] }]
+  function progress(s) {
+    const n = s.cols.length;
+    const head = `<div class="pg-head mono"><span></span>${s.cols.map((c) => `<span>${esc(c)}</span>`).join("")}</div>`;
+    const rows = s.rows.map((r) => `<div class="pg-row"><span class="pg-name">${esc(r.name)}</span>${r.images.map((im) =>
+      `<figure><img src="${esc(im.src)}" alt="${esc(im.alt || r.name)}" loading="lazy" decoding="async">${im.note ? `<figcaption class="mono">${esc(im.note)}</figcaption>` : ""}</figure>`).join("")}</div>`).join("");
+    return `<div class="s-block pg" style="--pg-n:${n}">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}${head}${rows}</div>`;
+  }
+
   function section(s) {
     switch (s.type) {
       case "text":
@@ -512,7 +530,7 @@
       case "gallery":
         return `<div class="s-block">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}
           <div class="gallery ${s.justify ? "just" : "c" + (s.columns === 3 ? 3 : s.columns === 1 ? 1 : 2)}">${s.images.map((im) =>
-            `<figure${s.justify ? ` style="flex:${(([a, b]) => (+a / (+b || 1)) || 1)(String(im.ratio || "1").split("/"))} 1 0"` : ""}>${media(im, im.caption)}${im.caption ? `<figcaption class="mono">${esc(im.caption)}</figcaption>` : ""}</figure>`).join("")}</div></div>`;
+            `<figure${s.justify ? ` style="flex:${(([a, b]) => (+a / (+b || 1)) || 1)(String(im.ratio || "1").split("/"))} 1 0"` : ""}>${media(im, im.caption)}${im.caption ? `<figcaption class="mono">${capSplit(im.caption, s.boldCap)}</figcaption>` : ""}</figure>`).join("")}</div></div>`;
       case "stats":
         return `<div class="stats">${s.items.map((i) => `<div class="stat"><span class="mono muted">${esc(i.label)}</span><b>${esc(i.value)}</b></div>`).join("")}</div>`;
       case "rows":
@@ -595,6 +613,7 @@
         };
         return `<div class="s-block duo duo-${esc(s.layout || "stack")}">${s.items.map(one).join("")}</div>`;
       }
+      case "progress": return progress(s);
       case "research": return research(s);
       case "cols":
         // short labeled lists side by side (e.g. lighting layers)

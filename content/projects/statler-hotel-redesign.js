@@ -41,7 +41,8 @@ addProject({
     ]},
     { group: "The Original Space", type: "gallery", heading: "The Lounge Today", columns: 2, justify: true, images: [
       { src: "assets/digital/statler/lobby-photo-1.jpg", ratio: "600/400", caption: "Hidden lounge entry" },
-      { src: "assets/digital/statler/lobby-photo-2.jpg", ratio: "862/575", caption: "Cramped, grouped open seating" }
+      { src: "assets/digital/statler/lobby-photo-2.jpg", ratio: "862/575", caption: "Cramped, grouped open seating" },
+      { src: "assets/digital/statler/today-bar.jpg", ratio: "2554/1326", caption: "Cramped bar" }
     ]},
 
     // 02 progress: first ideas, white SketchUp model, flythrough
@@ -82,18 +83,23 @@ addProject({
         ],
         src: "assets/digital/statler/floorplan-hd.jpg?v=202611230810", ratio: "2952/1596", caption: "Circulation from the entrance, past the café and stairs, to the bar" }
     ]},
-    // progression per zone, left to right: today's photo -> first SketchUp concept -> final render (bob, 2026-11-30)
-    { group: "The Final Design", type: "gallery", heading: "From Today to Final", columns: 3, images: [
-      { src: "assets/digital/statler/lobby-photo-2.jpg", ratio: "1152/639", caption: "Today" },
-      { src: "assets/digital/statler/model-bar.jpg", ratio: "1152/639", caption: "First concept" },
-      { src: "assets/digital/statler/cafe-clean.jpg", ratio: "1152/639", caption: "Final: the café" },
-      { src: "assets/digital/statler/lobby-photo-1.jpg", ratio: "1152/639", caption: "Today" },
-      { src: "assets/digital/statler/model-lounge.jpg", ratio: "1152/639", caption: "First concept" },
-      { src: "assets/digital/statler/bar-clean.jpg", ratio: "1152/639", caption: "Final: the wraparound bar" },
-      { src: "assets/digital/statler/lobby-stairs-3.jpg", ratio: "1152/639", caption: "Today" },
-      { src: "assets/digital/statler/model-stairs.jpg", ratio: "1152/639", caption: "First concept" },
-      { src: "assets/digital/statler/staircase-v2.jpg", ratio: "1152/639", caption: "Final: the grand stair (AI mockup)" } // café + bar finals are Enscape renders; this one is AI (bob, 2026-11-30)
-    ]},
+    // progression table: stages across the top, area names down the left (bob, 2026-11-30)
+    { group: "The Final Design", type: "progress", heading: "From Today to Final",
+      cols: ["Today", "First concept", "Final"],
+      rows: [
+        { name: "Café area", images: [
+          { src: "assets/digital/statler/today-dining.jpg" },
+          { src: "assets/digital/statler/model-bar.jpg" },
+          { src: "assets/digital/statler/cafe-clean.jpg" } ]},
+        { name: "Open seating", images: [
+          { src: "assets/digital/statler/lobby-photo-2.jpg" },
+          { src: "assets/digital/statler/model-lounge-windows.jpg" },
+          { src: "assets/digital/statler/bar-clean.jpg", alt: "Bar takes its place" } ]},
+        { name: "Hidden stairwell", images: [
+          { src: "assets/digital/statler/lobby-stairs-3.jpg" },
+          { src: "assets/digital/statler/model-stairs.jpg" },
+          { src: "assets/digital/statler/staircase-v2.jpg", note: "AI mockup" } ]} // café + bar finals are Enscape renders; the stair is AI
+      ]},
 
     { group: "Detailed to Scale", type: "screens", wide: true, heading: "Millwork & Stair", items: [
       { label: "A", title: "Wine Bar", src: "assets/digital/statler/wine-bar.jpg", ratio: "1030/555",
