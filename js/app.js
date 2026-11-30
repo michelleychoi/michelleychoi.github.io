@@ -85,7 +85,7 @@
       matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => setTimeout(() => { paintLayers(); draw(0); }, 30));
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       // two small waves (about 1.4s), then a longer pause; eased in and out so it never snaps (toned down 2026-11-23)
-      const t0 = performance.now() + 700;
+      const t0 = performance.now() + 2900; // after the swoop-in lands (CSS girl-swoop, .35s + 2.4s)
       const step = (now) => {
         if (!cv.isConnected) return;
         const t = ((now - t0) / 1000) % 7;
