@@ -116,6 +116,17 @@
     }), { threshold: [0, 0.15, 0.6] });
     plans.forEach((f) => io.observe(f));
   }
+  // scroll-play videos (Statler flythrough, 2026-11-30): start from the beginning each time they scroll into view, pause when they leave
+  function videoAuto() {
+    const vids = document.querySelectorAll("video[data-scrollplay]");
+    vids.forEach((v) => { v.playbackRate = +v.dataset.rate || 1; v.addEventListener("loadedmetadata", () => { v.playbackRate = +v.dataset.rate || 1; }); });
+    if (!("IntersectionObserver" in window) || !vids.length) return;
+    const io = new IntersectionObserver((es) => es.forEach((en) => { const v = en.target;
+      if (en.intersectionRatio >= 0.5) { if (!v._in) { v._in = true; v.currentTime = 0; v.playbackRate = +v.dataset.rate || 1; v.play().catch(() => {}); } }
+      else if (en.intersectionRatio < 0.1 && v._in) { v._in = false; v.pause(); }
+    }), { threshold: [0, 0.1, 0.5] });
+    vids.forEach((v) => io.observe(v));
+  }
   document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("plan-flip")) { e.preventDefault(); planFlip(e.target); } });
   // flip cards: tap to flip on touch screens (hover and keyboard focus are handled in CSS)
   document.addEventListener("click", (e) => {
@@ -601,7 +612,7 @@
       case "video":
         return s.src
           // heading/intro optional; poster shows before play (Statler flythrough, 2026-11-30)
-          ? `${s.heading ? `<div class="s-block"><h2>${esc(s.heading)}</h2>${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}` : ""}<figure><video src="${esc(s.src)}"${s.poster ? ` poster="${esc(s.poster)}"` : ""} controls playsinline preload="metadata" style="width:100%;display:block"></video>${s.caption ? `<figcaption class="mono">${esc(s.caption)}</figcaption>` : ""}</figure>${s.heading ? "</div>" : ""}`
+          ? `${s.heading ? `<div class="s-block"><h2>${esc(s.heading)}</h2>${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}` : ""}<figure><video src="${esc(s.src)}"${s.poster ? ` poster="${esc(s.poster)}"` : ""}${s.scrollPlay ? ` data-scrollplay muted${s.rate ? ` data-rate="${esc(s.rate)}"` : ""}` : ""} controls playsinline preload="${s.scrollPlay ? "auto" : "metadata"}" style="width:100%;display:block"></video>${s.caption ? `<figcaption class="mono">${esc(s.caption)}</figcaption>` : ""}</figure>${s.heading ? "</div>" : ""}`
           : ph("", s.ratio || "16/9", "Video");
       default: return "";
     }
@@ -844,6 +855,7 @@
   function wire() {
     reveal();
     planAuto();
+    videoAuto();
     if (window.Glyphs) {
       document.querySelectorAll("canvas[data-seal]").forEach((c) => Glyphs.seal(c, c.dataset.seal, c.dataset.colors === "soft" ? "soft" : c.dataset.colors ? c.dataset.colors.split(",").map(Number) : null));
       const cfg = {

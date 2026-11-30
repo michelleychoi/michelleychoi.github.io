@@ -38,22 +38,22 @@ addProject({
         flipLabel: "Original floorplan. Press to flip to my annotated notes.", flipHint: "↻ Click the plan to see my notes", flipBackHint: "↻ Click to flip back" }
     ]},
     { group: "The Original Space", type: "gallery", heading: "The Lounge Today", columns: 2, justify: true, images: [
-      { src: "assets/digital/statler/lobby-photo-1.jpg", ratio: "600/400", caption: "The existing lobby lounge" },
-      { src: "assets/digital/statler/lobby-photo-2.jpg", ratio: "862/575", caption: "The existing window seating" }
+      { src: "assets/digital/statler/lobby-photo-1.jpg", ratio: "600/400", caption: "Hidden lounge entry" },
+      { src: "assets/digital/statler/lobby-photo-2.jpg", ratio: "862/575", caption: "Cramped, grouped open seating" }
     ]},
 
     // 02 progress: first ideas, white SketchUp model, flythrough
     // SketchUp models stacked on the left, First Ideas beside them on the right (bob, 2026-11-30)
     { group: "Early Concept", type: "pair", cols: "3/2 2/2", items: [
       { type: "gallery", columns: 1, images: [
-        { src: "assets/digital/statler/model-lounge.jpg", ratio: "1587/830", caption: "SketchUp model: open seating area and entrance" },
-        { src: "assets/digital/statler/model-bar.jpg", ratio: "1510/754", caption: "SketchUp model: bar & kitchen" }
+        { src: "assets/digital/statler/model-lounge.jpg", ratio: "1587/830", caption: "Frame A: open entry partition and more spaced open seating" },
+        { src: "assets/digital/statler/model-bar.jpg", ratio: "1510/754", caption: "Frame B: counter extends into the kitchen, a basic draft of the bar and seating extension" }
       ]},
       { type: "text", heading: "First Ideas",
-        body: "My first concept pushed the bar out to the lounge's front line, so guests would see it the moment they walked in. I also opened up the entrance to the open seating area to make it easier to notice." }
+        body: "My first concept pushed the bar out to the lounge's front line, so guests would see it the moment they walked in. I cleared out the wall and put in a partition, which keeps the spaces separate but opens up the entrance to the open seating. I also spaced that seating out more (Frame A). The bar wraps around the corner to meet the partition (in the back of Frame A), then extends into the back room as kitchen counter space for small eats or extra bar space, with draft seating behind it (Frame B)." }
     ]},
     { group: "Early Concept", type: "video", heading: "The Flythrough of the Early Concepts",
-      src: "assets/digital/statler/flythrough.mp4", poster: "assets/digital/statler/flythrough-poster.jpg" },
+      src: "assets/digital/statler/flythrough.mp4", poster: "assets/digital/statler/flythrough-poster.jpg", scrollPlay: true, rate: 1.25 }, // plays from the start when scrolled to, a bit faster
 
     // 03 the pivot after Statler's feedback
     { group: "Statler's Feedback", type: "cols", heading: "What Statler Asked For",
