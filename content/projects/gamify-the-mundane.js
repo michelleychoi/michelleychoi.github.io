@@ -38,7 +38,7 @@ addProject({
     // Research: why endless swiping falls short (sources verified 2026-11-28; see mockups/gfi-research/)
     { group: "Early Exploration", type: "research", heading: "Why Not Just Swipe?",
       intro: "I wanted to know if the burnt-out swiping feeling was just me. It wasn't. The problem isn't the swipe itself (my dare cards use one!). It's an endless pile of people you never actually meet.",
-      leftTag: "Dating apps", leftCap: "An endless pile of profiles",
+      leftTag: "Other dating apps", leftCap: "An endless pile of profiles",
       rightTag: "Go For It", rightCap: "One dare, one person, right now",
       dare: { level: "Hard · 400 pts", text: "Ask someone cute to go on a spontaneous 10-minute date.", timer: "15:00" },
       items: [
