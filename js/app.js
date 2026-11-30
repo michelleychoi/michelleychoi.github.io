@@ -194,7 +194,9 @@
     const featured = (id, n) => {
       const t = S.tabs[id], list = t.projects.map((s) => PROJECTS[s]).filter((p) => p && !p.locked);
       const [hero, ...rest] = list;
-      const img = (p) => `<div class="pc-img">${p.cover?.live ? liveCover(p.cover) : `<img src="${esc(p.cover?.src || "")}" alt="${esc(p.title)} cover">`}</div>`;
+      const img = (p, extra = "") => `<div class="pc-img">${p.cover?.live ? liveCover(p.cover) : `<img src="${esc(p.cover?.src || "")}" alt="${esc(p.title)} cover">`}${extra}</div>`;
+      // white title + details on a light fade over the photo (Statler, MakerHub); Go For It's cover already has its name (E6, bob 2026-11-30)
+      const ov = (p) => FEAT_IMG_ONLY ? `<div class="ov" aria-hidden="true"><b>${esc(p.label || p.title)}</b><span>${esc(p.tags || p.kicker).replace(/\n/g, " · ")}</span></div>` : "";
       const det = (p) => `<span class="mono muted">${esc(p.tags || p.kicker).replace(/\n/g, "<br>")}${p.noYearDot ? " " : " · "}${esc(p.year)}</span>`;
       // 2026-11-30 (bob, option A): covers only. Titles/details stay in the markup but are hidden by .imgonly;
       // a small label shows on hover (always on phones). Set FEAT_IMG_ONLY = false to bring the text back.
@@ -203,7 +205,7 @@
         <div class="ph-head" style="--o:0"><h2>${esc(t.label)}</h2><span class="mono muted">0${n} / 02</span></div>
         <a class="f-hero" href="#${hero.slug}" style="--o:0">${img(hero)}<div class="f-txt">
           <h3>${esc(hero.title)}</h3>${det(hero)}<span class="cta mono"><i>→</i>View case study</span></div>${hl(hero)}</a>
-        <div class="f-row">${rest.map((p, k) => `<a class="f-sm" href="#${p.slug}" style="--o:${k + 1}">${img(p)}<div>
+        <div class="f-row">${rest.map((p, k) => `<a class="f-sm" href="#${p.slug}" style="--o:${k + 1}">${img(p, ov(p))}<div>
           <h4>${esc(p.title)}</h4>${det(p)}</div>${hl(p)}</a>`).join("")}</div>
       </div></section>`;
     };

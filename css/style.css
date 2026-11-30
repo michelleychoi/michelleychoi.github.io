@@ -1355,3 +1355,12 @@ body { transition: background-color .15s linear; }
   .imgonly .f-hero { margin: 16px 0 14px; } .imgonly .f-sm { margin-bottom: 14px; }
   .imgonly .hl { opacity: 1; translate: 0 0; left: 10px; bottom: 10px; font-size: 12px; padding: 6px 11px; }
 }
+
+/* Statler + MakerHub: white title + details on a light, short fade over the photo (E6, bob 2026-11-30); hover pill only on Go For It */
+.imgonly .f-sm .hl { display: none !important; }
+.imgonly .ov { position: absolute; inset: auto 0 0 0; z-index: 4; padding: 56px 20px 16px; display: grid; gap: 4px; color: #fff; background: linear-gradient(to top, rgba(20,16,40,.5) 0%, rgba(20,16,40,.22) 55%, rgba(20,16,40,0) 100%); pointer-events: none; }
+.imgonly .ov b { font-weight: 600; font-size: clamp(1.05rem, 1.45vw, 1.4rem); line-height: 1.1; letter-spacing: -0.01em; }
+.imgonly .ov span { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.imgonly .ov b, .imgonly .ov span { text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+.imgonly .f-sm .pc-img img { transform-origin: center; }
+@media (max-width: 760px) { .imgonly .ov { padding: 40px 16px 14px; } .imgonly .ov span { font-size: 11px; letter-spacing: .06em; } .imgonly .f-hero .hl { display: none; } }
