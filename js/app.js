@@ -643,13 +643,13 @@
   function project(p) {
     const list = S.tabs[p.tab].projects.filter((s) => PROJECTS[s] && (!PROJECTS[s].locked || s === p.slug));
     const next = PROJECTS[list[(list.indexOf(p.slug) + 1) % list.length]];
-    const spec = [["Role", p.role], ["Tools", p.tools], ["Year", p.year]]
+    const spec = [["Role", p.role], ["Tools", p.tools], p.timeline ? ["Timeline", p.timeline] : ["Year", p.year]] // timeline replaces year when set (Statler, 2026-11-30)
       .map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${txt(v)}</dd></div>`).join("");
     return header(p.tab) + `<main class="view project-view">
       <section class="wrap p-head">
         <a class="crumb mono muted" href="#${p.tab}">← ${esc(S.tabs[p.tab].label)}</a>
         <span class="mono muted">${esc(p.kicker)}</span>
-        <div class="p-intro"><div class="p-title"><span class="dot p-dot" aria-hidden="true"></span><canvas class="seal big" data-seal="${esc(p.slug)}" aria-hidden="true"></canvas><h1>${esc(p.title)}</h1></div><p class="summary">${txt(p.summary)}</p>${p.hint ? `<span class="p-hint mono muted">${esc(p.hint)}</span>` : ""}${p.play ? `<div class="play-row"><button class="play-cta" type="button" data-jump="try-proto">${esc(p.play.label || "Jump to the prototype ↓")}</button></div>` : ""}</div>
+        <div class="p-intro"><div class="p-title"><span class="dot p-dot" aria-hidden="true"></span><canvas class="seal big" data-seal="${esc(p.slug)}" aria-hidden="true"></canvas><h1>${esc(p.title)}</h1></div>${p.summaryLabel ? `<span class="summary-label mono muted">${esc(p.summaryLabel)}</span>` : ""}<p class="summary">${txt(p.summary)}</p>${p.hint ? `<span class="p-hint mono muted">${esc(p.hint)}</span>` : ""}${p.play ? `<div class="play-row"><button class="play-cta" type="button" data-jump="try-proto">${esc(p.play.label || "Jump to the prototype ↓")}</button></div>` : ""}</div>
       </section>
       <section class="wrap"><dl class="spec">${spec}</dl>${p.heroVideo ? `<div class="media hero-video" style="aspect-ratio:${esc(p.heroVideo.ratio || "16/9")}"><video src="${esc(p.heroVideo.src)}"${p.heroVideo.poster ? ` poster="${esc(p.heroVideo.poster)}"` : ""} autoplay muted loop playsinline preload="auto" aria-label="${esc(p.heroVideo.alt || p.title + " video")}"></video></div>` : p.hideCover ? "" : p.sideBrief ? `<div class="cover-brief">${media(p.cover, "Cover image")}<div class="cb-txt">${section(p.sideBrief)}</div></div>` : media(p.cover, "Cover image")}</section>
       <section class="wrap sections">${sectionsHTML(p.sections || [])}</section>

@@ -1295,3 +1295,6 @@ body { transition: background-color .15s linear; }
 .gallery.c3:has(img[src*="statler/model"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 14px; }
 @media (max-width: 600px) { .gallery.c3:has(img[src*="statler/model"]) { gap: 14px 6px; } .gallery.c3:has(img[src*="statler/model"]) figcaption { font-size: 9px; } }
 .gallery.c3:has(img[src*="statler/model"]) figure { min-width: 0; overflow: hidden; }
+
+/* small label above a project summary, e.g. Statler "Context" (2026-11-30) */
+.summary-label { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 6px; }

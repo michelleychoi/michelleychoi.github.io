@@ -5,14 +5,16 @@ addProject({
   tab: "digital",
   title: "Statler Hotel Redesign",
   kicker: "Interior Design Challenge · Hospitality",
-  year: "2025",
+  year: "2026",
+  timeline: "April to May 2026", // shown instead of Year on the project page
   tags: "Interior design · Hospitality", // short details shown on the home Design screen
   role: "Design Consultant",
   tools: "SketchUp, Enscape, Adobe Illustrator",
   // blurb: short line on the Digital/Physical overview cards (summary shows on the project page)
   blurb: "Social Threshold: turning the Statler Hotel's underused Regent Lounge into a warm social anchor.",
+  summaryLabel: "Context",
   summary:
-    "Social Threshold: turning the Statler Hotel's underused Regent Lounge into a warm social anchor that draws guests toward Banfi's, using rich materials, layered lighting, and a clear visual path.",
+    "As part of a collaborative design project, I was tasked with reimagining the Statler Hotel's Regent Lounge, an underused space with an easy-to-miss entrance, into a warm social hub that guests can find and actually use. This project provided an opportunity to apply our skills in a real-world setting and contribute to our community through thoughtful design.",
   cover: { src: "assets/digital/statler/cover.jpg", ratio: "16/10", alt: "Rendered lounge with leather chairs and a wood-slat café counter" },
 
   // brief sits beside a smaller cover photo at the top (bob, 2026-11-23)
