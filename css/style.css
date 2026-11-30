@@ -1282,3 +1282,9 @@ body { transition: background-color .15s linear; }
 
 /* bleed: an image section's picture runs a little past the text column on both sides (Go For It User Flow) */
 @media (min-width: 900px) { .s-block.bleed > figure { margin-inline: -48px; } .s-block.bleed > figure figcaption { padding-inline: 48px; } }
+
+/* bleed: "wide" runs further past the column on roomy screens (Go For It Lo-fi to Hi-fi, 2026-11-30) */
+@media (min-width: 1240px) { .s-block.bleed.wide > figure { margin-inline: -110px; } .s-block.bleed.wide > figure figcaption { padding-inline: 110px; } }
+/* phoneSrc: swap in a rearranged image on phones */
+.media.has-phone picture { display: contents; }
+@media (max-width: 700px) { .media.has-phone { aspect-ratio: var(--pr) !important; } }
