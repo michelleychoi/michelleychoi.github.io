@@ -87,15 +87,15 @@ addProject({
     { group: "The Final Design", type: "progress", heading: "From Today to Final",
       cols: ["Today", "First concept", "Final"],
       rows: [
-        { name: "Café area", images: [
+        { name: "Café Area", images: [
           { src: "assets/digital/statler/today-dining.jpg" },
           { src: "assets/digital/statler/model-bar.jpg" },
           { src: "assets/digital/statler/cafe-clean.jpg" } ]},
-        { name: "Open seating", images: [
+        { name: "Open Seating", images: [
           { src: "assets/digital/statler/lobby-photo-2.jpg" },
           { src: "assets/digital/statler/model-lounge-windows.jpg" },
           { src: "assets/digital/statler/bar-clean.jpg", alt: "Bar takes its place" } ]},
-        { name: "Hidden stairwell", images: [
+        { name: "Stairwell", images: [
           { src: "assets/digital/statler/lobby-stairs-3.jpg" },
           { src: "assets/digital/statler/model-stairs.jpg" },
           { src: "assets/digital/statler/staircase-v2.jpg", note: "AI mockup" } ]} // café + bar finals are Enscape renders; the stair is AI
