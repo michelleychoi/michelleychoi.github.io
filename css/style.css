@@ -1301,3 +1301,5 @@ body { transition: background-color .15s linear; }
 .s-text-body p { margin: 0 0 12px; }
 .s-pts { margin: 0; padding-left: 1.1em; max-width: 62ch; display: grid; gap: 10px; }
 .s-pts b { font-weight: 600; }
+.rows .row:has(.plan-flip) { align-items: center; } /* Pain Points sit centered beside the flip plan (bob, 2026-11-30) */
+@media (min-width: 761px) { .rows .row:has(.plan-flip) .row-txt { position: relative; top: -48px; } } /* nudged up a bit (bob) */

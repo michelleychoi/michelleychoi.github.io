@@ -28,13 +28,12 @@ addProject({
 
     // 01 the existing lounge: bob's pain points beside the flip plan, then real photos of the space (rework, 2026-11-30)
     { group: "The Original Space", type: "rows", items: [ // no heading above Pain Points (bob, 2026-11-30)
-      { label: "Before", title: "Pain Points", points: [
+      { label: "Before", title: "Pain Points", body: "Raised by the Statler team", points: [
+        "Easy to miss entrance to Regent Lounge",
         "Cramped bar with little seating, overwhelmed on alumni weekends",
-        "An underwhelming, hard-to-notice grand staircase",
-        "Entrance to Regent Lounge is easy to miss for first-time visitors",
         "No clear wayfinding for staff",
-        "Long tables that only fit big parties in front of bar",
-        "Cramped seating arrangement"
+        "Underwhelming, hard-to-notice grand staircase",
+        "Grouped open seating arrangement"
       ],
         src: "assets/digital/statler/floorplan-before-clean.jpg?v=202611230810", ratio: "1414/980", caption: "The original layout and how guests moved through it",
         back: { src: "assets/digital/statler/floorplan-before.jpg?v=202611230810", ratio: "1414/980", alt: "The original layout with my handwritten notes" },
@@ -64,11 +63,11 @@ addProject({
 
     // 03 the pivot after Statler's feedback
     { group: "Statler's Feedback", type: "cols", heading: "What Statler Asked For",
-      intro: "Statler admins told me the lounge seating mostly gets ignored, so the plan changed in three ways.",
+      intro: "Statler's feedback changed the plan in three ways.",
       items: [
-        { title: "Cut the Lounge Seating", points: ["Minimize it, since guests rarely use it"] },
-        { title: "More Bar", points: ["A wraparound bar with seats on every side"] },
-        { title: "Add a Café", points: ["A café counter near the entrance"] }
+        { title: "Cut the Lounge Seating", points: ["Guests rarely gravitated to the seating area when waiting for check-in/out, underutilized in general"] },
+        { title: "Increase Bar Space", points: ["The corner extension adds counter space, but more bar seats are wanted"] },
+        { title: "Add a Café", points: ["A café counter for quick eats became an emphasized want, Management wants to advertise sandwiches and coffees"] }
       ]},
 
     // 04 final design: what changed + final plan, hi-res renders, before/after
