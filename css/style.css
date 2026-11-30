@@ -1313,6 +1313,8 @@ body { transition: background-color .15s linear; }
 .pg-row figure { margin: 0; min-width: 0; position: relative; }
 .pg-row img { display: block; width: 100%; aspect-ratio: 1152/639; object-fit: cover; }
 .pg-row figcaption { position: absolute; left: 8px; bottom: 8px; background: rgba(15,16,13,.66); color: #fff; font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
+/* desktop: grid grows left from its top-right corner, right edge stays on the column (bob 2026-11-30, option A) */
+@media (min-width: 1240px) { .pg-head, .pg-row { margin-left: -150px; } }
 @media (max-width: 600px) {
   .pg-head, .pg-row { grid-template-columns: repeat(var(--pg-n, 3), minmax(0, 1fr)); gap: 6px; }
   .pg-head > span:first-child { display: none; }
