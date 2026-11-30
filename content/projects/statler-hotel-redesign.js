@@ -78,8 +78,7 @@ addProject({
           "Bigger wraparound bar with seats on every side, built for alumni-weekend crowds",
           "Grand stair opened up as the room’s focal point",
           "Wall replaced with wooden slat partition to open up entrance and draw first timers inward",
-          "Separate staff route",
-          "Lounge seating tucked into nooks along the path to the bar"
+          "Separate staff route"
         ],
         src: "assets/digital/statler/floorplan-hd.jpg?v=202611230810", ratio: "2952/1596", caption: "Circulation from the entrance, past the café and stairs, to the bar" }
     ]},
