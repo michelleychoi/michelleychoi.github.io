@@ -43,6 +43,9 @@
     // phoneSrc/phoneRatio: a rearranged image for narrow screens (e.g. Go For It Lo-fi to Hi-fi in 2 rows of 3)
     if (img.phoneSrc) return `<div class="media has-phone" style="aspect-ratio:${esc(ratio)};--pr:${esc(img.phoneRatio || ratio)}"><picture><source media="(max-width: 700px)" srcset="${esc(img.phoneSrc)}"><img src="${esc(img.src)}" alt="${esc(img.alt || img.caption || "")}" loading="lazy"
       data-ratio="${esc(ratio)}" data-label="${esc(label || "Image")}" onerror="window.__ph(this)"></picture></div>`;
+    // draw: { layer, dist } arrows that draw themselves across the plan when it scrolls into view (Statler, 2026-11-30)
+    const drawCv = img.draw ? `<canvas class="draw-cv" data-layer="${esc(img.draw.layer)}" data-dist="${esc(img.draw.dist)}" aria-hidden="true"></canvas>` : "";
+    if (drawCv) return `<div class="media has-draw" style="aspect-ratio:${esc(ratio)}"><img src="${esc(img.src)}" alt="${esc(img.alt || img.caption || "")}" loading="lazy" decoding="async">${drawCv}</div>`;
     return `<div class="media" style="aspect-ratio:${esc(ratio)}"><img src="${esc(img.src)}" alt="${esc(img.alt || img.caption || "")}" loading="lazy"
       data-ratio="${esc(ratio)}" data-label="${esc(label || "Image")}" onerror="window.__ph(this)"></div>`;
   }
@@ -111,10 +114,54 @@
     // show the clean plan for a beat once it is mostly on screen, then turn it to my notes; reset when it scrolls away
     const io = new IntersectionObserver((es) => es.forEach((en) => { const f = en.target; if (f._manual) return;
       clearTimeout(f._t);
-      if (en.intersectionRatio >= 0.6) f._t = setTimeout(() => { if (!f._manual) planSet(f, true); }, 900);
+      if (en.intersectionRatio >= 0.6) f._t = setTimeout(() => { if (!f._manual) planSet(f, true); }, f.querySelector(".draw-cv") ? DRAW_WAIT + DRAW_MS + 1400 : 900);
       else if (en.intersectionRatio < 0.15) planSet(f, false);
     }), { threshold: [0, 0.15, 0.6] });
     plans.forEach((f) => io.observe(f));
+  }
+  // self-drawing plan arrows (Statler, 2026-11-30). The arrows are cut out of the plan into their own layer; a second
+  // image holds, for every arrow pixel, how far along the strokes it is from the start (0-255). Revealing pixels in that
+  // order makes the hand-drawn arrows sprawl out from the start and draw themselves. Replays each time it scrolls back in.
+  const DRAW_MS = 2400, DRAW_WAIT = 600;
+  function drawAuto() {
+    const cvs = document.querySelectorAll("canvas.draw-cv");
+    if (!cvs.length) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+    const prep = (cv) => cv._p || (cv._p = Promise.all([load(cv.dataset.layer), load(cv.dataset.dist)]).then(([L, D]) => {
+      const w = L.naturalWidth, h = L.naturalHeight; cv.width = w; cv.height = h;
+      const t = document.createElement("canvas"); t.width = w; t.height = h; const c = t.getContext("2d", { willReadFrequently: true });
+      c.drawImage(L, 0, 0); const lay = c.getImageData(0, 0, w, h).data;
+      c.clearRect(0, 0, w, h); c.drawImage(D, 0, 0, w, h); const dd = c.getImageData(0, 0, w, h).data;
+      const lv = Array.from({ length: 256 }, () => []);
+      for (let i = 0, n = w * h; i < n; i++) if (lay[i * 4 + 3] && dd[i * 4]) lv[dd[i * 4]].push(i);
+      cv._s = { w, h, lay, lv, ctx: cv.getContext("2d") };
+    }));
+    const reset = (cv) => { cancelAnimationFrame(cv._raf); cv._on = false; if (cv._s) cv._s.ctx.clearRect(0, 0, cv._s.w, cv._s.h); };
+    const play = (cv) => prep(cv).then(() => {
+      const S = cv._s; reset(cv); cv._on = true;
+      const out = S.ctx.createImageData(S.w, S.h), o = out.data; let done = 0; const t0 = performance.now();
+      const step = (now) => {
+        const k = still ? 1 : Math.min(1, (now - t0) / DRAW_MS), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        const upto = Math.round(e * 255);
+        let x0 = S.w, y0 = S.h, x1 = -1, y1 = -1;
+        for (let l = done + 1; l <= upto; l++) for (const i of S.lv[l]) {
+          const j = i * 4; o[j] = S.lay[j]; o[j + 1] = S.lay[j + 1]; o[j + 2] = S.lay[j + 2]; o[j + 3] = S.lay[j + 3];
+          const x = i % S.w, y = (i / S.w) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        }
+        done = upto;
+        if (x1 >= 0) S.ctx.putImageData(out, 0, 0, x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+        if (k < 1 && cv._on) cv._raf = requestAnimationFrame(step);
+      };
+      cv._raf = requestAnimationFrame(step);
+    }).catch(() => {});
+    if (!("IntersectionObserver" in window)) { cvs.forEach(play); return; }
+    const io = new IntersectionObserver((es) => es.forEach((en) => { const cv = en.target;
+      // wait for the section's slide-in to settle before drawing
+      if (en.intersectionRatio >= 0.55) { if (!cv._on && !cv._t) cv._t = setTimeout(() => { cv._t = 0; play(cv); }, DRAW_WAIT); }
+      else if (en.intersectionRatio < 0.1) { clearTimeout(cv._t); cv._t = 0; reset(cv); }
+    }), { threshold: [0, 0.1, 0.55] });
+    cvs.forEach((cv) => { prep(cv); io.observe(cv); });
   }
   // scroll-play videos (Statler flythrough, 2026-11-30): start from the beginning each time they scroll into view, pause when they leave
   function videoAuto() {
@@ -885,6 +932,7 @@
   function wire() {
     reveal();
     planAuto();
+    drawAuto();
     videoAuto();
     if (window.Glyphs) {
       document.querySelectorAll("canvas[data-seal]").forEach((c) => Glyphs.seal(c, c.dataset.seal, c.dataset.colors === "soft" ? "soft" : c.dataset.colors ? c.dataset.colors.split(",").map(Number) : null));

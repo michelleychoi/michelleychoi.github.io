@@ -1370,3 +1370,7 @@ body { transition: background-color .15s linear; }
 .ph-digital.play .imgonly .f-sm .ov > :nth-child(1) { transition-delay: .55s; } .ph-digital.play .imgonly .f-sm .ov > :nth-child(2) { transition-delay: .65s; }
 .ph-digital.play .imgonly .f-sm + .f-sm .ov > :nth-child(1) { transition-delay: .75s; } .ph-digital.play .imgonly .f-sm + .f-sm .ov > :nth-child(2) { transition-delay: .85s; }
 @media (prefers-reduced-motion: reduce) { .imgonly .ov > * { translate: none !important; opacity: 1 !important; transition: none !important; } }
+
+/* self-drawing plan arrows (Statler, 2026-11-30): the arrow canvas sits exactly over the plan */
+.media.has-draw { position: relative; }
+.draw-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
