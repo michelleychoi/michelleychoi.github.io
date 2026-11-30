@@ -536,8 +536,9 @@ function tab(id){S.tab=id;$$('#nav span').forEach(s=>s.classList.toggle('on',s.d
 $$('#nav span').forEach(s=>s.onclick=()=>tab(s.dataset.t));
 
 // ---------- start ----------
-$('#notif').onclick=()=>{go('s-task');showCard();};
-function restart(){clearInterval(S&&S.timer);reset();$('#sheet').classList.remove('on');go('s-lock');const n=$('#notif');n.classList.remove('in');void n.offsetWidth;n.classList.add('in');tab('t-lb');}
+const tellPage=(m)=>{try{parent!==window&&parent.postMessage({gfiProto:m},'*')}catch(e){}};/* page hides/shows its "start here" note */
+$('#notif').onclick=()=>{go('s-task');showCard();tellPage('started');};
+function restart(){clearInterval(S&&S.timer);reset();$('#sheet').classList.remove('on');go('s-lock');const n=$('#notif');n.classList.remove('in');void n.offsetWidth;n.classList.add('in');tab('t-lb');tellPage('lock');}
 $('#restart').onclick=restart;
 glyphs();restart();
 })();

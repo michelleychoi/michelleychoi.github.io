@@ -740,6 +740,11 @@
   // prototype section: buttons that scroll to it, a floating "Try the prototype" pill shown while reading the
   // case study (hidden at the top and once the prototype is on screen), and the page background fading to light
   // lilac while the prototype section is in view, so it feels like its own space
+  // the prototype tells the page when the notification is tapped (hide the "start here" note) or restarted (show it again)
+  addEventListener("message", (e) => {
+    const m = e.data && e.data.gfiProto; if (!m) return;
+    document.querySelectorAll(".tap-note").forEach((n) => n.classList.toggle("gone", m === "started"));
+  });
   let tryOff = null;
   function tryProto() {
     if (tryOff) { tryOff(); tryOff = null; }
