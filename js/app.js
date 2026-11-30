@@ -138,7 +138,7 @@
     const t = e.target.closest && e.target.closest(".art-btn");
     if (!t) return;
     const box = document.createElement("div");
-    box.className = "lightbox";
+    box.className = "lightbox" + (t.dataset.plain != null ? " plain" : ""); // plain: upright sans caption (no italics)
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-label", t.dataset.title || "Artwork");
     box.innerHTML = `<figure><img src="${t.dataset.full}" alt="${t.dataset.title || ""}">${t.dataset.title ? `<figcaption>${t.dataset.title}</figcaption>` : ""}</figure><button class="lb-x" type="button" aria-label="Close">×</button>`;
@@ -508,9 +508,9 @@
   function progress(s) {
     const n = s.cols.length;
     const head = `<div class="pg-head mono"><span></span>${s.cols.map((c) => `<span>${esc(c)}</span>`).join("")}</div>`;
-    const rows = s.rows.map((r) => `<div class="pg-row"><span class="pg-name">${esc(r.name)}</span>${r.images.map((im) =>
-      `<figure><img src="${esc(im.src)}" alt="${esc(im.alt || r.name)}" loading="lazy" decoding="async">${im.note ? `<figcaption class="mono">${esc(im.note)}</figcaption>` : ""}</figure>`).join("")}</div>`).join("");
-    return `<div class="s-block pg" style="--pg-n:${n}">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}${head}${rows}</div>`;
+    const rows = s.rows.map((r) => `<div class="pg-row"><span class="pg-name">${esc(r.name)}</span>${r.images.map((im, k) =>
+      `<figure><button class="art-btn pg-btn" type="button" data-plain data-full="${esc(im.src)}" data-title="${esc(r.name + " · " + s.cols[k])}" aria-label="Enlarge ${esc(r.name)}, ${esc(s.cols[k])}"><img src="${esc(im.src)}" alt="${esc(im.alt || r.name)}" loading="lazy" decoding="async"></button>${im.note ? `<figcaption class="mono">${esc(im.note)}</figcaption>` : ""}</figure>`).join("")}</div>`).join("");
+    return `<div class="s-block pg" style="--pg-n:${n}">${s.heading ? `<h2>${esc(s.heading)}<span class="pg-hint mono muted">${matchMedia("(hover: hover)").matches ? "Click" : "Tap"} any image to enlarge</span></h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}${head}${rows}</div>`;
   }
 
   function section(s) {
