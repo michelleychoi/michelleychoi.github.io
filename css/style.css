@@ -1587,7 +1587,7 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 
 /* Statler + MakerHub: rounded corners on every image and video, except the final boards (bob, 2026-12-01) */
 #app:is([data-page="statler-hotel-redesign"], [data-page="makerhub"]) :is(.media, .ph, video, .pf-in, .pf-front, .pf-back, .pg-btn, figure img, .s-block img:not(.tile)) { border-radius: 9px; } /* was 14px, bob: slightly less rounded */
-#app:is([data-page="statler-hotel-redesign"], [data-page="makerhub"]) :is(.media, .pf-in, .pg-btn, .ph) { overflow: hidden; }
+#app:is([data-page="statler-hotel-redesign"], [data-page="makerhub"]) :is(.media, .pg-btn, .ph) { overflow: hidden; } /* not .pf-in: overflow hidden flattens the 3D floor plan flip */
 #app:is([data-page="statler-hotel-redesign"], [data-page="makerhub"]) .media:has(img[src*="final-board"]), #app:is([data-page="statler-hotel-redesign"], [data-page="makerhub"]) img[src*="final-board"] { border-radius: 0; }
 /* Statler: A/B tags in the Statler palette instead of Go For It indigo/magenta, cognac leather + olive suede (bob, 2026-12-01) */
 #app[data-page="statler-hotel-redesign"] .screen-note .sn-tag, #app[data-page="statler-hotel-redesign"] .screen-note li::before { background: #a2592c; color: #fff; }
