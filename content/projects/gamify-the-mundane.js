@@ -92,10 +92,18 @@ addProject({
       ]},
     { group: "Testing with Peers", type: "testing", layout: "C", heading: "What 14 peers taught me.",
       intro: "I tested Go For It with 14 peers. Two pieces of feedback shaped the final game.",
-      ideas: ["[peer's task idea]", "[peer's task idea]", "[peer's task idea]", "[peer's task idea]", "[peer's task idea]", "[peer's task idea]"],
+      ideas: ["Compliment a stranger's outfit", "Ask someone for a song rec", "Get the barista's name and their go-to order", "Swap Instagrams with someone in your class", "Ask a stranger to rate your fit 1–10", "Start a conversation in the elevator", "Ask someone to grab coffee right now", "High-five someone you don't know"],
       findings: [
         { label: "Coming up with tasks", title: "Where do the dares come from?", body: "I asked my peers to help come up with tasks, and they spit out a bunch of random ideas. Here are a few of them." },
-        { label: "Motivation", title: "Why keep playing?", body: "Going up to a stranger is nerve-racking, so I added a leaderboard to make friendly competition the key motivator." }
+        { label: "Motivation", title: "Other ideas I tried to keep people playing", body: "Going up to a stranger is nerve-racking, so the game needed a reason to come back. I tried a few ideas before landing on the leaderboard:",
+          tried: [
+            { idea: "Daily streaks", flaw: "Missing one day felt like failing, and you can't force a good moment to talk to someone on a schedule." },
+            { idea: "Badges", flaw: "Fun to collect once, but people stopped caring after the first few." },
+            { idea: "A solo score", flaw: "Points meant nothing with no one to compare them to." },
+            { idea: "Real prizes", flaw: "Made it about the reward instead of the people, and isn't realistic to fund." },
+            { idea: "Matching with strangers", flaw: "Turned it back into a dating app, and felt less safe." }
+          ],
+          after: "A **leaderboard with friends** stuck: it's social, it resets every week so anyone can win, and the Winner of the Week writing the next dares makes first place worth fighting for." }
       ],
       shot: "assets/digital/gamify/screen-leaderboard.png" },
     // Clickable prototype (proto/gamify.html). To use a Figma link instead, swap this for:

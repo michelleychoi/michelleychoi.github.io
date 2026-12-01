@@ -577,6 +577,8 @@
     const f = s.findings;
     const shot = `<figure class="ts-shot">${media({ src: s.shot, ratio: "780/1688", alt: "Leaderboard screen" }, "Leaderboard screen")}</figure>`;
     const lbl = (x, n) => `<span class="mono ts-k">${String(n).padStart(2, "0")} · ${esc(x.label)}</span>`;
+    // tried: [{ idea, flaw }] = ideas considered and why each fell short, then optional "after" text (bob 2026-12-01)
+    const tried = (x) => x.tried ? `<ul class="ts-tried">${x.tried.map((t) => `<li><b>${esc(t.idea)}</b><span>${txt(t.flaw)}</span></li>`).join("")}</ul>${x.after ? `<p>${txt(x.after)}</p>` : ""}` : "";
     const refl = s.reflection ? `<div class="ts-refl"><span class="mono ts-k">${esc(s.reflection.label || "Reflection")}</span><p>${txt(s.reflection.body)}</p></div>` : "";
     let body;
     if (L === "A") body = `<div class="ts-row">${ideas}<div class="ts-t">${lbl(f[0], 1)}<h3>${esc(f[0].title)}</h3><p>${txt(f[0].body)}</p></div></div>
@@ -584,7 +586,7 @@
     else if (L === "B") body = `<div class="ts-cards"><div class="ts-card">${lbl(f[0], 1)}<h3>${esc(f[0].title)}</h3><p>${txt(f[0].body)}</p>${ideas}</div>
       <div class="ts-card ts-card2">${lbl(f[1], 2)}<h3>${esc(f[1].title)}</h3><p>${txt(f[1].body)}</p>${shot}</div></div>${refl}`;
     else body = `<div class="ts-lean"><div class="ts-li">${lbl(f[0], 1)}<div><h3>${esc(f[0].title)}</h3><p>${txt(f[0].body)}</p>${ideas}</div></div>
-      <div class="ts-li">${lbl(f[1], 2)}<div><h3>${esc(f[1].title)}</h3><p>${txt(f[1].body)}</p></div></div></div>${refl}`;
+      <div class="ts-li">${lbl(f[1], 2)}<div><h3>${esc(f[1].title)}</h3><p>${txt(f[1].body)}</p>${tried(f[1])}</div></div></div>${refl}`;
     return `<div class="s-block ts ts-${esc(L)}">${head}${body}</div>`;
   }
   // solution preview: items [{ title, body, src }] = one phone screen + short text each (Go For It, mockup 2026-12-01)
