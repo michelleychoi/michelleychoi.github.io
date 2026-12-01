@@ -1528,4 +1528,8 @@ body { transition: background-color .15s linear; }
 @media (min-width: 761px) { .grp:has(.title-beside) > .grp-head { margin-bottom: 0; } .grp:has(.title-beside) > .grp-item { margin-top: -50px; } }
 
 /* bold text in a section outro reads indigo (Go For It "now or never") */
-.s-outro b, b.ind { color: var(--name); }
+b.ind { color: var(--name); }
+/* bold phrase whose underline draws in when its block scrolls into view (Go For It duo) */
+b.ul { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; padding-bottom: 1px; transition: background-size .9s cubic-bezier(.6,0,.2,1) .45s; }
+.reveal-on .rv:not(.in) b.ul { background-size: 0 2px; }
+@media (prefers-reduced-motion: reduce) { b.ul { transition: none; } }

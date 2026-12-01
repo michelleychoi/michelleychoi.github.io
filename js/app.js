@@ -203,7 +203,7 @@
   };
   const isPlaceholder = (t) => /^\[.*\]$/.test(String(t || "").trim());
   // **bold** and *italic* in content text (bob 2026-12-01)
-  const md = (h) => h.replace(/\+\+\*\*([^*]+)\*\*\+\+/g, '<b class="ind">$1</b>').replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+  const md = (h) => h.replace(/\+\+\*\*([^*]+)\*\*\+\+/g, '<b class="ind">$1</b>').replace(/__\*\*([^*]+)\*\*__/g, '<b class="ul">$1</b>').replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
   const txt = (t) => `<span${isPlaceholder(t) ? ' class="muted"' : ""}>${md(esc(t))}</span>`;
 
   // ---------- chrome ----------
@@ -625,7 +625,7 @@
       case "rows":
         // text on the left, image on the right, one row per item, all in one section (Statler before/after plans)
         return `<div class="s-block">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}
-          <div class="rows">${s.items.map((it) => `<div class="row"><div class="row-txt">${it.label ? `<span class="mono muted">${esc(it.label)}</span>` : ""}${it.title ? `<h3>${esc(it.title)}</h3>` : ""}${it.body ? `<p>${txt(it.body)}</p>` : ""}${it.points ? `<ul class="row-pts">${it.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>
+          <div class="rows">${s.items.map((it) => `<div class="row"><div class="row-txt">${it.label ? `<span class="mono muted">${esc(it.label)}</span>` : ""}${it.title ? `<h3>${esc(it.title)}</h3>` : ""}${it.body ? `<p>${txt(it.body)}</p>` : ""}${it.points ? `<ul class="row-pts">${it.points.map((t) => `<li>${txt(t)}</li>`).join("")}</ul>` : ""}</div>
             <figure>${it.back
               // "back": click (or tap) the image to flip it over to a second image, e.g. the annotated version
               ? `<div class="plan-flip" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(it.flipLabel || "Flip image")}"><div class="pf-in"><div class="pf-front">${media(it, it.caption || it.title)}</div><div class="pf-back">${media(it.back, it.back.alt || it.title)}</div></div></div>
