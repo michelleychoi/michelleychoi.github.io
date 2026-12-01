@@ -448,7 +448,7 @@ const DIFF=['Easy','Medium','Hard'],BAR=['var(--g-yellow)','var(--g-magenta)','v
 const FRIENDS=[{n:'Jamie',p:500,sub:'12 cards · 9 done',g:'michelle',pal:'0,1',bg:'#fff4cc'},{n:'Priya',p:300,sub:'3 cards passed',g:'#245496',pal:'soft',bg:'#ecebff'},{n:'Sam',p:200,sub:'on a streak',g:'sam',pal:'0,2',bg:'#fff4cc'},{n:'Leo',p:100,sub:'1 card open',g:'leo',pal:'1,3',bg:'#ffe3ee'}];
 let S;
 function reset(){S={screen:'s-lock',card:0,you:400,week:0,done:null,timer:null,left:900,ended:false,tab:'t-lb',hist:[
-  {t:'Tell a stranger they\'re cute, then take a pic together',sub:'Got name ✓ · number ✓',tag:['ok','Completed'],p:'+150',bg:'linear-gradient(140deg,#ff6fae,#8a4dff)',g:'michelle',pal:'0,1',name:'Alex',num:'Saved ✓',fin:'6:12',diff:'Easy',date:0,rate:8},
+  {t:'Tell a stranger they\'re cute, then take a pic together',sub:'Got name ✓ · number ✓',tag:['ok','Completed'],p:'+150',bg:'linear-gradient(140deg,#ff6fae,#8a4dff)',img:'../assets/digital/gamify/proof-photo.jpg',g:'michelle',pal:'0,1',name:'Alex',num:'Saved ✓',fin:'6:12',diff:'Easy',date:0,rate:8},
   {t:'DM whoever you land on in your stories',sub:'Got name ✓ · number ✗',tag:['inc','Time ran out'],p:'+0',bg:'linear-gradient(140deg,#6f8cff,#5a46f0)',g:'#245496',pal:'soft',name:'Sasha',num:'—',fin:'—',diff:'Medium',date:1,rate:0}]};}
 
 // ---------- navigation ----------
@@ -518,12 +518,12 @@ $('#gen-go').onclick=()=>{const n=$$('#who span.on').length;if(!n){toast('Pick a
 // ---------- profile ----------
 function renderProf(){const done=13+S.hist.filter(h=>h.fresh).length;$('#p-done').textContent=done;$('#p-pts').textContent=S.you;$('#p-sub').textContent='@username · '+ordinal(people(S.you).findIndex(p=>p.me)+1)+' this week';
   $('#p-dates').textContent=3+S.hist.filter(h=>h.fresh&&h.date===0).length;
-  $('#hist').innerHTML=S.hist.map((h,i)=>`<div class="h${h.fresh&&!h.seen?' new':''}" data-i="${i}"><div class="ph" style="background:${h.bg}">${G(h.g,h.pal,44)}<span class="cam"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0f100d" stroke-width="2.4"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/></svg></span></div>
+  $('#hist').innerHTML=S.hist.map((h,i)=>`<div class="h${h.fresh&&!h.seen?' new':''}" data-i="${i}"><div class="ph" style="background:${h.img?`url(${h.img}) 45% 50%/cover`:h.bg}">${h.img?'':G(h.g,h.pal,44)}<span class="cam"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0f100d" stroke-width="2.4"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/></svg></span></div>
     <div class="tx"><b>${h.t}</b><span class="sub">${h.sub}</span><div class="meta"><span class="tag ${h.tag[0]}">${h.tag[1]}</span><span class="p">${h.p}</span></div></div></div>`).join('');
   S.hist.forEach(h=>h.seen=true);glyphs($('#hist'));$$('#hist .h').forEach(el=>el.onclick=()=>openSheet(+el.dataset.i));}
 function ordinal(n){return n+(['th','st','nd','rd'][n]||'th')}
 let cur=null;
-function openSheet(i){cur=S.hist[i];const h=cur;$('#sh-photo').style.background=h.bg;$('#sh-photo').innerHTML=G(h.g,h.pal,90)+`<span class="chip" style="position:absolute;left:14px;bottom:14px">Proof</span><span class="chip ink" style="position:absolute;right:14px;top:14px">${h.p} pts</span>`;
+function openSheet(i){cur=S.hist[i];const h=cur;$('#sh-photo').style.background=h.img?`url(${h.img}) center/cover`:h.bg;$('#sh-photo').style.height=h.img?'auto':'';$('#sh-photo').style.aspectRatio=h.img?'4/3':'';$('#sh-photo').innerHTML=(h.img?'':G(h.g,h.pal,90))+`<span class="chip" style="position:absolute;left:14px;bottom:14px">Proof</span><span class="chip ink" style="position:absolute;right:14px;top:14px">${h.p} pts</span>`;
   $('#sh-h').textContent=h.t;$('#sh-kv').innerHTML=[['Their name',h.name],['Number',h.num],['Finished in',h.fin],['Difficulty',h.diff]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
   glyphs($('#sh-photo'));paintSheet();$('#sheet').classList.add('on');}
 function paintSheet(){$$('#yn span').forEach((s,i)=>s.classList.toggle('on',cur.date===i));
