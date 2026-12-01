@@ -1498,3 +1498,11 @@ body { transition: background-color .15s linear; }
 .duo-vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* The Solution: screens and text centered in each column (bob picked B, 2026-12-01) */
 .sol-ph { margin-inline: auto; } .sol-it { text-align: center; } .sol-it p { margin-inline: auto; }
+/* build-in image (Go For It User Flow): covers in the image's own background fade away step by step */
+.has-build { position: relative; }
+.has-build .build { display: none; }
+.has-build.armed .build { display: block; position: absolute; inset: 0; pointer-events: none; }
+.has-build .build i { position: absolute; background: #f3f2f0; transition: opacity .45s ease calc(var(--d) * 190ms); }
+.has-build.go .build i { opacity: 0; }
+/* clearer phone edge around the looping recordings (bob 2026-12-01) */
+.duo-vid { box-shadow: 0 0 0 1.5px rgba(15,16,13,.22), 0 18px 36px -18px rgba(40,30,120,.35); }
