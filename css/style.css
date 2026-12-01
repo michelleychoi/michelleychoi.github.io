@@ -1489,3 +1489,5 @@ body { transition: background-color .15s linear; }
 
 .h-wrap h2 { margin-top: 0; }
 .s-block > .h-wrap { margin-bottom: 0; }
+/* The Solution: tighter gap between the group title and "A dare game..." (bob 2026-12-01) */
+.grp:has(.sol) > .grp-head { margin-bottom: calc(-1 * clamp(20px, 4vw, 44px)); }
