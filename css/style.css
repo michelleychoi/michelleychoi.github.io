@@ -1056,11 +1056,11 @@ html.phased, html.phased body { height: 100%; overflow: hidden; overscroll-behav
    Drawn on a canvas (peekGirl in app.js); lines use --ink, eye shine --paper, neckline the --s-* stream colours. */
 .cover2 .peek-girl { position: absolute; right: 1.5vw; bottom: 0; height: min(66vh, 58vw); aspect-ratio: 1119 / 1160; width: auto; margin: 0; pointer-events: none; z-index: 0; color: var(--ink); --pg-hl: var(--paper); }
 @media (max-width: 760px) { .cover2 .peek-girl { height: 19vh; right: 2vw; bottom: 60px; } }
-/* 2026-11-30 (bob): she slides in from the right edge on load and stops at her usual spot; the wave starts once she lands (peekGirl) */
+/* 2026-12-01 (bob): she fades in with a tiny drift from the right on load (replaced the 2026-11-30 slide from the right); the wave starts once she is in (peekGirl) */
+.cover2 .peek-girl { animation: girl-swoop 1.8s cubic-bezier(.25,.6,.3,1) .35s both; }
+/* v6 (bob: a little bit of slide, mostly fade): drifts in ~40px from the right while fading */
 .home.cover2 { overflow-x: clip; }
-.cover2 .peek-girl { animation: girl-swoop 2.4s cubic-bezier(.33,0,.2,1) .35s both; }
-/* v3 (bob: only as far as where she sits): starts just past the right edge of the screen and slides straight in to her spot, no tilt, no fade */
-@keyframes girl-swoop { from { transform: translateX(calc(100% + 2vw)); } to { transform: none; } }
+@keyframes girl-swoop { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cover2 .peek-girl { animation: none; } }
 
 /* text beside an image in a pair (Statler reflection next to the board, 2026-11-23) */
