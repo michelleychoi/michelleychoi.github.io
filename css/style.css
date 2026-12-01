@@ -1496,3 +1496,5 @@ body { transition: background-color .15s linear; }
 /* duo: looping prototype recordings (Go For It Profile + Task Generator, 2026-12-01) */
 .duo-vid { border-radius: 20px; overflow: hidden; background: transparent; }
 .duo-vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* The Solution: screens and text centered in each column (bob picked B, 2026-12-01) */
+.sol-ph { margin-inline: auto; } .sol-it { text-align: center; } .sol-it p { margin-inline: auto; }
