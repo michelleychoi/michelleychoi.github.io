@@ -42,7 +42,7 @@ addProject({
         { src: "assets/digital/gamify/sketch-1.jpg?v=202611161855", ratio: "1500/2000", caption: "Early sketch" }
       ],
       // outro: short paragraph under the images
-      outro: "Starting off, I knew I wanted an app centered around quick, thrilling tasks under timer pressure. A \"now or never\" push. I wanted it to feel less like dating and more like a dare between friends: a little scary, a little silly, and over before you can back out. My pitch board mapped out that first rush: a surprise alert, a dare you can't predict, and 15 minutes to go for it." },
+      outro: "Starting off, I knew I wanted an app centered around quick, thrilling tasks under timer pressure. A **\"now or never\"** push. I wanted it to feel less like dating and more like a dare between friends: a little scary, a little silly, and over before you can back out. My pitch board mapped out that first rush: a surprise alert, a dare you can't predict, and 15 minutes to go for it." },
     // Research: why endless swiping falls short (sources verified 2026-11-28; see mockups/gfi-research/)
     { group: "Early Exploration", type: "research", heading: "Why Not Just Swipe?",
       intro: "I wanted to know if the burnt-out swiping feeling was just me. It wasn't. The problem isn't the swipe itself (my dare cards use one!). It's an endless pile of people you never actually meet.",
