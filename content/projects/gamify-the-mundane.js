@@ -56,7 +56,7 @@ addProject({
       ]},
     { group: "Making It a Game", type: "text", heading: "Why would anyone come back to something this scary?", wide: true,
       body: "Here's where I hit a wall: why would anyone keep coming back to do something so nerve-racking? My solution was a **leaderboard with friends** — join with a group and compete for points. The points depend on the task's difficulty, how fast you finish, and how many cards you accept versus pass. The \"**Winner of the Week**\" then unlocks the Task Generator and *writes the dares* for everyone else's next round, so passing has a real cost: you might get stuck with whatever the winner dreams up." },
-    { group: "Making It a Game", type: "image", heading: "Harder dares are worth more.", src: "assets/digital/gamify/difficulty-cards.jpg", ratio: "3200/1440", caption: "Easy 150, Medium 250, Hard 400. Passing costs part of the card, and running out of time earns nothing." },
+    { group: "Making It a Game", type: "image", heading: "Harder dares are worth more.", src: "assets/digital/gamify/difficulty-cards.jpg", ratio: "3200/1440", caption: "Easy 150, Medium 250, Hard 400, plus 50 for finishing in under 5 minutes. Passing costs part of the card, and running out of time earns nothing." },
     { group: "Making It a Game", type: "duo", layout: "note", items: [
       { heading: "Profile", src: "assets/digital/gamify/screen-proof.png?v=202611161905", video: "assets/digital/gamify/loop-profile-3.mp4", poster: "assets/digital/gamify/loop-profile-3-poster.jpg", caption: "Photo proof staged with friends :)", tag: "Profile sheet", body: "Keeps a history of every card, and becomes a little portfolio of the people you met by taking a chance.", points: ["Photo proof with the time it was taken and points earned", "Their name and number, how fast you finished, and the difficulty", "Going on a date? Yes or no, plus a 1–10 rating"], color: "magenta" },
       { heading: "Task Generator", src: "assets/digital/gamify/screen-generator-locked.png?v=202611161905", video: "assets/digital/gamify/loop-gen.mp4?v=1", poster: "assets/digital/gamify/loop-gen-poster.jpg?v=1", tag: "Locked state", body: "The tab everyone wants. It stays locked unless you're Winner of the Week.", points: ["Blurred form hints at what you're missing", "Progress bar shows how far behind first place you are", "Gives a reason to accept harder cards instead of passing"] }
@@ -112,12 +112,12 @@ addProject({
     // Clickable prototype (proto/gamify.html). To use a Figma link instead, swap this for:
     // { type: "figma", heading: "Interactive Prototype", url: "https://www.figma.com/..." },
     // live: tag on the phone; tapNote: handwritten hint; shift: page background fades to light lilac here
-    { group: "Try It", type: "embed", heading: "Try the Prototype", src: "proto/gamify.html?v=202612010728", title: "Go For It clickable prototype",
+    { group: "Try It", type: "embed", heading: "Try the Prototype", src: "proto/gamify.html?v=202612010754", title: "Go For It clickable prototype",
       live: "Live · tap to play", tapNote: "start here! tap the notification", shift: true, titleBeside: true,
       aside: [
         { label: "01 · Alert", body: "Tap the notification to open your card." },
         { label: "02 · Card", body: "Drag the card left to pass or right to go for it, or use the buttons. Passing costs points and deals the next dare." },
-        { label: "03 · Countdown", body: "The 15-minute timer runs for real. Snap a photo, then submit your proof." },
+        { label: "03 · Countdown", body: "The 15-minute timer runs for real. Snap a photo, then submit your proof. Finish in under 5 minutes for a +50 speed bonus." },
         { label: "04 · Tabs", body: "Watch the leaderboard update. Skip to Sunday on the Task Generator to unlock it as Winner of the Week, then open a past card on your profile to rate the date." }
       ]},
     { group: "Reflection", type: "learnings", heading: "What I learned:",
