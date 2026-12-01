@@ -174,6 +174,7 @@ canvas.g{display:block}
 .island{background:rgba(0,0,0,.45);height:24px;top:13px;width:112px}
 /* task card centered vertically under the header (bob 2026-11-30) */
 #s-task{display:flex;flex-direction:column;padding-bottom:34px}#s-task .deck{margin-top:auto;flex:none}#s-task .hint{margin-bottom:auto}
+.miss{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff}.miss i{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1}.miss.big{gap:12px}.miss.big i{font-size:26px}
 </style></head><body>
 
 </head><body>
@@ -450,7 +451,7 @@ const FRIENDS=[{n:'Jamie',p:500,sub:'12 cards · 9 done',g:'michelle',pal:'0,1',
 let S;
 function reset(){S={screen:'s-lock',card:0,you:400,week:0,done:null,timer:null,left:900,ended:false,tab:'t-lb',hist:[
   {t:'Tell a stranger they\'re cute, then take a pic together',sub:'Got name ✓ · number ✓',tag:['ok','Completed'],p:'+150',bg:'linear-gradient(140deg,#ff6fae,#8a4dff)',img:'../assets/digital/gamify/proof-photo.jpg',g:'michelle',pal:'0,1',name:'Alex',num:'Saved ✓',fin:'6:12',diff:'Easy',date:0,rate:8},
-  {t:'DM whoever you land on in your stories',sub:'Got name ✓ · number ✗',tag:['inc','Time ran out'],p:'+0',bg:'linear-gradient(140deg,#6f8cff,#5a46f0)',g:'#245496',pal:'soft',name:'Sasha',num:'—',fin:'—',diff:'Medium',date:1,rate:0}]};}
+  {t:'DM whoever you land on in your stories',sub:'Got name ✓ · number ✗',tag:['inc','Time ran out'],p:'+0',bg:'linear-gradient(140deg,#6f8cff,#5a46f0)',g:'#245496',pal:'soft',miss:true,name:'Sasha',num:'—',fin:'—',diff:'Medium',date:1,rate:0}]};}
 
 // ---------- navigation ----------
 const order=['s-lock','s-task','s-cd','s-tabs'];
@@ -519,12 +520,12 @@ $('#gen-go').onclick=()=>{const n=$$('#who span.on').length;if(!n){toast('Pick a
 // ---------- profile ----------
 function renderProf(){const done=13+S.hist.filter(h=>h.fresh).length;$('#p-done').textContent=done;$('#p-pts').textContent=S.you;$('#p-sub').textContent='@mychoi1881 · '+ordinal(people(S.you).findIndex(p=>p.me)+1)+' this week';
   $('#p-dates').textContent=3+S.hist.filter(h=>h.fresh&&h.date===0).length;
-  $('#hist').innerHTML=S.hist.map((h,i)=>`<div class="h${h.fresh&&!h.seen?' new':''}" data-i="${i}"><div class="ph" style="background:${h.img?`url(${h.img}) 45% 50%/cover`:h.bg}">${h.img?'':G(h.g,h.pal,44)}<span class="cam"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0f100d" stroke-width="2.4"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/></svg></span></div>
+  $('#hist').innerHTML=S.hist.map((h,i)=>`<div class="h${h.fresh&&!h.seen?' new':''}" data-i="${i}"><div class="ph" style="background:${h.img?`url(${h.img}) 45% 50%/cover`:h.bg}">${h.miss?`<span class="miss"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="20"/><circle cx="17" cy="20" r="1.6" fill="#fff"/><circle cx="31" cy="20" r="1.6" fill="#fff"/><path d="M16 33c4.5-5 11.5-5 16 0"/></svg><i>next time!</i></span>`:h.img?'':G(h.g,h.pal,44)}${h.miss?'':`<span class="cam"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0f100d" stroke-width="2.4"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/></svg></span>`}</div>
     <div class="tx"><b>${h.t}</b><span class="sub">${h.sub}</span><div class="meta"><span class="tag ${h.tag[0]}">${h.tag[1]}</span><span class="p">${h.p}</span></div></div></div>`).join('');
   S.hist.forEach(h=>h.seen=true);glyphs($('#hist'));$$('#hist .h').forEach(el=>el.onclick=()=>openSheet(+el.dataset.i));}
 function ordinal(n){return n+(['th','st','nd','rd'][n]||'th')}
 let cur=null;
-function openSheet(i){cur=S.hist[i];const h=cur;$('#sh-photo').style.background=h.img?`url(${h.img}) center/cover`:h.bg;$('#sh-photo').style.height=h.img?'auto':'';$('#sh-photo').style.aspectRatio=h.img?'4/3':'';$('#sh-photo').innerHTML=(h.img?'':G(h.g,h.pal,90))+`<span class="chip" style="position:absolute;left:14px;bottom:14px">Proof</span><span class="chip ink" style="position:absolute;right:14px;top:14px">${h.p} pts</span>`;
+function openSheet(i){cur=S.hist[i];const h=cur;$('#sh-photo').style.background=h.img?`url(${h.img}) center/cover`:h.bg;$('#sh-photo').style.height=h.img?'auto':'';$('#sh-photo').style.aspectRatio=h.img?'4/3':'';$('#sh-photo').innerHTML=(h.miss?`<span class="miss big"><svg width="84" height="84" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="20"/><circle cx="17" cy="20" r="1.6" fill="#fff"/><circle cx="31" cy="20" r="1.6" fill="#fff"/><path d="M16 33c4.5-5 11.5-5 16 0"/></svg><i>Better luck next time!</i></span>`:h.img?'':G(h.g,h.pal,90))+(h.miss?'':`<span class="chip" style="position:absolute;left:14px;bottom:14px">Proof</span>`)+`<span class="chip ink" style="position:absolute;right:14px;top:14px">${h.p} pts</span>`;
   $('#sh-h').textContent=h.t;$('#sh-kv').innerHTML=[['Their name',h.name],['Number',h.num],['Finished in',h.fin],['Difficulty',h.diff]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
   glyphs($('#sh-photo'));paintSheet();$('#sheet').classList.add('on');}
 function paintSheet(){$$('#yn span').forEach((s,i)=>s.classList.toggle('on',cur.date===i));
