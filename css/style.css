@@ -1586,6 +1586,6 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 }
 
 /* Statler: rounded corners on every image and video, except the final board (bob, 2026-12-01) */
-#app[data-page="statler-hotel-redesign"] :is(.media, .ph, video, .pf-in, .pf-front, .pf-back, .pg-btn, figure img, .s-block img:not(.tile)) { border-radius: 14px; }
+#app[data-page="statler-hotel-redesign"] :is(.media, .ph, video, .pf-in, .pf-front, .pf-back, .pg-btn, figure img, .s-block img:not(.tile)) { border-radius: 9px; } /* was 14px, bob: slightly less rounded */
 #app[data-page="statler-hotel-redesign"] :is(.media, .pf-in, .pg-btn, .ph) { overflow: hidden; }
 #app[data-page="statler-hotel-redesign"] .media:has(img[src*="final-board"]), #app[data-page="statler-hotel-redesign"] img[src*="final-board"] { border-radius: 0; }
