@@ -32,17 +32,20 @@ addProject({
         { title: "Room to Work Outside", points: ["Lots of outdoor collaborative space, so students can work among the trees that surround the building"] },
         { title: "A Home for Project Teams", points: ["A hub for Cornell engineering project teams like Baja, who have nowhere else on campus to build and work"] }
       ]},
-    { group: "The Site", type: "cols", heading: "What We Found",
-      intro: "Walking the site, we found a building that is easy to miss.",
-      items: [
-        { title: "Hidden by Trees", points: ["Dense tree cover blocks long views, and there is no landmark to signal the building"] },
-        { title: "Hard to Read", points: ["Signs are too small to read from a distance, and the entrance has no visual emphasis"] },
-        { title: "Dark at Night", points: ["Little lighting along the paths, so the doors are hard to find after dark"] }
-      ]},
-    { group: "The Site", type: "gallery", heading: "Two Ways In, Both Through the Trees", justify: true, images: [
-      { src: "assets/digital/makerhub/site-beebe-lake-side.jpg", ratio: "1600/1200", caption: "By car, from the Beebe Lake side" },
-      { src: "assets/digital/makerhub/site-mann-path.jpg", ratio: "1624/1080", caption: "On foot, down the paths behind Mann Library",
-        arrows: { box: "0 0 1624 1080", paths: [["M447 1052 L722 478", "M726 524 L722 478 L684 504"], ["M1190 330 L848 566", "M868 524 L848 566 L894 562"]] } }
+    // What We Found cards stacked on the left, Two Ways In photos stacked on the right (bob, 2026-12-01)
+    { group: "The Site", type: "pair", cols: "1/1 6/5", items: [
+      { type: "cols", heading: "What We Found",
+        intro: "Walking the site, we found a building that is easy to miss.",
+        items: [
+          { title: "Hidden by Trees", points: ["Dense tree cover blocks long views, and there is no landmark to signal the building"] },
+          { title: "Hard to Read", points: ["Signs are too small to read from a distance, and the entrance has no visual emphasis"] },
+          { title: "Dark at Night", points: ["Little lighting along the paths, so the doors are hard to find after dark"] }
+        ]},
+      { type: "gallery", heading: "Two Ways In, Both Through the Trees", columns: 1, images: [
+        { src: "assets/digital/makerhub/site-beebe-lake-side.jpg", ratio: "1600/1200", caption: "By car, from the Beebe Lake side" },
+        { src: "assets/digital/makerhub/site-mann-path.jpg", ratio: "1624/1080", caption: "On foot, down the paths behind Mann Library",
+          arrows: { box: "0 0 1624 1080", paths: [["M447 1052 L722 478", "M726 524 L722 478 L684 504"], ["M1190 330 L848 566", "M868 524 L848 566 L894 562"]] } }
+      ]}
     ]},
 
     { group: "The Approach", type: "text", heading: "Designing a Third Space",

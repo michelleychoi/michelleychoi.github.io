@@ -1562,3 +1562,14 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .has-arrows.go .arw .hd { stroke-dashoffset: 0; transition: stroke-dashoffset .22s ease-out calc(.85s + var(--i) * .45s); }
 @media (max-width: 700px) { .arw path { stroke-width: 14; } }
 @media (prefers-reduced-motion: reduce) { .arw path { stroke-dashoffset: 0; } }
+
+/* MakerHub: cards stack when a cols block sits in a pair (What We Found, 2026-12-01) */
+.pair .cols { grid-template-columns: 1fr; }
+.pair > div:has(> .s-block > .cols) { align-self: start; }
+
+/* Statler materials: swatches sit on the page background and rise in one after another (2026-12-01) */
+.media.has-tiles { position: relative; background: none; overflow: visible; container-type: inline-size; }
+.media.has-tiles img.tile { padding: 0; border: 0; background: none; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.has-tiles .tile { position: absolute; object-fit: cover; border-radius: 2.3cqw; opacity: 0; translate: 0 18px; scale: .96; }
+.has-tiles.go .tile { opacity: 1; translate: 0 0; scale: 1; transition: opacity .5s ease calc(var(--i) * 80ms), translate .7s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 80ms), scale .7s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 80ms); }
+@media (prefers-reduced-motion: reduce) { .has-tiles .tile { opacity: 1; translate: none; scale: 1; } }
