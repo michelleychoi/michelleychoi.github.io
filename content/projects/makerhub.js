@@ -6,6 +6,7 @@ addProject({
   title: "CU MakerHub",
   kicker: "Construction Commission · Group Project",
   year: "2026",
+  timeline: "February to March 2026", // shown instead of Year on the project page
   tags: "Construction commission\nGroup project", // short details shown on the home Design screen
   noYearDot: true, // no dots: "Construction commission" on one line, "Group project 2026" on the next
   role: "Designer (team of 4)",
