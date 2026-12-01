@@ -82,12 +82,12 @@ addProject({
       { src: "assets/digital/makerhub/garage.jpg", ratio: "837/705", caption: "The garage: glass panels show off the project teams' racecars and student work" }
     ]},
 
-    { group: "Materials & Moodboard", type: "pair", cols: "1425/1300 2200/1238", items: [
+    { group: "Materials & Moodboard", type: "pair", cols: "1425/1300 2174/950", items: [
       { type: "image", heading: "Materials",
         intro: "Inspired by Ithaca's natural landscape: sage green, cream, and brown, with Cornell carnelian as the accent.",
         src: "assets/digital/makerhub/materials.jpg?v=202611160338", ratio: "1425/1300" },
       { type: "image", heading: "Moodboard",
-        src: "assets/digital/makerhub/moodboard.jpg", ratio: "2200/1238" }
+        src: "assets/digital/makerhub/moodboard-v2.jpg", ratio: "2174/950" }, // title cropped off (bob, 2026-12-01); moodboard.jpg kept
     ]},
 
     { group: "My Role", type: "pair", cols: "3/4 5/4", items: [

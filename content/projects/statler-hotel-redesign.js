@@ -122,18 +122,18 @@ addProject({
       ]},
     { group: "Lighting & Materials", type: "pair", items: [
         { type: "image", heading: "Materials Palette",
-        intro: "Walnut and white oak veneers, Calacatta marble, espresso brown leather, green suede, and cream bouclé.",
+        intro: "Walnut and white oak veneers, cream marble, cognac leather, green suede, and cream bouclé.",
         src: "assets/digital/statler/materials-v4.jpg", ratio: "1060/785", alt: "Materials palette swatches",
         tiles: { box: [1060, 785], items: [
           { src: "assets/digital/statler/mat-tile-1.jpg", x: 0, y: 0, w: 187, h: 175 },
-          { src: "assets/digital/statler/mat-tile-2.jpg", x: 0, y: 207, w: 187, h: 577 },
-          { src: "assets/digital/statler/mat-tile-3.jpg", x: 218, y: 0, w: 187, h: 593 },
+          { src: "assets/digital/statler/mat-tile-2-cream.jpg", x: 0, y: 207, w: 187, h: 577 },
+          { src: "assets/digital/statler/mat-tile-3-amber.jpg", x: 218, y: 0, w: 187, h: 593 },
           { src: "assets/digital/statler/mat-tile-4.jpg", x: 218, y: 609, w: 187, h: 175 },
-          { src: "assets/digital/statler/mat-tile-5.jpg", x: 436, y: 0, w: 186, h: 784 },
+          { src: "assets/digital/statler/mat-tile-5-leather.jpg", x: 436, y: 0, w: 186, h: 784 },
           { src: "assets/digital/statler/mat-tile-6.jpg", x: 654, y: 0, w: 187, h: 176 },
           { src: "assets/digital/statler/mat-tile-7.jpg", x: 654, y: 192, w: 187, h: 593 },
           { src: "assets/digital/statler/mat-tile-8.jpg", x: 873, y: 0, w: 187, h: 592 },
-          { src: "assets/digital/statler/mat-tile-9.jpg", x: 873, y: 609, w: 187, h: 176 }
+          { src: "assets/digital/statler/mat-tile-9-leather.jpg", x: 873, y: 609, w: 187, h: 176 }
         ] } }, // swatches cut from materials-v4.jpg so they sit on the page color and animate in (bob, 2026-12-01) // bob's new palette, red velvet recolored to olive suede, black marble to cream with gold veins (2026-12-01); v3 (cooler) and v2 kept
         { type: "image", heading: "Furniture",
         intro: "All from Restoration Hardware: the Belgian Track Arm sofa, the Arno counter stool, and an antique Baktiary rug.",
