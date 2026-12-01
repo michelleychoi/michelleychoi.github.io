@@ -43,7 +43,7 @@ addProject({
     { group: "The Original Space", type: "gallery", heading: "The Lounge Today", columns: 2, justify: true, images: [
       { src: "assets/digital/statler/lobby-photo-1.jpg", ratio: "600/400", caption: "Hidden lounge entry" },
       { src: "assets/digital/statler/lobby-photo-2.jpg", ratio: "862/575", caption: "Cramped, grouped open seating" },
-      { src: "assets/digital/statler/today-bar-3x2.jpg", ratio: "1246/831", caption: "Cramped bar" } // cropped to 3:2 to match the other two (bob, 2026-12-01)
+      { src: "assets/digital/statler/today-bar-v2.jpg", ratio: "1500/1000", caption: "Cramped bar" } // cropped to 3:2 to match the other two (bob, 2026-12-01)
     ]},
 
     // 02 progress: first ideas, white SketchUp model, flythrough
