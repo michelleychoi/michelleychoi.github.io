@@ -1614,3 +1614,12 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 
 /* brief with no heading sits right under the group title (MakerHub, bob 2026-12-01) */
 .brief.bare { margin-top: -22px; }
+
+/* heroSplit "under": cover at its old size, kicker + title at the photo's top edge and context at its bottom edge; role/tools/timeline as the normal row beneath (bob, 2026-12-01) */
+.hero-split.hs-under { grid-template-columns: minmax(0, 1.585fr) minmax(0, 1fr); align-items: center; gap: 32px; }
+.hs-under .hs-img .media { height: auto; }
+.hs-under .hs-txt { display: grid; gap: 14px; }
+.hs-txt .hs-top, .hs-txt .hs-bot { display: grid; gap: 14px; }
+.hs-row { margin: 28px 0 0; }
+@media (max-width: 760px) { .hero-split.hs-under { grid-template-columns: 1fr; gap: 18px; } .hs-row { margin-top: 18px; } }
+.hs-row div { align-content: start; }

@@ -16,10 +16,10 @@ addProject({
   summaryExtend: 140, // px past the title's right edge (bob wanted it a little wider)
   summary:
     "As part of a collaborative design project, I was tasked with reimagining the Statler Hotel's Regent Lounge into a warm social hub that guests can find and actually use.",
-  cover: { src: "assets/digital/statler/cover-lounge-3.jpg", ratio: "16/10", alt: "Rendered lounge with a curved white sofa, wood-slat wall and café counter" },
+  cover: { src: "assets/digital/statler/cover-lounge-crop-v2.jpg", ratio: "1177/660", alt: "Rendered lounge with a curved white sofa, wood-slat wall and café counter" },
 
   // brief sits beside a smaller cover photo at the top (bob, 2026-11-23)
-  heroSplit: true, // cover left, title + context + role/tools/timeline right, no Project Brief (bob, 2026-12-01); sideBrief kept below but unused
+  heroSplit: "under", // cover left, title + context + role/tools/timeline right, no Project Brief (bob, 2026-12-01); sideBrief kept below but unused
   sideBrief: { type: "brief", heading: "Project Brief", items: [
     { label: "Project", value: "The Statler Hotel, Regent Lounge" },
     { label: "Goal", value: "Make it a warm social anchor guests can actually utilize and wayfind easily." }

@@ -803,11 +803,11 @@
     // heroSplit: cover on the left, kicker + title + context + role/tools/timeline on the right, all at the top (Statler, bob 2026-12-01)
     if (p.heroSplit) return header(p.tab) + `<main class="view project-view">
       <section class="wrap p-head hs-head"><a class="crumb mono muted" href="#${p.tab}">← ${esc(S.tabs[p.tab].label)}</a>
-        <div class="hero-split"><div class="hs-img">${media(p.cover, "Cover image")}</div>
-          <div class="hs-txt"><span class="mono muted">${esc(p.kicker)}</span>
-            <div class="p-title"><h1>${esc(p.title)}</h1></div>
-            ${p.summaryLabel ? `<span class="summary-label mono muted">${esc(p.summaryLabel)}</span>` : ""}<p class="summary">${txt(p.summary)}</p>
-            <dl class="spec hs-spec">${spec}</dl></div></div>
+        <div class="hero-split${p.heroSplit === "under" ? " hs-under" : ""}"><div class="hs-img">${media(p.cover, "Cover image")}</div>
+          <div class="hs-txt"><div class="hs-top"><span class="mono muted">${esc(p.kicker)}</span>
+            <div class="p-title"><h1>${esc(p.title)}</h1></div></div>
+            <div class="hs-bot">${p.summaryLabel ? `<span class="summary-label mono muted">${esc(p.summaryLabel)}</span>` : ""}<p class="summary">${txt(p.summary)}</p></div>
+            ${p.heroSplit === "under" ? "" : `<dl class="spec hs-spec">${spec}</dl>`}</div></div>${p.heroSplit === "under" ? `<dl class="spec hs-row">${spec}</dl>` : ""}
       </section>
       <section class="wrap sections">${sectionsHTML(p.sections || [])}</section>
       <section class="wrap proj-end">
