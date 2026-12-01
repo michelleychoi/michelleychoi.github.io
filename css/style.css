@@ -1528,4 +1528,4 @@ body { transition: background-color .15s linear; }
 @media (min-width: 761px) { .grp:has(.title-beside) > .grp-head { margin-bottom: 0; } .grp:has(.title-beside) > .grp-item { margin-top: -50px; } }
 
 /* bold text in a section outro reads indigo (Go For It "now or never") */
-.s-outro strong { color: var(--name); }
+.s-outro b, b.ind { color: var(--name); }

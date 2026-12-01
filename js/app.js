@@ -203,7 +203,7 @@
   };
   const isPlaceholder = (t) => /^\[.*\]$/.test(String(t || "").trim());
   // **bold** and *italic* in content text (bob 2026-12-01)
-  const md = (h) => h.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+  const md = (h) => h.replace(/\+\+\*\*([^*]+)\*\*\+\+/g, '<b class="ind">$1</b>').replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
   const txt = (t) => `<span${isPlaceholder(t) ? ' class="muted"' : ""}>${md(esc(t))}</span>`;
 
   // ---------- chrome ----------
