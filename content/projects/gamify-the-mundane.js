@@ -120,10 +120,10 @@ addProject({
         { label: "03 · Countdown", body: "The 15-minute timer runs for real. Snap a photo, then submit your proof." },
         { label: "04 · Tabs", body: "Watch the leaderboard update. Skip to Sunday on the Task Generator to unlock it as Winner of the Week, then open a past card on your profile to rate the date." }
       ]},
-    { group: "Reflection", type: "learnings", heading: "What I learned.",
+    { group: "Reflection", type: "learnings", heading: "What I learned:",
       items: [
-        { title: "A game needs a reason to come back", body: "My first version was just scary dares. It only became a game once there was something to win: points, a leaderboard, and the power to write next week's cards." },
-        { title: "Design for the nervous player", body: "The hardest part of meeting someone new is the first step, so every screen had to make going for it feel easier than backing out. [Your own words here: what would you do differently next time?]" }
+        { title: "Design for the nervous player", body: "The hardest part of meeting someone new is the first step, so every screen had to make going for it feel easier than backing out. Next time, I'd test that first moment out in the real world, watching people open a card and decide on the spot, instead of only asking them about it afterward." },
+        { title: "A game needs a reason to come back", body: "My first version was just scary dares. It only became a game once there was something to win: points, a leaderboard, and the power to write next week's cards." }
       ]},
   ]
 });
