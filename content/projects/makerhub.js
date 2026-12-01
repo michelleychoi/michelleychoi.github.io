@@ -33,7 +33,7 @@ addProject({
         { title: "A Home for Project Teams", points: ["A hub for Cornell engineering project teams like Baja, who have nowhere else on campus to build and work"] }
       ]},
     // What We Found cards stacked on the left, Two Ways In photos stacked on the right (bob, 2026-12-01)
-    { group: "The Site", type: "pair", cols: "1/1 6/5", items: [
+    { group: "The Site", type: "pair", fit: true, items: [ // fit: photos sized so they end level with the cards
       { type: "cols", heading: "What We Found",
         intro: "Walking the site, we found a building that is easy to miss.",
         items: [

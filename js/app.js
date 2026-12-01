@@ -47,7 +47,7 @@
     if (img.tiles) { const [W, H] = img.tiles.box; const pc = (v, t) => (v / t * 100).toFixed(3) + "%";
       return `<div class="media has-tiles" style="aspect-ratio:${W}/${H}" role="img" aria-label="${esc(img.alt || img.caption || "Materials")}">${img.tiles.items.map((t, i) => `<img class="tile" src="${esc(t.src)}" alt="" loading="lazy" decoding="async" style="left:${pc(t.x, W)};top:${pc(t.y, H)};width:${pc(t.w, W)};height:${pc(t.h, H)};--i:${i}">`).join("")}</div>`; }
     // arrows: { "0 0 w h", paths: [[line, head], ...] } solid arrows that draw in one after another when scrolled into view (MakerHub, 2026-12-01)
-    if (img.arrows) return `<div class="media has-arrows" style="aspect-ratio:${esc(ratio)}"><img src="${esc(img.src)}" alt="${esc(img.alt || img.caption || "")}" loading="lazy" decoding="async"><svg class="arw" viewBox="${esc(img.arrows.box)}" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${img.arrows.paths.map((a, i) => a.map((d, k) => `<path class="${k ? "hd" : "ln"}" style="--i:${i}" pathLength="1" d="${esc(d)}"/>`).join("")).join("")}</svg></div>`;
+    if (img.arrows) return `<div class="media has-arrows" style="aspect-ratio:${esc(ratio)}"><img src="${esc(img.src)}" alt="${esc(img.alt || img.caption || "")}" loading="lazy" decoding="async"><svg class="arw" viewBox="${esc(img.arrows.box)}" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${img.arrows.paths.map((a, i) => a.map((d, k) => `<path class="${k ? "hd" : "ln"}" style="--i:${i}" pathLength="1" d="${esc(d)}"/>`).join("")).join("")}</svg></div>`;
     // draw: { layer, dist } arrows that draw themselves across the plan when it scrolls into view (Statler, 2026-11-30)
     const drawCv = img.draw ? `<canvas class="draw-cv" data-layer="${esc(img.draw.layer)}" data-dist="${esc(img.draw.dist)}" aria-hidden="true"></canvas>` : "";
     if (drawCv) return `<div class="media has-draw" style="aspect-ratio:${esc(ratio)}"><img src="${esc(img.src)}" alt="${esc(img.alt || img.caption || "")}" loading="lazy" decoding="async">${drawCv}</div>`;
@@ -628,7 +628,7 @@
       }
       case "pair":
         // two sections side by side (e.g. two images with their own headings)
-        return `<div class="pair"${s.cols ? ` style="--pair-cols:${s.cols.split(" ").map((r) => { const [w, h] = r.split("/").map(Number); return (w / (h || 1)).toFixed(3) + "fr"; }).join(" ")}"` : ""}>${s.items.map((it) => `<div>${section(it)}</div>`).join("")}</div>`;
+        return `<div class="pair"${s.fit ? " data-fit" : ""}${s.cols ? ` style="--pair-cols:${s.cols.split(" ").map((r) => { const [w, h] = r.split("/").map(Number); return (w / (h || 1)).toFixed(3) + "fr"; }).join(" ")}"` : ""}>${s.items.map((it) => `<div>${section(it)}</div>`).join("")}</div>`;
       case "gallery":
         return `<div class="s-block">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}
           <div class="gallery ${s.justify ? "just" : "c" + (s.columns === 3 ? 3 : s.columns === 1 ? 1 : 2)}">${s.images.map((im) =>
