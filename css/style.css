@@ -1374,3 +1374,39 @@ body { transition: background-color .15s linear; }
 /* self-drawing plan arrows (Statler, 2026-11-30): the arrow canvas sits exactly over the plan */
 .media.has-draw { position: relative; }
 .draw-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---- Go For It: safety cards + visual system (2026-12-01) ---- */
+.sf-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 18px); }
+.sf-card { padding: 18px 20px 20px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.sf-n { font-size: .72rem; letter-spacing: .08em; color: var(--name); }
+.sf-card h3 { margin: 8px 0 6px; font-family: "Inter", var(--body), sans-serif; font-weight: 600; font-size: 1.05rem; letter-spacing: -.005em; }
+.sf-card p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+.vs-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) auto minmax(0, .8fr); justify-content: space-between; column-gap: clamp(32px, 5vw, 72px); gap: clamp(16px, 2.4vw, 32px); padding: clamp(18px, 2.4vw, 28px); border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+.vs-col h3 { margin: 0 0 12px; font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.vs-sws { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 10px; }
+.vs-sw { display: grid; gap: 1px; font-size: .8rem; }
+.vs-sw i { display: block; height: 44px; border-radius: 10px; margin-bottom: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.vs-sw b { font-weight: 600; font-size: .85rem; }
+.vs-sw .mono, .vs-sw small { color: var(--muted); font-size: .72rem; }
+.vs-tys { display: grid; gap: 12px; }
+.vs-ty { display: grid; grid-template-columns: 1fr; gap: 0; }
+.vs-sample { font-size: 1.35rem; line-height: 1.15; color: #0f100d; }
+.vs-ty b { font-weight: 600; font-size: .8rem; margin-top: 2px; }
+.vs-ty small { color: var(--muted); font-size: .72rem; }
+.vs-parts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.vs-chip { font-family: "Archivo Narrow", sans-serif; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border-radius: 99px; background: #fff; border: 1px solid #e2dddc; color: #0f100d; }
+.vs-chip.pink { background: #ff3d8b; border-color: #ff3d8b; color: #fff; }
+.vs-chip.ink { background: #ffc81f; border-color: #ffc81f; }
+.vs-meter { flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 6px; margin: 8px 0 6px; }
+.vs-meter i { height: 7px; border-radius: 9px; background: #e9e5e4; }
+.vs-meter i.y { background: #ffc81f; } .vs-meter i.m { background: #ff3d8b; }
+.vs-meter .mono { font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.vs-btn { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 1.1rem; font-weight: 700; }
+.vs-btn.no { border: 1.5px solid #0f100d; color: #0f100d; background: #fff; }
+.vs-btn.yes { background: #5a46f0; color: #fff; }
+@media (max-width: 900px) { .vs-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .sf-cards { grid-template-columns: 1fr; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sf-card { background: var(--panel); } }
+:root[data-theme="dark"] .sf-card { background: var(--panel); }
+/* the visual-system panel stays a light spec sheet in dark mode too */
+.vs-grid { color: #0f100d; --muted: #6f6a72; --line: #e2dddc; }

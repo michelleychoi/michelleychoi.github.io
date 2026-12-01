@@ -49,15 +49,43 @@ addProject({
       ]},
     { group: "Designing the Game", type: "text", heading: "Making It a Game", wide: true,
       body: "Here's where I hit a wall: why would anyone keep coming back to do something this nerve-racking? My solution was a leaderboard with friends — join with a group and compete for points. The points depend on the task's difficulty, how fast you finish, and how many cards you accept versus pass. The \"Winner of the Week\" then unlocks the Task Generator and writes the dares for everyone else's next round, so passing has a real cost: you might get stuck with whatever the winner dreams up." },
-    { group: "Designing the Game", type: "image", heading: "Points by Difficulty", src: "assets/digital/gamify/difficulty-cards.jpg", ratio: "3200/1440", caption: "Example dares at each level (point values are illustrative)" },
+    { group: "Designing the Game", type: "image", heading: "Points by Difficulty", src: "assets/digital/gamify/difficulty-cards.jpg", ratio: "3200/1440", caption: "Easy 150, Medium 250, Hard 400. Passing costs part of the card, and running out of time earns nothing." },
     { group: "Designing the Game", type: "duo", layout: "note", items: [
       { heading: "Profile", src: "assets/digital/gamify/screen-proof.png?v=202611161905", tag: "Profile sheet", body: "Keeps a history of every card, and becomes a little portfolio of the people you met by taking a chance.", points: ["Photo proof with the time it was taken and points earned", "Their name and number, how fast you finished, and the difficulty", "Going on a date? Yes or no, plus a 1–10 rating"], color: "magenta" },
       { heading: "Task Generator", src: "assets/digital/gamify/screen-generator-locked.png?v=202611161905", tag: "Locked state", body: "The tab everyone wants. It stays locked unless you're Winner of the Week.", points: ["Blurred form hints at what you're missing", "Progress bar shows how far behind first place you are", "Gives a reason to accept harder cards instead of passing"] }
     ]},
     { group: "Designing the Game", type: "image", heading: "User Flow", bleed: true, intro: "One round, from the surprise task alert to the winner writing next week's cards.",
       src: "assets/digital/gamify/user-flow.jpg", ratio: "3200/1562", caption: "Accept, race the timer, snap proof, climb the leaderboard" },
+    { group: "Designing the Game", type: "safety", heading: "Keeping It Comfortable",
+      intro: "Every dare involves a real person, so I made sure no one ever feels stuck doing something they don't want to do.",
+      items: [
+        { title: "You can always pass", body: "Every card has a pass button. It costs a few points, never more than that." },
+        { title: "Not every dare is face to face", body: "Some dares happen over DMs, and proof can be a screenshot instead of a photo together." },
+        { title: "Dares come from friends", body: "Cards are written by your own group's Winner of the Week, not by strangers or an algorithm." }
+      ]},
+    // 2026-11-30 (bob's pick B): separate "Lo-fi Wireframes" image dropped (its screens repeat in this top row); trimmed image runs wider, 2 rows of 3 on phones
     // 2026-11-30 (bob's pick B): separate "Lo-fi Wireframes" image dropped (its screens repeat in this top row); trimmed image runs wider, 2 rows of 3 on phones
     { group: "From Lo-fi to Hi-fi", type: "image", heading: "Lo-fi to Hi-fi", src: "assets/digital/gamify/lofi-to-hifi-wide-v3.jpg", ratio: "2876/1882", phoneSrc: "assets/digital/gamify/lofi-to-hifi-phone-v3.jpg", phoneRatio: "1340/3780", bleed: "wide", caption: "Task alert → task card → countdown, and the three tabs" },
+    { group: "From Lo-fi to Hi-fi", type: "system", heading: "Visual System",
+      intro: "Bright, bold colors to make each dare feel like a game, with one color per job so the screens stay easy to read.",
+      colors: [
+        { name: "Ink", hex: "#0F100D", role: "Text, tab bar" },
+        { name: "Paper", hex: "#F4F2F0", role: "Background" },
+        { name: "Magenta", hex: "#FF3D8B", role: "New card, camera" },
+        { name: "Indigo", hex: "#5A46F0", role: "Go for it, you" },
+        { name: "Yellow", hex: "#FFC81F", role: "Leader, Easy" },
+        { name: "Blue", hex: "#6F8CFF", role: "Card stack" }
+      ],
+      fonts: [
+        { font: "Syne", sample: "Go For It.", role: "Logo", css: "font-family:Syne,sans-serif;font-weight:800" },
+        { font: "Bricolage Grotesque", sample: "TASK 14:53", role: "Titles and big numbers", css: "font-family:'Bricolage Grotesque',sans-serif;font-weight:800" },
+        { font: "Instrument Sans", sample: "Scroll your stories", role: "Dares and body text", css: "font-family:'Instrument Sans',sans-serif;font-weight:500" },
+        { font: "Archivo Narrow", sample: "ROUND 3 · +250 PTS", role: "Labels and chips", css: "font-family:'Archivo Narrow',sans-serif;font-size:1rem;letter-spacing:.06em" },
+        { font: "Instrument Serif", sample: "DM them", role: "The key word in each dare", css: "font-family:'Instrument Serif',serif;font-style:italic;color:#ff3d8b" }
+      ]},
+    // Clickable prototype (proto/gamify.html). To use a Figma link instead, swap this for:
+    // { type: "figma", heading: "Interactive Prototype", url: "https://www.figma.com/..." },
+    // live: tag on the phone; tapNote: handwritten hint; shift: page background fades to light lilac here
     // Clickable prototype (proto/gamify.html). To use a Figma link instead, swap this for:
     // { type: "figma", heading: "Interactive Prototype", url: "https://www.figma.com/..." },
     // live: tag on the phone; tapNote: handwritten hint; shift: page background fades to light lilac here

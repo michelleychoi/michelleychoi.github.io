@@ -668,6 +668,22 @@
         };
         return `<div class="s-block duo duo-${esc(s.layout || "stack")}">${s.items.map(one).join("")}</div>`;
       }
+      case "safety": {
+        // short numbered cards: items [{ title, body }] (Go For It safety & comfort, 2026-12-01)
+        return `<div class="s-block sf">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="sf-cards">${s.items.map((it, i) => `<div class="sf-card"><span class="sf-n mono">0${i + 1}</span><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
+      }
+      case "system": {
+        // visual system strip: colors [{ name, hex, role }], fonts [{ font, sample, role, css }], parts (chips/meter/buttons) (Go For It, 2026-12-01)
+        const sw = s.colors.map((c) => `<div class="vs-sw"><i style="background:${esc(c.hex)}"></i><b>${esc(c.name)}</b><span class="mono">${esc(c.hex)}</span><small>${esc(c.role)}</small></div>`).join("");
+        const ty = s.fonts.map((t) => `<div class="vs-ty"><span class="vs-sample" style="${esc(t.css)}">${esc(t.sample)}</span><b>${esc(t.font)}</b><small>${esc(t.role)}</small></div>`).join("");
+        const parts = `<div class="vs-parts"><span class="vs-chip pink">New card</span><span class="vs-chip">+250 pts</span><span class="vs-chip ink">Winner</span>
+          <div class="vs-meter"><i class="y"></i><i class="m"></i><i></i><span class="mono">Easy</span><span class="mono">Medium</span><span class="mono">Hard</span></div>
+          <span class="vs-btn no">✕</span><span class="vs-btn yes">✓</span></div>`;
+        return `<div class="s-block vsys">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}
+          <div class="vs-grid"><div class="vs-col"><h3 class="mono">Color</h3><div class="vs-sws">${sw}</div></div>
+          <div class="vs-col"><h3 class="mono">Type</h3><div class="vs-tys">${ty}</div></div>
+          <div class="vs-col"><h3 class="mono">Pieces</h3>${parts}</div></div></div>`;
+      }
       case "progress": return progress(s);
       case "research": return research(s);
       case "cols":
