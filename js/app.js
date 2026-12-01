@@ -202,7 +202,9 @@
     box.outerHTML = ph(el.getAttribute("src"), el.dataset.ratio, el.dataset.label);
   };
   const isPlaceholder = (t) => /^\[.*\]$/.test(String(t || "").trim());
-  const txt = (t) => `<span${isPlaceholder(t) ? ' class="muted"' : ""}>${esc(t)}</span>`;
+  // **bold** and *italic* in content text (bob 2026-12-01)
+  const md = (h) => h.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+  const txt = (t) => `<span${isPlaceholder(t) ? ' class="muted"' : ""}>${md(esc(t))}</span>`;
 
   // ---------- chrome ----------
   // Same bar as the overview screens (brand left, plain mono links right), kept on screen while the page scrolls
@@ -693,7 +695,7 @@
         // two features side by side (Go For It: The Profile + Task Generator). layout: "stack" | "note" | "mirror"
         const one = (it, i) => {
           // video: a looping screen recording from the prototype instead of a still (Go For It, 2026-12-01)
-          const fig = it.video ? `<figure class="duo-shot"><div class="media duo-vid" style="aspect-ratio:${esc(it.ratio || "600/1298")}"><video src="${esc(it.video)}"${it.poster ? ` poster="${esc(it.poster)}"` : ""} autoplay muted loop playsinline preload="auto" aria-label="${esc(it.heading)} screen recording"></video></div></figure>` : `<figure class="duo-shot">${media({ src: it.src, ratio: it.ratio || "390/844", alt: it.heading }, it.heading)}</figure>`;
+          const fig = it.video ? `<figure class="duo-shot"><div class="media duo-vid" style="aspect-ratio:${esc(it.ratio || "600/1298")}"><video src="${esc(it.video)}"${it.poster ? ` poster="${esc(it.poster)}"` : ""} data-scrollplay muted loop playsinline preload="auto" aria-label="${esc(it.heading)} screen recording"></video></div></figure>` : `<figure class="duo-shot">${media({ src: it.src, ratio: it.ratio || "390/844", alt: it.heading }, it.heading)}</figure>`;
           const t = `<div class="duo-text">${it.tag ? `<span class="sn-tag mono">${esc(it.tag)}</span>` : ""}<h2>${esc(it.heading)}</h2>${it.body ? `<p>${txt(it.body)}</p>` : ""}${it.points ? `<ul>${it.points.map((pt) => `<li>${txt(pt)}</li>`).join("")}</ul>` : ""}</div>`;
           return `<div class="duo-item${it.color ? " duo-" + esc(it.color) : ""}">${(s.layout === "mirror" && i === 1) || (s.layout === "zig" && i === 0) ? fig + t : t + fig}</div>`;
         };
