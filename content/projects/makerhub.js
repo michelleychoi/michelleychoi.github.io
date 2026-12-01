@@ -20,7 +20,7 @@ addProject({
   cover: { src: "assets/digital/makerhub/cover-card-dusk.jpg", ratio: "16/10", alt: "MakerHub courtyard at dusk, string lights over the terrace" }, // was cover-card.jpg (red title slide),
 
   sections: [
-    { group: "The Brief", type: "brief", heading: "Project Brief", items: [
+    { group: "The Brief", type: "brief", items: [ // "Project Brief" heading removed (bob, 2026-12-01)
       { label: "Project", value: "A design proposal for the Cornell MakerHub construction commission." },
       { label: "Site", value: "Beebe Hall" },
       { label: "Goal", value: "A space where students feel empowered to collaborate, connect, and create. The building is hard to find, tucked below the surrounding terrain." }

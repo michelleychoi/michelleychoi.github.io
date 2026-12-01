@@ -1599,3 +1599,18 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .cover-first .p-head + .wrap > .media { order: -1; }
 .cover-first .p-head + .wrap > .spec { margin-top: clamp(20px, 2.6vw, 32px); margin-bottom: 0; }
 .cover-first .cf-play { margin-top: 18px; }
+
+/* heroSplit (Statler, 2026-12-01): cover left, title + context + role/tools/timeline right */
+.hero-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: stretch; margin-top: 18px; }
+.hs-img .media { height: 100%; aspect-ratio: auto !important; }
+.hs-txt { display: grid; gap: 14px; align-content: center; }
+.hs-txt .p-title h1 { font-size: clamp(2.1rem, 3.6vw, 3.3rem); line-height: 1.05; }
+.hs-txt .summary { margin: 0; max-width: none; }
+.hs-txt .summary-label { margin-bottom: -8px; }
+.hs-spec { margin: 6px 0 0; grid-template-columns: 1fr; border-bottom: 0; }
+.hs-spec div { grid-template-columns: 96px minmax(0, 1fr); align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.hs-spec div + div { padding-left: 0; border-left: 0; }
+@media (max-width: 760px) { .hero-split { grid-template-columns: 1fr; } .hs-img .media { height: auto; aspect-ratio: 16/10 !important; } }
+
+/* brief with no heading sits right under the group title (MakerHub, bob 2026-12-01) */
+.brief.bare { margin-top: -22px; }

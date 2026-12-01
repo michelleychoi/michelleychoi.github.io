@@ -19,6 +19,7 @@ addProject({
   cover: { src: "assets/digital/statler/cover-lounge-3.jpg", ratio: "16/10", alt: "Rendered lounge with a curved white sofa, wood-slat wall and café counter" },
 
   // brief sits beside a smaller cover photo at the top (bob, 2026-11-23)
+  heroSplit: true, // cover left, title + context + role/tools/timeline right, no Project Brief (bob, 2026-12-01); sideBrief kept below but unused
   sideBrief: { type: "brief", heading: "Project Brief", items: [
     { label: "Project", value: "The Statler Hotel, Regent Lounge" },
     { label: "Goal", value: "Make it a warm social anchor guests can actually utilize and wayfind easily." }

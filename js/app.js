@@ -746,7 +746,7 @@
         return `<div class="s-block">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="cols">${s.items.map((it) => `<div class="col"><h3>${esc(it.title)}</h3><ul>${it.points.map((pt) => `<li>${txt(pt)}</li>`).join("")}</ul></div>`).join("")}</div></div>`;
       case "brief":
         {
-          const dl = `<dl class="brief">${s.items.map((i) => `<div><dt class="mono">${esc(i.label)}:</dt><dd${i.para ? ' class="brief-p"' : ""}>${i.points ? `<ul class="brief-pts">${i.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : esc(i.value)}</dd></div>`).join("")}</dl>`;
+          const dl = `<dl class="brief${s.heading ? "" : " bare"}">${s.items.map((i) => `<div><dt class="mono">${esc(i.label)}:</dt><dd${i.para ? ' class="brief-p"' : ""}>${i.points ? `<ul class="brief-pts">${i.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : esc(i.value)}</dd></div>`).join("")}</dl>`;
           return s.heading ? `<div class="s-block"><h2>${esc(s.heading)}</h2>${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}${dl}</div>` : dl;
         }
       case "figma": {
@@ -792,6 +792,21 @@
     const next = PROJECTS[list[(list.indexOf(p.slug) + 1) % list.length]];
     const spec = [["Role", p.role], ["Tools", p.tools], p.timeline ? ["Timeline", p.timeline] : ["Year", p.year]] // timeline replaces year when set (Statler, 2026-11-30)
       .map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${txt(v)}</dd></div>`).join("");
+    // heroSplit: cover on the left, kicker + title + context + role/tools/timeline on the right, all at the top (Statler, bob 2026-12-01)
+    if (p.heroSplit) return header(p.tab) + `<main class="view project-view">
+      <section class="wrap p-head hs-head"><a class="crumb mono muted" href="#${p.tab}">← ${esc(S.tabs[p.tab].label)}</a>
+        <div class="hero-split"><div class="hs-img">${media(p.cover, "Cover image")}</div>
+          <div class="hs-txt"><span class="mono muted">${esc(p.kicker)}</span>
+            <div class="p-title"><h1>${esc(p.title)}</h1></div>
+            ${p.summaryLabel ? `<span class="summary-label mono muted">${esc(p.summaryLabel)}</span>` : ""}<p class="summary">${txt(p.summary)}</p>
+            <dl class="spec hs-spec">${spec}</dl></div></div>
+      </section>
+      <section class="wrap sections">${sectionsHTML(p.sections || [])}</section>
+      <section class="wrap proj-end">
+        <a class="back-all" href="#${p.tab}"><span class="mono muted">Done with this one?</span><span class="t">← Back</span></a>
+        ${next && next.slug !== p.slug ? `<a class="next-sm mono" href="#${next.slug}">Next project: ${esc(next.title)} →</a>` : ""}
+      </section>
+    </main>` + footer();
     return header(p.tab) + `<main class="view project-view${p.coverFirst ? " cover-first" : ""}">
       <section class="wrap p-head">
         <a class="crumb mono muted" href="#${p.tab}">← ${esc(S.tabs[p.tab].label)}</a>
