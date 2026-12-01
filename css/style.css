@@ -1592,3 +1592,10 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 /* Statler: A/B tags in the Statler palette instead of Go For It indigo/magenta, cognac leather + olive suede (bob, 2026-12-01) */
 #app[data-page="statler-hotel-redesign"] .screen-note .sn-tag, #app[data-page="statler-hotel-redesign"] .screen-note li::before { background: #a2592c; color: #fff; }
 #app[data-page="statler-hotel-redesign"] .screen-note:nth-child(2) .sn-tag, #app[data-page="statler-hotel-redesign"] .screen-note:nth-child(2) li::before { background: #66703f; }
+
+/* coverFirst projects (Go For It, 2026-12-01): page opens on the cover; title, summary + kicker hidden; Role/Tools/Timeline row and jump button sit under the cover */
+.cover-first .p-head > span.mono, .cover-first .p-intro { display: none; }
+.cover-first .p-head + .wrap { display: flex; flex-direction: column; }
+.cover-first .p-head + .wrap > .media { order: -1; }
+.cover-first .p-head + .wrap > .spec { margin-top: clamp(20px, 2.6vw, 32px); margin-bottom: 0; }
+.cover-first .cf-play { margin-top: 18px; }

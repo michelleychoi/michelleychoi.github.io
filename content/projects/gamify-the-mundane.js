@@ -8,6 +8,8 @@ addProject({
   label: "Go For It", // name on the hover label of the home Design screen
   kicker: "Design challenge · App concept · Figma",
   year: "2026",
+  timeline: "October 2026",
+  coverFirst: true, // opens on the cover: big title + summary hidden, info row + jump button under the cover (2026-12-01)
   tags: "App concept · Figma", // short details shown on the home Design screen
   role: "Designer",
   tools: "Figma",
