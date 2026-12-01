@@ -889,6 +889,7 @@
     else if (PROJECTS[h]) html = project(PROJECTS[h]);
     else { if (!h) homePhase = 0; html = home(); }
     app.innerHTML = html;
+    app.dataset.page = PROJECTS[h] ? h : ""; // lets CSS style one project page (Statler rounded images, 2026-12-01)
     document.title = (PROJECTS[h]?.title ? PROJECTS[h].title + " · " : "") + S.name;
     window.scrollTo(0, 0);
     wire();
