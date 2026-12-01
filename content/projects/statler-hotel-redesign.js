@@ -16,7 +16,7 @@ addProject({
   summaryExtend: 140, // px past the title's right edge (bob wanted it a little wider)
   summary:
     "As part of a collaborative design project, I was tasked with reimagining the Statler Hotel's Regent Lounge into a warm social hub that guests can find and actually use.",
-  cover: { src: "assets/digital/statler/cover-lounge-2.jpg", ratio: "16/10", alt: "Rendered lounge with a curved white sofa, wood-slat wall and café counter" },
+  cover: { src: "assets/digital/statler/cover-lounge-3.jpg", ratio: "16/10", alt: "Rendered lounge with a curved white sofa, wood-slat wall and café counter" },
 
   // brief sits beside a smaller cover photo at the top (bob, 2026-11-23)
   sideBrief: { type: "brief", heading: "Project Brief", items: [
@@ -103,7 +103,7 @@ addProject({
     // bob 2026-12-01: open group seating consolidated where the old bar stood (blurb drafted by Claude)
     { group: "The Final Design", type: "image", heading: "Group Seating, Where the Bar Used to Be",
       intro: "Instead of scattering open seating across the lounge, I pulled it into one spot: where the old bar used to stand, right before you walk into the café. Groups get a warm place to gather on the way in, and the rest of the room stays open and easy to move through.",
-      src: "assets/digital/statler/group-seating.jpg", ratio: "1599/660", alt: "Curved white sofa and lounge chairs at the entrance to the café, where the bar used to be" },
+      src: "assets/digital/statler/group-seating-2.jpg", ratio: "1599/660", alt: "Curved white sofa and lounge chairs at the entrance to the café, where the bar used to be" },
     { group: "Detailed to Scale", type: "screens", wide: true, heading: "Millwork & Stair", items: [
       { label: "A", title: "Wine Bar", src: "assets/digital/statler/wine-bar.jpg", ratio: "1030/555",
         body: "The bar is the destination, so it gets the richest finishes.",
