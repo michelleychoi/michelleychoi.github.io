@@ -1530,6 +1530,6 @@ body { transition: background-color .15s linear; }
 /* bold text in a section outro reads indigo (Go For It "now or never") */
 b.ind { color: var(--name); }
 /* bold phrase whose underline draws in when its block scrolls into view (Go For It duo) */
-b.ul { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; padding-bottom: 1px; transition: background-size .9s cubic-bezier(.6,0,.2,1) .45s; }
-.reveal-on .rv:not(.in) b.ul { background-size: 0 2px; }
+b.ul { background: linear-gradient(rgba(15,16,13,.55), rgba(15,16,13,.55)) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: background-size .9s cubic-bezier(.6,0,.2,1) .45s; }
+.reveal-on .rv:not(.in) b.ul { background-size: 0 1px; }
 @media (prefers-reduced-motion: reduce) { b.ul { transition: none; } }
