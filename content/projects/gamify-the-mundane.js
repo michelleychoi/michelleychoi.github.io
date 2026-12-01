@@ -28,8 +28,15 @@ addProject({
       { label: "Identified challenge", value: "Dating apps." },
       { label: "Pain point", para: true, value: "Getting into dating is hard, and young adults and college students end up mindlessly swiping through profiles. My friends and I downloaded Hinge as a joke, and I kept thinking there had to be a more fun way to meet people. Inspired by BeReal's surprise notification and timer, I designed around \"just going for it.\"" }
     ]},
+    { group: "The Solution", type: "solution", heading: "A dare game you play with your friends.",
+      intro: "Go For It turns meeting new people into a weekly game. Three ideas carry the whole thing:",
+      items: [
+        { title: "A surprise dare with a timer", body: "A card arrives when you least expect it. You have 15 minutes to go for it, or pass and lose points.", src: "assets/digital/gamify/screen-task-centered.png" },
+        { title: "A leaderboard with friends", body: "Every dare you finish earns points, and your group races to the top each week.", src: "assets/digital/gamify/screen-leaderboard.png" },
+        { title: "The winner writes the dares", body: "Winner of the Week unlocks the Task Generator and writes everyone's next round.", src: "assets/digital/gamify/screen-generator.png" }
+      ]},
     // Early sketch on the left, pitch board on the right (sideFirst)
-    { group: "Early Exploration", type: "split", sideFirst: true, heading: "Pitch Board & Sketches", intro: "My first lo-fi flow, annotated with notes and open questions from the pitch, next to an early sketch.",
+    { group: "Early Exploration", type: "split", sideFirst: true, heading: "It started as a dare between friends.", intro: "My first lo-fi flow, annotated with notes and open questions from the pitch, next to an early sketch.",
       main: { src: "assets/digital/gamify/pitch-board.jpg", ratio: "16/9", caption: "Lo-fi flow with handwritten notes" },
       side: [
         { src: "assets/digital/gamify/sketch-1.jpg?v=202611161855", ratio: "1500/2000", caption: "Early sketch" }
@@ -47,16 +54,16 @@ addProject({
         { stat: "24 vs 6", short: "People who picked from 24 profiles were less satisfied a week later than people who picked from 6.", cite: "D'Angelo & Toma, 2017" },
         { stat: "46%", short: "of U.S. adults who've used dating apps say it's been a negative experience.", cite: "Pew Research Center, 2023" }
       ]},
-    { group: "Designing the Game", type: "text", heading: "Making It a Game", wide: true,
+    { group: "Making It a Game", type: "text", heading: "Why would anyone come back to something this scary?", wide: true,
       body: "Here's where I hit a wall: why would anyone keep coming back to do something this nerve-racking? My solution was a leaderboard with friends — join with a group and compete for points. The points depend on the task's difficulty, how fast you finish, and how many cards you accept versus pass. The \"Winner of the Week\" then unlocks the Task Generator and writes the dares for everyone else's next round, so passing has a real cost: you might get stuck with whatever the winner dreams up." },
-    { group: "Designing the Game", type: "image", heading: "Points by Difficulty", src: "assets/digital/gamify/difficulty-cards.jpg", ratio: "3200/1440", caption: "Easy 150, Medium 250, Hard 400. Passing costs part of the card, and running out of time earns nothing." },
-    { group: "Designing the Game", type: "duo", layout: "note", items: [
+    { group: "Making It a Game", type: "image", heading: "Harder dares are worth more.", src: "assets/digital/gamify/difficulty-cards.jpg", ratio: "3200/1440", caption: "Easy 150, Medium 250, Hard 400. Passing costs part of the card, and running out of time earns nothing." },
+    { group: "Making It a Game", type: "duo", layout: "note", items: [
       { heading: "Profile", src: "assets/digital/gamify/screen-proof.png?v=202611161905", tag: "Profile sheet", body: "Keeps a history of every card, and becomes a little portfolio of the people you met by taking a chance.", points: ["Photo proof with the time it was taken and points earned", "Their name and number, how fast you finished, and the difficulty", "Going on a date? Yes or no, plus a 1–10 rating"], color: "magenta" },
       { heading: "Task Generator", src: "assets/digital/gamify/screen-generator-locked.png?v=202611161905", tag: "Locked state", body: "The tab everyone wants. It stays locked unless you're Winner of the Week.", points: ["Blurred form hints at what you're missing", "Progress bar shows how far behind first place you are", "Gives a reason to accept harder cards instead of passing"] }
     ]},
-    { group: "Designing the Game", type: "image", heading: "User Flow", bleed: true, intro: "One round, from the surprise task alert to the winner writing next week's cards.",
+    { group: "Making It a Game", type: "image", heading: "One round, from surprise alert to leaderboard.", bleed: true, intro: "One round, from the surprise task alert to the winner writing next week's cards.",
       src: "assets/digital/gamify/user-flow.jpg", ratio: "3200/1562", caption: "Accept, race the timer, snap proof, climb the leaderboard" },
-    { group: "Designing the Game", type: "safety", heading: "Keeping It Comfortable",
+    { group: "Making It a Game", type: "safety", heading: "No one should ever feel stuck.",
       intro: "Every dare involves a real person, so I made sure no one ever feels stuck doing something they don't want to do.",
       items: [
         { title: "You can always pass", body: "Every card has a pass button. It costs a few points, never more than that." },
@@ -65,24 +72,32 @@ addProject({
       ]},
     // 2026-11-30 (bob's pick B): separate "Lo-fi Wireframes" image dropped (its screens repeat in this top row); trimmed image runs wider, 2 rows of 3 on phones
     // 2026-11-30 (bob's pick B): separate "Lo-fi Wireframes" image dropped (its screens repeat in this top row); trimmed image runs wider, 2 rows of 3 on phones
-    { group: "From Lo-fi to Hi-fi", type: "image", heading: "Lo-fi to Hi-fi", src: "assets/digital/gamify/lofi-to-hifi-wide-v3.jpg", ratio: "2876/1882", phoneSrc: "assets/digital/gamify/lofi-to-hifi-phone-v3.jpg", phoneRatio: "1340/3780", bleed: "wide", caption: "Task alert → task card → countdown, and the three tabs" },
-    { group: "From Lo-fi to Hi-fi", type: "system", heading: "Visual System",
-      intro: "Bright, bold colors to make each dare feel like a game, with one color per job so the screens stay easy to read.",
+    { group: "From Lo-fi to Hi-fi", type: "image", heading: "From gray boxes to something that feels like a game.", src: "assets/digital/gamify/lofi-to-hifi-wide-v3.jpg", ratio: "2876/1882", phoneSrc: "assets/digital/gamify/lofi-to-hifi-phone-v3.jpg", phoneRatio: "1340/3780", bleed: "wide", caption: "Task alert → task card → countdown, and the three tabs" },
+    { group: "From Lo-fi to Hi-fi", type: "system", heading: "Less swipe pile, more game night.",
+      intro: "I wanted Go For It to feel like a game, not a dating app: loud, saturated colors like a card game or an arcade, instead of the soft romantic pinks people expect. Each color has one job (magenta means new, indigo means go, yellow means winning), so you always know what you're looking at.",
       colors: [
         { name: "Ink", hex: "#0F100D", role: "Text, tab bar" },
         { name: "Paper", hex: "#F4F2F0", role: "Background" },
-        { name: "Magenta", hex: "#FF3D8B", role: "New card, camera" },
+        { name: "Magenta", hex: "#FF3D8B", role: "New card" },
         { name: "Indigo", hex: "#5A46F0", role: "Go for it, you" },
         { name: "Yellow", hex: "#FFC81F", role: "Leader, Easy" },
         { name: "Blue", hex: "#6F8CFF", role: "Card stack" }
       ],
-      fonts: [
-        { font: "Syne", sample: "Go For It.", role: "Logo", css: "font-family:Syne,sans-serif;font-weight:800" },
-        { font: "Bricolage Grotesque", sample: "TASK 14:53", role: "Titles and big numbers", css: "font-family:'Bricolage Grotesque',sans-serif;font-weight:800" },
-        { font: "Instrument Sans", sample: "Scroll your stories", role: "Dares and body text", css: "font-family:'Instrument Sans',sans-serif;font-weight:500" },
-        { font: "Archivo Narrow", sample: "ROUND 3 · +250 PTS", role: "Labels and chips", css: "font-family:'Archivo Narrow',sans-serif;font-size:1rem;letter-spacing:.06em" },
-        { font: "Instrument Serif", sample: "DM them", role: "The key word in each dare", css: "font-family:'Instrument Serif',serif;font-style:italic;color:#ff3d8b" }
+      keep: { name: "Bold arcade", colors: ["#ff3d8b", "#5a46f0", "#ffc81f", "#6f8cff", "#0f100d"], note: "Loud enough to feel like a dare, and every color has one job." },
+      alts: [
+        { name: "Soft lilac", colors: ["#e0479e", "#4e4af0", "#d9d0ff", "#8fa2ff", "#2b2660"], note: "Calm and pretty, but too quiet to feel like a game." },
+        { name: "Sunset", colors: ["#ff5a3c", "#c2305f", "#ffb84d", "#ff9e7a", "#4a1a32"], note: "Warm and flirty, but it read like any other dating app." },
+        { name: "Fresh mint", colors: ["#ff6b5a", "#0f8a5f", "#d8f25a", "#4cc9a8", "#0d3b2c"], note: "Energetic, but green felt more like a fitness app." },
+        { name: "Electric blue", colors: ["#2f5bff", "#1d3fe0", "#ffe14d", "#8fb0ff", "#0f1a52"], note: "Very gamey, but with one main color nothing stood out." }
       ]},
+    { group: "Testing with Peers", type: "testing", layout: "C", heading: "What 14 peers taught me.",
+      intro: "I tested Go For It with 14 peers. Two pieces of feedback shaped the final game.",
+      ideas: ["[peer's task idea]", "[peer's task idea]", "[peer's task idea]", "[peer's task idea]", "[peer's task idea]", "[peer's task idea]"],
+      findings: [
+        { label: "Coming up with tasks", title: "Where do the dares come from?", body: "I asked my peers to help come up with tasks, and they spit out a bunch of random ideas. Here are a few of them." },
+        { label: "Motivation", title: "Why keep playing?", body: "Going up to a stranger is nerve-racking, so I added a leaderboard to make friendly competition the key motivator." }
+      ],
+      shot: "assets/digital/gamify/screen-leaderboard.png" },
     // Clickable prototype (proto/gamify.html). To use a Figma link instead, swap this for:
     // { type: "figma", heading: "Interactive Prototype", url: "https://www.figma.com/..." },
     // live: tag on the phone; tapNote: handwritten hint; shift: page background fades to light lilac here
@@ -97,7 +112,10 @@ addProject({
         { label: "03 · Countdown", body: "The 15-minute timer runs for real. Snap a photo, then submit your proof." },
         { label: "04 · Tabs", body: "Watch the leaderboard update. Skip to Sunday on the Task Generator to unlock it as Winner of the Week, then open a past card on your profile to rate the date." }
       ]},
-    { group: "Try It", type: "text", heading: "Takeaway",
-      body: "Rather than judging success by whether someone finds a relationship, the app rewards taking chances, trying something new, and actually putting yourself out there. It's built for groups of friends who want dating to feel more spontaneous, social, and playful." }
+    { group: "Reflection", type: "learnings", heading: "What I learned.",
+      items: [
+        { title: "A game needs a reason to come back", body: "My first version was just scary dares. It only became a game once there was something to win: points, a leaderboard, and the power to write next week's cards." },
+        { title: "Design for the nervous player", body: "The hardest part of meeting someone new is the first step, so every screen had to make going for it feel easier than backing out. [Your own words here: what would you do differently next time?]" }
+      ]},
   ]
 });

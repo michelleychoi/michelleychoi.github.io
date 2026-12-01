@@ -566,7 +566,37 @@
     return `<div class="s-block pg" style="--pg-n:${n}">${s.heading ? `<h2>${esc(s.heading)}<span class="pg-hint mono muted">${matchMedia("(hover: hover)").matches ? "Click" : "Tap"} any image to enlarge</span></h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}${head}${rows}</div>`;
   }
 
+  // testing section (Go For It, mockup 2026-11-28): peer task ideas + leaderboard change + reflection. layout: A notes | B cards | C lean
+  function testing(s) {
+    const L = s.layout || "A";
+    const head = `${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}`;
+    const tilt = [-2.5, 1.8, -1, 2.4, -1.8, 1.2, -2.2, 2];
+    const ideas = `<div class="ts-ideas">${s.ideas.map((t, i) => `<span class="ts-note${/^\[/.test(t) ? " ph" : ""}" style="--r:${tilt[i % 8]}deg;--c:${i % 4}">${esc(t)}</span>`).join("")}</div>`;
+    const f = s.findings;
+    const shot = `<figure class="ts-shot">${media({ src: s.shot, ratio: "780/1688", alt: "Leaderboard screen" }, "Leaderboard screen")}</figure>`;
+    const lbl = (x, n) => `<span class="mono ts-k">${String(n).padStart(2, "0")} · ${esc(x.label)}</span>`;
+    const refl = s.reflection ? `<div class="ts-refl"><span class="mono ts-k">${esc(s.reflection.label || "Reflection")}</span><p>${txt(s.reflection.body)}</p></div>` : "";
+    let body;
+    if (L === "A") body = `<div class="ts-row">${ideas}<div class="ts-t">${lbl(f[0], 1)}<h3>${esc(f[0].title)}</h3><p>${txt(f[0].body)}</p></div></div>
+      <div class="ts-row ts-row2"><div class="ts-t">${lbl(f[1], 2)}<h3>${esc(f[1].title)}</h3><p>${txt(f[1].body)}</p></div>${shot}</div>${refl}`;
+    else if (L === "B") body = `<div class="ts-cards"><div class="ts-card">${lbl(f[0], 1)}<h3>${esc(f[0].title)}</h3><p>${txt(f[0].body)}</p>${ideas}</div>
+      <div class="ts-card ts-card2">${lbl(f[1], 2)}<h3>${esc(f[1].title)}</h3><p>${txt(f[1].body)}</p>${shot}</div></div>${refl}`;
+    else body = `<div class="ts-lean"><div class="ts-li">${lbl(f[0], 1)}<div><h3>${esc(f[0].title)}</h3><p>${txt(f[0].body)}</p>${ideas}</div></div>
+      <div class="ts-li">${lbl(f[1], 2)}<div><h3>${esc(f[1].title)}</h3><p>${txt(f[1].body)}</p></div></div></div>${refl}`;
+    return `<div class="s-block ts ts-${esc(L)}">${head}${body}</div>`;
+  }
+  // solution preview: items [{ title, body, src }] = one phone screen + short text each (Go For It, mockup 2026-12-01)
+  function solution(s) {
+    return `<div class="s-block sol">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="sol-row">${s.items.map((it, i) => `<div class="sol-it"><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy"></div><span class="mono sol-n">0${i + 1}</span><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
+  }
+  // label: small uppercase eyebrow above a section's heading, so the heading itself can be a sentence (mockup 2026-12-01)
   function section(s) {
+    const out = section0(s);
+    if (!s.label || !out || out.indexOf("<h2>") < 0) return out;
+    const a = out.indexOf("<h2>"), b = out.indexOf("</h2>", a) + 5;
+    return out.slice(0, a) + `<div class="h-wrap"><span class="h-eye mono">${esc(s.label)}</span>${out.slice(a, b)}</div>` + out.slice(b);
+  }
+  function section0(s) {
     switch (s.type) {
       case "text":
         // wide: text starts closer to the heading and runs further right
@@ -673,19 +703,24 @@
         return `<div class="s-block sf">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="sf-cards">${s.items.map((it, i) => `<div class="sf-card"><span class="sf-n mono">0${i + 1}</span><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
       }
       case "system": {
-        // visual system strip: colors [{ name, hex, role }], fonts [{ font, sample, role, css }], parts (chips/meter/buttons) (Go For It, 2026-12-01)
+        // visual system: colors [{ name, hex, role }], optional fonts [{ font, role, css }], pieces (chips/meter/buttons),
+        // optional keep + alts [{ name, colors: [hex], note }] = the palette kept and others compared (Go For It, 2026-12-01)
         const sw = s.colors.map((c) => `<div class="vs-sw"><i style="background:${esc(c.hex)}"></i><b>${esc(c.name)}</b><span class="mono">${esc(c.hex)}</span><small>${esc(c.role)}</small></div>`).join("");
-        const ty = s.fonts.map((t) => `<div class="vs-ty"><span class="vs-sample" style="${esc(t.css)}">${esc(t.sample)}</span><b>${esc(t.font)}</b><small>${esc(t.role)}</small></div>`).join("");
+        const ty = s.fonts ? `<div class="vs-col"><h3 class="mono">Type</h3><div class="vs-tys">${s.fonts.map((t) => `<div class="vs-ty"><span class="vs-aa" style="${esc(t.css)}">Aa</span><div><b>${esc(t.font)}</b><small>${esc(t.role)}</small></div></div>`).join("")}</div></div>` : "";
         const parts = `<div class="vs-parts"><span class="vs-chip pink">New card</span><span class="vs-chip">+250 pts</span><span class="vs-chip ink">Winner</span>
           <div class="vs-meter"><i class="y"></i><i class="m"></i><i></i><span class="mono">Easy</span><span class="mono">Medium</span><span class="mono">Hard</span></div>
           <span class="vs-btn no">✕</span><span class="vs-btn yes">✓</span></div>`;
+        const pal = (pp, kept) => `<div class="vs-alt${kept ? " kept" : ""}"><div class="vs-strip">${pp.colors.map((c) => `<i style="background:${esc(c)}"></i>`).join("")}</div><b>${esc(pp.name)}${kept ? ` <span class="mono">Kept</span>` : ""}</b><small>${esc(pp.note)}</small></div>`;
+        const alts = s.alts ? `<div class="vs-alts-wrap"><h3 class="mono">${esc(s.altsLabel || "Palettes I compared")}</h3><div class="vs-alts">${s.keep ? pal(s.keep, true) : ""}${s.alts.map((a) => pal(a)).join("")}</div></div>` : "";
         return `<div class="s-block vsys">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}
-          <div class="vs-grid"><div class="vs-col"><h3 class="mono">Color</h3><div class="vs-sws">${sw}</div></div>
-          <div class="vs-col"><h3 class="mono">Type</h3><div class="vs-tys">${ty}</div></div>
-          <div class="vs-col"><h3 class="mono">Pieces</h3>${parts}</div></div></div>`;
+          <div class="vs-grid${s.fonts ? "" : " no-type"}"><div class="vs-col"><h3 class="mono">Color</h3><div class="vs-sws">${sw}</div></div>
+          ${ty}<div class="vs-col"><h3 class="mono">Pieces</h3>${parts}</div></div>${alts}</div>`;
       }
       case "progress": return progress(s);
       case "research": return research(s);
+      case "testing": return testing(s);
+      case "solution": return solution(s);
+      case "learnings": return `<div class="s-block">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="lrn">${s.items.map((it) => `<div><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
       case "cols":
         // short labeled lists side by side (e.g. lighting layers)
         return `<div class="s-block">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="cols">${s.items.map((it) => `<div class="col"><h3>${esc(it.title)}</h3><ul>${it.points.map((pt) => `<li>${txt(pt)}</li>`).join("")}</ul></div>`).join("")}</div></div>`;
