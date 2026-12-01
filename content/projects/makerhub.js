@@ -82,12 +82,11 @@ addProject({
       { src: "assets/digital/makerhub/garage.jpg", ratio: "837/705", caption: "The garage: glass panels show off the project teams' racecars and student work" }
     ]},
 
-    { group: "Materials & Moodboard", type: "pair", cols: "1425/1300 2174/950", items: [
-      { type: "image", heading: "Materials",
-        intro: "Inspired by Ithaca's natural landscape: sage green, cream, and brown, with Cornell carnelian as the accent.",
-        src: "assets/digital/makerhub/materials.jpg?v=202611160338", ratio: "1425/1300" },
-      { type: "image", heading: "Moodboard",
-        src: "assets/digital/makerhub/moodboard-v2.jpg", ratio: "2174/950" }, // title cropped off (bob, 2026-12-01); moodboard.jpg kept
+    // moodboard cut (bob, 2026-12-01); moodboard-v2.jpg kept in assets
+    { group: "Materials", type: "pair", cols: "1425/1300 1/1", items: [
+      { type: "image", src: "assets/digital/makerhub/materials.jpg?v=202611160338", ratio: "1425/1300", caption: "Materials board" },
+      { type: "text", heading: "Inspired by Ithaca's Landscape",
+        body: "Sage green, cream, and brown, with Cornell carnelian as the accent. Fabric awnings, brick that matches Beebe Hall's exterior, warm wood furniture, and metal for the machinery." }
     ]},
 
     { group: "My Role", type: "pair", cols: "3/4 5/4", items: [
