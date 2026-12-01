@@ -127,7 +127,7 @@
   // self-drawing plan arrows (Statler, 2026-11-30). The arrows are cut out of the plan into their own layer; a second
   // image holds, for every arrow pixel, how far along the strokes it is from the start (0-255). Revealing pixels in that
   // order makes the hand-drawn arrows sprawl out from the start and draw themselves. Replays each time it scrolls back in.
-  const DRAW_MS = 2400, DRAW_WAIT = 600;
+  const DRAW_MS = 1300, DRAW_WAIT = 250; // was 2400/600, bob wanted the arrows faster (2026-12-01)
   function drawAuto() {
     const cvs = document.querySelectorAll("canvas.draw-cv");
     if (!cvs.length) return;
