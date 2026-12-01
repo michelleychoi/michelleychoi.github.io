@@ -1475,7 +1475,7 @@ body { transition: background-color .15s linear; }
 .ts-A .ts-note { font-size: 1.15rem; }
 /* mockup 2026-12-01: solution preview + heading eyebrows + learnings */
 .h-eye { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--name); margin-bottom: 6px; }
-.sol-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 3vw, 40px); margin-top: clamp(28px, 3.5vw, 48px); }
+.sol-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 3vw, 40px); margin-top: clamp(16px, 2.2vw, 30px); }
 .sol-ph { width: min(190px, 70%); aspect-ratio: 780/1688; padding: 5px; background: #0f100d; border-radius: 28px; box-shadow: 0 18px 36px -18px rgba(40,30,120,.35); margin-bottom: 16px; }
 .sol-ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 23px; display: block; }
 .sol-n { font-size: .72rem; letter-spacing: .08em; color: var(--name); }
