@@ -1491,3 +1491,5 @@ body { transition: background-color .15s linear; }
 .s-block > .h-wrap { margin-bottom: 0; }
 /* The Solution: tighter gap between the group title and "A dare game..." (bob 2026-12-01) */
 .grp:has(.sol) > .grp-head { margin-bottom: calc(-1 * clamp(20px, 4vw, 44px)); }
+/* intro as tiny caption-style text under a heading (Go For It User Flow, bob 2026-12-01) */
+.s-intro.small { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; margin-top: -2px; }
