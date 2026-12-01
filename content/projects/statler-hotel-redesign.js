@@ -122,8 +122,8 @@ addProject({
       ]},
     { group: "Lighting & Materials", type: "pair", items: [
         { type: "image", heading: "Materials Palette",
-        intro: "Walnut and white oak veneers, Calacatta marble, espresso brown leather, olive green and carmen red velvet, and cream bouclé.",
-        src: "assets/digital/statler/materials-v2.jpg", ratio: "926/452" },
+        intro: "Walnut and white oak veneers, Calacatta marble, espresso brown leather, green suede, and cream bouclé.",
+        src: "assets/digital/statler/materials-v3.jpg", ratio: "1132/852" }, // bob's new palette, red velvet recolored to green suede, black marble to cream (2026-12-01); v2 kept
         { type: "image", heading: "Furniture",
         intro: "All from Restoration Hardware: the Belgian Track Arm sofa, the Arno counter stool, and an antique Baktiary rug.",
         src: "assets/digital/statler/furniture.jpg", ratio: "1071/591" }
