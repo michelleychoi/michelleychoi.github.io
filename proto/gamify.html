@@ -442,6 +442,7 @@ addEventListener('resize',fit);fit();
 // ---------- data ----------
 const CARDS=[
   {diff:1,pts:250,pass:50,text:'Scroll your Instagram stories. Whoever you land on, <em>DM them</em> and ask them out on a date.',plain:'DM whoever you land on in your Instagram stories and ask them out.'},
+  {diff:1,pts:250,pass:50,text:'Ask someone their <em>favorite restaurant</em>, then take them on a date there!',plain:'Ask someone their favorite restaurant, then take them on a date there!'},
   {diff:2,pts:400,pass:100,text:'Ask someone cute to go on a <em>spontaneous</em> 10-minute date.',plain:'Ask someone cute to go on a spontaneous 10-minute date.'},
   {diff:0,pts:150,pass:25,text:'Stop someone, tell them they\'re <em>cute</em>, then take a pic together.',plain:'Tell a stranger they\'re cute, then take a pic together.'}];
 const DIFF=['Easy','Medium','Hard'],BAR=['var(--g-yellow)','var(--g-magenta)','var(--name)'];
@@ -482,7 +483,7 @@ function startCd(c){S.done=c;S.left=900;$('#cd-text').textContent=c.plain;$('#bu
 $('#snap').onclick=()=>{const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
   setTimeout(()=>{$('#vf').classList.add('taken');$('#vf-p').style.display='none';$('#shot-t').textContent='Proof · '+fmt(900-S.left)+' in';$('#s-cd').classList.add('taken');},120);};
 $('#submit').onclick=()=>{clearInterval(S.timer);const c=S.done;const b=$('#burst');b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
-  const before=S.you;S.you+=c.pts;S.hist.unshift({t:c.plain.replace(/\.$/,''),sub:'Got name ✓ · number ✓',tag:['ok','Completed'],p:'+'+c.pts,bg:'linear-gradient(140deg,#ffc81f,#ff6fae 55%,#8a4dff)',g:'michelle',pal:'0,1',name:'Riley',num:'Saved ✓',fin:fmt(900-S.left),diff:DIFF[c.diff],date:-1,rate:0,fresh:true});
+  const before=S.you;S.you+=c.pts;S.hist.unshift({t:c.plain.replace(/\.$/,''),sub:'Got name ✓ · number ✓',tag:['ok','Completed'],p:'+'+c.pts,bg:'linear-gradient(140deg,#ffc81f,#ff6fae 55%,#8a4dff)',g:'michelle',pal:'0,1',img:'../assets/digital/gamify/proof-photo-2.jpg',name:'Riley',num:'Saved ✓',fin:fmt(900-S.left),diff:DIFF[c.diff],date:-1,rate:0,fresh:true});
   setTimeout(()=>{go('s-tabs');tab('t-lb');renderLB(before);},1100);};
 
 // ---------- leaderboard ----------

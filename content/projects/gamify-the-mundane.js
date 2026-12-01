@@ -112,7 +112,7 @@ addProject({
     // Clickable prototype (proto/gamify.html). To use a Figma link instead, swap this for:
     // { type: "figma", heading: "Interactive Prototype", url: "https://www.figma.com/..." },
     // live: tag on the phone; tapNote: handwritten hint; shift: page background fades to light lilac here
-    { group: "Try It", type: "embed", heading: "Try the Prototype", src: "proto/gamify.html?v=202612010650", title: "Go For It clickable prototype",
+    { group: "Try It", type: "embed", heading: "Try the Prototype", src: "proto/gamify.html?v=202612010717", title: "Go For It clickable prototype",
       live: "Live · tap to play", tapNote: "start here! tap the notification", shift: true, titleBeside: true,
       aside: [
         { label: "01 · Alert", body: "Tap the notification to open your card." },
@@ -122,7 +122,7 @@ addProject({
       ]},
     { group: "Reflection", type: "learnings", heading: "What I learned:",
       items: [
-        { title: "Design for the nervous player", body: "The hardest part of meeting someone new is the first step, so every screen had to make going for it feel easier than backing out. To take it further, I'd test that first moment in the real world, watching people open a card and decide on the spot." },
+        { title: "Design for the nervous player", body: "The hardest part of meeting someone new is the first step, so every screen had to make going for it feel easier than backing out. To take it further, I'd test that first moment in the real world, watching people open a card and decide on the spot. The same dares could work for making friends, not just dates." },
         { title: "Make the reward worth the risk", body: "My first version was just scary dares. It only became a game once there was something to win: points, a leaderboard, and the power to write next week's cards. The question truly is: is the reward worth the risk?" }
       ]},
   ]
