@@ -66,7 +66,7 @@ addProject({
     { group: "Making It a Game", type: "safety", heading: "No one should ever feel stuck.",
       intro: "Every dare involves a real person, so I made sure no one ever feels stuck doing something they don't want to do.",
       items: [
-        { title: "You can always pass", body: "Every card has a pass button. It costs a few points, never more than that." },
+        { title: "You can always pass", body: "Every card has a pass button. It costs a few points: just enough that passing isn't free, but never so much that a nervous player wants to quit." },
         { title: "Not every dare is face to face", body: "Some dares happen over DMs, and proof can be a screenshot instead of a photo together." },
         { title: "Dares come from friends", body: "Cards are written by your own group's Winner of the Week, not by strangers or an algorithm." }
       ]},
