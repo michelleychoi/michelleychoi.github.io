@@ -100,6 +100,10 @@ addProject({
           { src: "assets/digital/statler/staircase-v2.jpg", note: "AI mockup" } ]} // café + bar finals are Enscape renders; the stair is AI
       ]},
 
+    // bob 2026-12-01: open group seating consolidated where the old bar stood (blurb drafted by Claude)
+    { group: "The Final Design", type: "image", heading: "Group Seating, Where the Bar Used to Be",
+      intro: "Instead of scattering open seating across the lounge, I pulled it into one spot: where the old bar used to stand, right before you walk into the café. Groups get a warm place to gather on the way in, and the rest of the room stays open and easy to move through.",
+      src: "assets/digital/statler/group-seating.jpg", ratio: "1599/660", alt: "Curved white sofa and lounge chairs at the entrance to the café, where the bar used to be" },
     { group: "Detailed to Scale", type: "screens", wide: true, heading: "Millwork & Stair", items: [
       { label: "A", title: "Wine Bar", src: "assets/digital/statler/wine-bar.jpg", ratio: "1030/555",
         body: "The bar is the destination, so it gets the richest finishes.",
