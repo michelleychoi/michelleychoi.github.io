@@ -164,6 +164,14 @@
     cvs.forEach((cv) => { prep(cv); io.observe(cv); });
   }
   // scroll-play videos (Statler flythrough, 2026-11-30): start from the beginning each time they scroll into view, pause when they leave
+  // Go For It swipe note: draw the arrow + slide the text in once the note is well inside the viewport
+  function swipeNote() {
+    const els = document.querySelectorAll(".swn");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("go")); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("go"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -28% 0px", threshold: 0.6 });
+    els.forEach((e) => io.observe(e));
+  }
   function videoAuto() {
     const vids = document.querySelectorAll("video[data-scrollplay]");
     vids.forEach((v) => { v.playbackRate = +v.dataset.rate || 1; v.addEventListener("loadedmetadata", () => { v.playbackRate = +v.dataset.rate || 1; }); });
@@ -723,6 +731,8 @@
       }
       case "progress": return progress(s);
       case "research": return research(s);
+      // swipenote: handwritten note + arrow pointing back up at the dare card; arrow sits faint, then draws in with the text (Go For It, 2026-12-01)
+      case "swipenote": return `<div class="s-block swn"><div class="swn-in"><svg class="swn-arrow" viewBox="0 0 150 130" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ghost" d="M74 4 C 84 70, 54 106, 10 106"/><path class="ghost" d="M27 92 L8 106 L27 120"/><path class="ink" pathLength="1" d="M74 4 C 84 70, 54 106, 10 106"/><path class="ink head" pathLength="1" d="M27 92 L8 106 L27 120"/></svg><div class="swn-text"><span class="swn-hand">${esc(s.hand)}</span>${s.body ? `<p>${txt(s.body)}</p>` : ""}</div></div></div>`;
       case "testing": return testing(s);
       case "solution": return solution(s);
       case "learnings": return `<div class="s-block">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="lrn">${s.items.map((it) => `<div><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
@@ -990,6 +1000,7 @@
     planAuto();
     drawAuto();
     videoAuto();
+    swipeNote();
     if (window.Glyphs) {
       document.querySelectorAll("canvas[data-seal]").forEach((c) => Glyphs.seal(c, c.dataset.seal, c.dataset.colors === "soft" ? "soft" : c.dataset.colors ? c.dataset.colors.split(",").map(Number) : null));
       const cfg = {
