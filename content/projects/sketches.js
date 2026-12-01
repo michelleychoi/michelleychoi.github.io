@@ -10,7 +10,7 @@ addProject({
   summary: "An amalgamation of random art projects over the years!",
   hint: "Click any piece to see it in full ↗",
   hideCover: true, // the cover only shows on the Physical tab card, not at the top of this page
-  cover: { src: "assets/physical/sketchbook/cover-atrium-2026-12-01.jpg", ratio: "946/800", alt: "Blue ink drawing of a curved glass atrium" }, // bob 2026-12-01; old cover was marker-interior-clean.jpg, ratio 16/10
+  cover: { src: "assets/physical/sketchbook/marker-interior-clean.jpg", ratio: "16/10", alt: "Black and white marker rendering of an interior" }, // bob 2026-12-01: tried cover-atrium-2026-12-01.jpg, then asked to move back
 
   // Each piece is a square pinned print; click opens it full size. "pos" picks what stays in the square crop.
   sections: [
