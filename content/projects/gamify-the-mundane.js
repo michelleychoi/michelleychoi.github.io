@@ -122,7 +122,7 @@ addProject({
       ]},
     { group: "Reflection", type: "learnings", heading: "What I learned:",
       items: [
-        { title: "Design for the nervous player", body: "The hardest part of meeting someone new is the first step, so every screen had to make going for it feel easier than backing out. Next time, I'd test that first moment out in the real world, watching people open a card and decide on the spot, instead of only asking them about it afterward." },
+        { title: "Design for the nervous player", body: "The hardest part of meeting someone new is the first step, so every screen had to make going for it feel easier than backing out. To take it further, I'd test that first moment in the real world, watching people open a card and decide on the spot. Would the risk feel worth the reward?" },
         { title: "A game needs a reason to come back", body: "My first version was just scary dares. It only became a game once there was something to win: points, a leaderboard, and the power to write next week's cards." }
       ]},
   ]
