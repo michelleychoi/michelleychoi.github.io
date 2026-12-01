@@ -22,8 +22,8 @@ addProject({
   sections: [
     { group: "The Brief", type: "brief", heading: "Project Brief", items: [
       { label: "Project", value: "A design proposal for the Cornell MakerHub construction commission." },
-      { label: "Site", value: "Beebe Hall, a hard to find building tucked below the surrounding terrain." },
-      { label: "Goal", value: "A space where students feel empowered to collaborate, connect, and create." }
+      { label: "Site", value: "Beebe Hall." },
+      { label: "Goal", value: "A space where students feel empowered to collaborate, connect, and create. The building is hard to find, tucked below the surrounding terrain." }
     ]},
 
     { group: "Before & After", type: "gallery", heading: "Second Floor Entrance", justify: true, images: [
