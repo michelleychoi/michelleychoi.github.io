@@ -787,6 +787,14 @@
       <b>${esc(m[1])}</b>${m[2] ? `<span>${esc(m[2])}</span>` : ""}</div>`;
   }
 
+  // coverFirst: the jump-to-prototype button sits right under the brief (Case / Challenge / Pain point), 2026-12-01
+  function cfPlay(p, html) {
+    if (!p.coverFirst || !p.play) return html;
+    const i = html.indexOf('<dl class="brief'); const j = i < 0 ? -1 : html.indexOf("</dl>", i);
+    if (j < 0) return html;
+    return html.slice(0, j + 5) + `<div class="play-row cf-play"><button class="play-cta" type="button" data-jump="try-proto">${esc(p.play.label || "Jump to the prototype ↓")}</button></div>` + html.slice(j + 5);
+  }
+
   function project(p) {
     const list = S.tabs[p.tab].projects.filter((s) => PROJECTS[s] && (!PROJECTS[s].locked || s === p.slug));
     const next = PROJECTS[list[(list.indexOf(p.slug) + 1) % list.length]];
@@ -813,8 +821,8 @@
         <span class="mono muted">${esc(p.kicker)}</span>
         <div class="p-intro"><div class="p-title"><span class="dot p-dot" aria-hidden="true"></span><canvas class="seal big" data-seal="${esc(p.slug)}" aria-hidden="true"></canvas><h1>${esc(p.title)}</h1></div>${p.summaryLabel ? `<span class="summary-label mono muted">${esc(p.summaryLabel)}</span>` : ""}<p class="summary"${p.summaryExtend ? ` data-extend="${+p.summaryExtend}"` : ""}>${txt(p.summary)}</p>${p.hint ? `<span class="p-hint mono muted">${esc(p.hint)}</span>` : ""}${p.play ? `<div class="play-row"><button class="play-cta" type="button" data-jump="try-proto">${esc(p.play.label || "Jump to the prototype ↓")}</button></div>` : ""}</div>
       </section>
-      <section class="wrap"><dl class="spec">${spec}</dl>${p.coverFirst && p.play ? `<div class="play-row cf-play"><button class="play-cta" type="button" data-jump="try-proto">${esc(p.play.label || "Jump to the prototype ↓")}</button></div>` : ""}${p.heroVideo ? `<div class="media hero-video" style="aspect-ratio:${esc(p.heroVideo.ratio || "16/9")}"><video src="${esc(p.heroVideo.src)}"${p.heroVideo.poster ? ` poster="${esc(p.heroVideo.poster)}"` : ""} autoplay muted loop playsinline preload="auto" aria-label="${esc(p.heroVideo.alt || p.title + " video")}"></video></div>` : p.hideCover ? "" : p.sideBrief ? `<div class="cover-brief">${media(p.cover, "Cover image")}<div class="cb-txt">${section(p.sideBrief)}</div></div>` : media(p.cover, "Cover image")}</section>
-      <section class="wrap sections">${sectionsHTML(p.sections || [])}</section>
+      <section class="wrap"><dl class="spec">${spec}</dl>${p.heroVideo ? `<div class="media hero-video" style="aspect-ratio:${esc(p.heroVideo.ratio || "16/9")}"><video src="${esc(p.heroVideo.src)}"${p.heroVideo.poster ? ` poster="${esc(p.heroVideo.poster)}"` : ""} autoplay muted loop playsinline preload="auto" aria-label="${esc(p.heroVideo.alt || p.title + " video")}"></video></div>` : p.hideCover ? "" : p.sideBrief ? `<div class="cover-brief">${media(p.cover, "Cover image")}<div class="cb-txt">${section(p.sideBrief)}</div></div>` : media(p.cover, "Cover image")}</section>
+      <section class="wrap sections">${cfPlay(p, sectionsHTML(p.sections || []))}</section>
       <section class="wrap proj-end">
         <a class="back-all" href="#${p.tab}"><span class="mono muted">Done with this one?</span><span class="t">← Back</span></a>
         ${next && next.slug !== p.slug ? `<a class="next-sm mono" href="#${next.slug}">Next project: ${esc(next.title)} →</a>` : ""}

@@ -1598,7 +1598,7 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .cover-first .p-head + .wrap { display: flex; flex-direction: column; }
 .cover-first .p-head + .wrap > .media { order: -1; }
 .cover-first .p-head + .wrap > .spec { margin-top: clamp(20px, 2.6vw, 32px); margin-bottom: 0; }
-.cover-first .cf-play { margin-top: 18px; }
+.cover-first .cf-play { margin-top: -38px; }
 
 /* heroSplit (Statler, 2026-12-01): cover left, title + context + role/tools/timeline right */
 .hero-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: stretch; margin-top: 18px; }
