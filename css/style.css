@@ -1513,3 +1513,11 @@ body { transition: background-color .15s linear; }
 .ts-tried span { color: var(--muted); }
 @media (max-width: 700px) { .ts-tried li { grid-template-columns: 1fr; gap: 2px; } }
 .duo-cap { margin-top: 10px; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: center; }
+/* What I learned: white cards with a pulsing notification dot before each title (bob picked E, 2026-12-01) */
+.lrn > div { background: #fff; border-radius: 18px; padding: 22px 24px 24px; box-shadow: 0 0 0 1px rgba(15,16,13,.06), 0 18px 36px -24px rgba(40,30,120,.35); }
+.lrn > div h3 { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; color: #0f100d; }
+.lrn > div p { color: #5f5b66; }
+.lrn > div h3::before { content: ""; width: 10px; height: 10px; border-radius: 50%; flex: none; background: #ff3d8b; --pc: 255,61,139; box-shadow: 0 0 0 5px rgba(var(--pc), .18); animation: lrn-pulse 2.2s ease-in-out infinite; }
+.lrn > div:nth-child(2) h3::before { background: #5a46f0; --pc: 90,70,240; animation-delay: 1.1s; }
+@keyframes lrn-pulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(var(--pc), .2); } 50% { box-shadow: 0 0 0 9px rgba(var(--pc), 0); } }
+@media (prefers-reduced-motion: reduce) { .lrn > div h3::before { animation: none; } }
