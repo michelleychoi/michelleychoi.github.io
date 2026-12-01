@@ -75,10 +75,10 @@ addProject({
     { group: "The Final Design", type: "rows", heading: "Final Floorplan", items: [
       { label: "After", title: "What I Changed",
         points: [
-          "Bigger wraparound bar with seats on every side, built for alumni-weekend crowds",
-          "Grand stair opened up as the room’s focal point",
-          "Wall replaced with wooden slat partition to open up entrance and draw first timers inward",
-          "Separate staff route"
+          "**Bigger wraparound bar** with seats on every side, built for alumni-weekend crowds",
+          "**Grand stair** opened up as the room’s focal point",
+          "**Wall replaced with wooden slat partition** to open up entrance and draw first timers inward",
+          "**Separate staff route**"
         ],
         src: "assets/digital/statler/plan-final-base.jpg?v=202611302230", ratio: "2952/1596", draw: { layer: "assets/digital/statler/plan-final-arrows.png?v=202611302230", dist: "assets/digital/statler/plan-final-dist.png?v=202611302230" }, caption: "Circulation from the entrance, past the café and stairs, to the bar" }
     ]},
