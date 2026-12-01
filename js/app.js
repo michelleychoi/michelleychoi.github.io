@@ -169,7 +169,7 @@
     const els = document.querySelectorAll(".swn");
     if (!els.length) return;
     if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("go")); return; }
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("go"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -28% 0px", threshold: 0.6 });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("go"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -15% 0px", threshold: 0.35 });
     els.forEach((e) => io.observe(e));
   }
   function videoAuto() {
