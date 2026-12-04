@@ -290,7 +290,7 @@
           <div class="facts"><span class="dot"></span>${esc(S.school)}</div>
         </div>
         <a class="scroll-cue mono" href="#" data-go="1"><i></i>Scroll to see my work</a>
-        <canvas class="peek-girl" data-src="assets/girl-draw.png?v=202611231210d" aria-hidden="true"></canvas>
+        ${COVER_GIRL ? `<canvas class="peek-girl" data-src="assets/girl-draw.png?v=202611231210d" aria-hidden="true"></canvas>` : ""}
       </section>
       ${featured("digital", 1)}
       ${phase("physical", 2)}
@@ -302,6 +302,7 @@
   }
 
   let phasesOff = null;
+  const COVER_GIRL = false; // bob's line-drawn girl on the cover, hidden 2026-12-04 at bob's request; set true to bring her back (peekGirl + girl-draw.png kept)
   const PHASE_FADE = true; // flip to false to bring back the card slide between home sections
   function phases() {
     if (phasesOff) { phasesOff(); phasesOff = null; }
