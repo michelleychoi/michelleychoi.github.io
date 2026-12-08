@@ -67,7 +67,7 @@ addProject({
     ]},
     { group: "Making It a Game", type: "image", heading: "User Flow", bleed: true, intro: "Accept, race the timer, snap proof, climb the leaderboard", introSmall: true,
       src: "assets/digital/gamify/user-flow-v2.jpg", ratio: "3200/1449" },
-    { group: "Making It a Game", type: "safety", heading: "No one should ever feel stuck.",
+    { group: "Making It a Game", type: "safety", heading: "No one should feel stuck.",
       intro: "Every dare involves a real person, so I made sure no one ever feels stuck doing something they don't want to do.",
       items: [
         { title: "You can always pass", body: "Every card has a pass button. It costs a few points: just enough that passing isn't free, but never so much that a nervous player wants to quit." },
