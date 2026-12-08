@@ -59,12 +59,12 @@
   // (red = which dot, for the rainbow), blue = the white shine in her eyes. Colours come from CSS so dark mode follows the page.
   // bob 2026-12-08: the girl (mirrored, small) stands just right of the "i" in "Choi", waving, cut off cleanly at the
   // baseline and on her left side. Sizes are in the name's font size so she scales with it; re-placed on resize.
-  // soft dots scattered at random (no visible grid) that fade in only within a round patch around the mouse; how fast
+  // soft dots on an even grid that fade in only within a small round patch around the mouse; how fast
   // and how deeply they breathe follows the mouse speed, and they settle back out about a second after it stops (bob 2026-12-08)
   function cursorDots(home) {
     const cv = document.createElement("canvas"); cv.className = "cdots"; cv.setAttribute("aria-hidden", "true");
     home.insertBefore(cv, home.firstChild);
-    const ctx = cv.getContext("2d"), CELL = 26, MAXA = 0.5;
+    const ctx = cv.getContext("2d"), CELL = 28, MAXA = 0.55;
     let W = 0, H = 0, DPR = 1, dots = [], cols = [];
     const size = () => {
       const r = home.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(2, devicePixelRatio || 1);
@@ -73,7 +73,7 @@
       cols = ["--s-pink", "--s-yellow", "--s-purple", "--s-blue"].map((v) => cs.getPropertyValue(v).trim() || "#888");
       dots = [];
       for (let y = 0; y < H; y += CELL) for (let x = 0; x < W; x += CELL)
-        dots.push({ x: x + Math.random() * CELL, y: y + Math.random() * CELL, a: 0, c: Math.floor(Math.random() * 4), ph: Math.random() * 6.28, s: 0.7 + Math.random() * 0.6 });
+        dots.push({ x: x + CELL / 2, y: y + CELL / 2, a: 0, c: Math.floor(Math.random() * 4), ph: Math.random() * 6.28, s: 1 }); // even grid (bob liked the grid)
     };
     size(); addEventListener("resize", size);
     matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => setTimeout(size, 30));
@@ -89,7 +89,7 @@
       if (!cv.isConnected) { removeEventListener("resize", size); return; }
       const dt = Math.min(0.05, (now - last) / 1000); last = now; energy *= Math.pow(0.3, dt);
       beat += dt * (1.2 + energy * 7); // breathes faster the faster the mouse moves
-      const depth = calm ? 0 : 0.12 + energy * 0.45, R = 75 + energy * 95;
+      const depth = calm ? 0 : 0.12 + energy * 0.45, R = 52 + energy * 58; // a tight round patch (bob: thinner)
       ctx.clearRect(0, 0, W, H);
       for (const g of dots) {
         const d = Math.hypot(g.x - mx, g.y - my);
