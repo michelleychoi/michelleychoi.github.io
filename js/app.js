@@ -59,6 +59,52 @@
   // (red = which dot, for the rainbow), blue = the white shine in her eyes. Colours come from CSS so dark mode follows the page.
   // bob 2026-12-08: the girl (mirrored, small) stands just right of the "i" in "Choi", waving, cut off cleanly at the
   // baseline and on her left side. Sizes are in the name's font size so she scales with it; re-placed on resize.
+  // a hidden grid of soft dots (the stream colours) that fades in under the mouse, breathes, and spreads wider and
+  // brighter the faster the mouse moves; it settles back out about a second after the mouse stops
+  function cursorDots(home) {
+    const cv = document.createElement("canvas"); cv.className = "cdots"; cv.setAttribute("aria-hidden", "true");
+    home.insertBefore(cv, home.firstChild);
+    const ctx = cv.getContext("2d"), GAP = 30;
+    let W = 0, H = 0, DPR = 1, grid = [], cols = [];
+    const size = () => {
+      const r = home.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(2, devicePixelRatio || 1);
+      cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const cs = getComputedStyle(document.documentElement);
+      cols = ["--s-pink", "--s-yellow", "--s-purple", "--s-blue"].map((v) => cs.getPropertyValue(v).trim() || "#888");
+      grid = [];
+      for (let y = GAP / 2; y < H; y += GAP) for (let x = GAP / 2; x < W; x += GAP)
+        grid.push({ x, y, a: 0, c: (Math.abs(Math.round(x * 7 + y * 13) / GAP | 0)) % 4, ph: Math.random() * 6.28 });
+    };
+    size(); addEventListener("resize", size);
+    matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => setTimeout(size, 30));
+    let mx = -999, my = -999, lx = null, ly = null, energy = 0, last = performance.now();
+    home.addEventListener("pointermove", (e) => {
+      const r = home.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+      if (lx !== null) energy = Math.min(1, energy + Math.hypot(mx - lx, my - ly) / 260);
+      lx = mx; ly = my;
+    });
+    home.addEventListener("pointerleave", () => { lx = ly = null; mx = my = -999; });
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const loop = (now) => {
+      if (!cv.isConnected) { removeEventListener("resize", size); return; }
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; energy *= Math.pow(0.25, dt);
+      ctx.clearRect(0, 0, W, H);
+      const R = 90 + energy * 170, t = now / 1000;
+      for (const g of grid) {
+        const d = Math.hypot(g.x - mx, g.y - my);
+        let target = 0;
+        if (d < R) { const f = 1 - d / R; target = f * f * (3 - 2 * f) * (0.35 + 0.65 * energy); }
+        g.a += (target - g.a) * (target > g.a ? 0.25 : 0.04); // appear quickly, linger and fade slowly
+        if (g.a < 0.01) continue;
+        const breathe = calm ? 1 : 0.85 + 0.15 * Math.sin(t * 2.2 + g.ph);
+        ctx.globalAlpha = Math.min(1, g.a * 1.1); ctx.fillStyle = cols[g.c];
+        ctx.beginPath(); ctx.arc(g.x, g.y, (1.6 + g.a * 3.4) * breathe, 0, 6.2832); ctx.fill();
+      }
+      ctx.globalAlpha = 1; requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
   function girlByI(cv) {
     const sp = [...document.querySelectorAll(".cover2 .nm > span")].pop(); if (!sp) return;
     const wrap = document.createElement("div"); wrap.className = "gi-wrap"; wrap.setAttribute("aria-hidden", "true");
@@ -274,7 +320,8 @@
   function home() {
     const parts = S.name.trim().split(" ");
     const last = parts.length > 1 ? parts.pop() : "";
-    const card = (p) => `<a class="pcard" href="#${p.slug}"><div class="pc-img"><img src="${esc(p.cover?.src || "")}" alt="${esc(p.title)} cover" loading="lazy"></div>
+    // Art & Making cards get the same white title + details over the photo as Statler/MakerHub (bob 2026-12-08); the text under them is hidden by CSS
+    const card = (p) => `<a class="pcard" href="#${p.slug}"><div class="pc-img"><img src="${esc(p.cover?.src || "")}" alt="${esc(p.title)} cover" loading="lazy">${FEAT_IMG_ONLY ? `<div class="ov" aria-hidden="true"><b>${esc(p.label || p.title)}</b><span>${esc(p.tags || p.kicker).replace(/\n/g, " · ")}</span></div>` : ""}</div>
         <div class="pc-meta"><b>${esc(p.title)}</b><span class="mono muted">${esc(p.year)}</span></div>
         <span class="mono muted pc-k">${esc(p.kicker)}</span></a>`;
     // Design screen: Go For It as the big featured piece, the other two side by side underneath.
@@ -329,6 +376,7 @@
 
   let phasesOff = null;
   const COVER_GIRL = true; // bob's line-drawn girl: hidden 2026-12-04, back 2026-12-08 small + mirrored beside the "i" in Choi (girlByI); false hides her
+  const CURSOR_DOTS = true; // desktop cover: dots appear under the mouse instead of the dot columns (bob 2026-12-08)
   const PHASE_FADE = true; // flip to false to bring back the card slide between home sections
   function phases() {
     if (phasesOff) { phasesOff(); phasesOff = null; }
@@ -1075,7 +1123,11 @@
         } });
       }
       const st = document.getElementById("streams");
-      if (st && Glyphs.streams) Glyphs.streams(st, { count: 3 }); // 3 columns of dots, not 4 (bob 2026-11-24)
+      // bob 2026-12-08: on desktop (a real mouse) the dot columns give way to dots that appear under the cursor (cursorDots);
+      // phones/tablets keep the dot row. CURSOR_DOTS = false brings the columns back everywhere.
+      const fine = matchMedia("(hover: hover) and (pointer: fine)").matches, home0 = document.querySelector(".home.cover2");
+      if (CURSOR_DOTS && fine && home0) { home0.classList.add("cdots-on"); cursorDots(home0); }
+      else if (st && Glyphs.streams) Glyphs.streams(st, { count: 3 }); // 3 columns of dots, not 4 (bob 2026-11-24)
       const pg = document.querySelector(".peek-girl[data-src]");
       if (pg) { girlByI(pg); peekGirl(pg); }
       const orb = document.getElementById("orb");
