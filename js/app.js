@@ -57,6 +57,28 @@
   // cover drawing (bob's line drawing, 2026-11-23): her raised hand waves gently every few seconds.
   // girl-draw.png packs the art: alpha = the line, green 128 = the waving arm, green 255 = a neckline dot
   // (red = which dot, for the rainbow), blue = the white shine in her eyes. Colours come from CSS so dark mode follows the page.
+  // bob 2026-12-08: the girl (mirrored, small) stands just right of the "i" in "Choi", waving, cut off cleanly at the
+  // baseline and on her left side. Sizes are in the name's font size so she scales with it; re-placed on resize.
+  function girlByI(cv) {
+    const sp = [...document.querySelectorAll(".cover2 .nm > span")].pop(); if (!sp) return;
+    const wrap = document.createElement("div"); wrap.className = "gi-wrap"; wrap.setAttribute("aria-hidden", "true");
+    const slide = document.createElement("div"); slide.className = "gi-slide";
+    slide.appendChild(cv); wrap.appendChild(slide); sp.appendChild(wrap); sp.classList.add("has-girl");
+    const place = () => {
+      if (!wrap.isConnected) { removeEventListener("resize", place); return; }
+      const tn = [...sp.childNodes].find((n) => n.nodeType === 3); if (!tn || !tn.length) return;
+      const r = document.createRange(); r.setStart(tn, tn.length - 1); r.setEnd(tn, tn.length);
+      const ir = r.getBoundingClientRect(), sr = sp.getBoundingClientRect(), fs = parseFloat(getComputedStyle(sp).fontSize);
+      const m = document.createElement("span"); m.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+      sp.insertBefore(m, wrap); const base = m.getBoundingClientRect().top; m.remove();
+      const gh = fs * 0.72 * 2, gw = gh * 1119 / 1160, vis = gh * 0.55; // she is 2x the cap height; her lower 45% sits below the baseline, hidden
+      const left = ir.right + fs * 0.02 - sr.left;
+      Object.assign(wrap.style, { left: left + "px", top: (base - vis - sr.top) + "px", width: (gw * 0.67 + 24) + "px", height: vis + "px" });
+      Object.assign(slide.style, { left: (-gw * 0.33) + "px", width: gw + "px", height: gh + "px" });
+    };
+    place(); document.fonts?.ready.then(place); addEventListener("resize", place);
+  }
+
   function peekGirl(cv) {
     const img = new Image();
     img.onload = () => {
@@ -302,7 +324,7 @@
   }
 
   let phasesOff = null;
-  const COVER_GIRL = false; // bob's line-drawn girl on the cover, hidden 2026-12-04 at bob's request; set true to bring her back (peekGirl + girl-draw.png kept)
+  const COVER_GIRL = true; // bob's line-drawn girl: hidden 2026-12-04, back 2026-12-08 small + mirrored beside the "i" in Choi (girlByI); false hides her
   const PHASE_FADE = true; // flip to false to bring back the card slide between home sections
   function phases() {
     if (phasesOff) { phasesOff(); phasesOff = null; }
@@ -1051,7 +1073,7 @@
       const st = document.getElementById("streams");
       if (st && Glyphs.streams) Glyphs.streams(st, { count: 3 }); // 3 columns of dots, not 4 (bob 2026-11-24)
       const pg = document.querySelector(".peek-girl[data-src]");
-      if (pg) peekGirl(pg);
+      if (pg) { girlByI(pg); peekGirl(pg); }
       const orb = document.getElementById("orb");
       if (orb) Glyphs.orb(orb);
     }
