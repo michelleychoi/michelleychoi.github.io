@@ -63,7 +63,7 @@
     const sp = [...document.querySelectorAll(".cover2 .nm > span")].pop(); if (!sp) return;
     const wrap = document.createElement("div"); wrap.className = "gi-wrap"; wrap.setAttribute("aria-hidden", "true");
     const slide = document.createElement("div"); slide.className = "gi-slide";
-    cv.dataset.thick = "4"; // bolder lines at this small size (bob 2026-12-08)
+    cv.dataset.thick = "2"; // bolder lines at this small size (bob 2026-12-08)
     slide.appendChild(cv); wrap.appendChild(slide); sp.appendChild(wrap); sp.classList.add("has-girl");
     const place = () => {
       if (!wrap.isConnected) { removeEventListener("resize", place); return; }
