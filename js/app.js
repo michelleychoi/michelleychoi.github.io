@@ -63,6 +63,7 @@
     const sp = [...document.querySelectorAll(".cover2 .nm > span")].pop(); if (!sp) return;
     const wrap = document.createElement("div"); wrap.className = "gi-wrap"; wrap.setAttribute("aria-hidden", "true");
     const slide = document.createElement("div"); slide.className = "gi-slide";
+    cv.dataset.thick = "4"; // bolder lines at this small size (bob 2026-12-08)
     slide.appendChild(cv); wrap.appendChild(slide); sp.appendChild(wrap); sp.classList.add("has-girl");
     const place = () => {
       if (!wrap.isConnected) { removeEventListener("resize", place); return; }
@@ -108,8 +109,11 @@
       };
       const ctx = cv.getContext("2d"), px = 0.25 * w, py = 0.4886 * h; // pivot where the arm meets her side
       const draw = (deg) => {
-        ctx.clearRect(0, 0, w, h); ctx.drawImage(body, 0, 0);
-        ctx.save(); ctx.translate(px, py); ctx.rotate((deg * Math.PI) / 180); ctx.translate(-px, -py); ctx.drawImage(arm, 0, 0); ctx.restore();
+        // data-thick (image px) stamps each layer around a small ring so the lines read bolder when she is drawn small
+        const T = +cv.dataset.thick || 0, offs = T ? [[0, 0], ...Array.from({ length: 12 }, (_, k) => [T * Math.cos(k * Math.PI / 6), T * Math.sin(k * Math.PI / 6)])] : [[0, 0]];
+        const stamp = (lay) => { for (let k = offs.length - 1; k >= 0; k--) ctx.drawImage(lay, offs[k][0], offs[k][1]); };
+        ctx.clearRect(0, 0, w, h); stamp(body);
+        ctx.save(); ctx.translate(px, py); ctx.rotate((deg * Math.PI) / 180); ctx.translate(-px, -py); stamp(arm); ctx.restore();
       };
       paintLayers(); draw(0);
       matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => setTimeout(() => { paintLayers(); draw(0); }, 30));
