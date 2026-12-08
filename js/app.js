@@ -59,46 +59,47 @@
   // (red = which dot, for the rainbow), blue = the white shine in her eyes. Colours come from CSS so dark mode follows the page.
   // bob 2026-12-08: the girl (mirrored, small) stands just right of the "i" in "Choi", waving, cut off cleanly at the
   // baseline and on her left side. Sizes are in the name's font size so she scales with it; re-placed on resize.
-  // a hidden grid of soft dots (the stream colours) that fades in under the mouse, breathes, and spreads wider and
-  // brighter the faster the mouse moves; it settles back out about a second after the mouse stops
+  // soft dots scattered at random (no visible grid) that fade in only within a round patch around the mouse; how fast
+  // and how deeply they breathe follows the mouse speed, and they settle back out about a second after it stops (bob 2026-12-08)
   function cursorDots(home) {
     const cv = document.createElement("canvas"); cv.className = "cdots"; cv.setAttribute("aria-hidden", "true");
     home.insertBefore(cv, home.firstChild);
-    const ctx = cv.getContext("2d"), GAP = 30;
-    let W = 0, H = 0, DPR = 1, grid = [], cols = [];
+    const ctx = cv.getContext("2d"), CELL = 26, MAXA = 0.5;
+    let W = 0, H = 0, DPR = 1, dots = [], cols = [];
     const size = () => {
       const r = home.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(2, devicePixelRatio || 1);
       cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       const cs = getComputedStyle(document.documentElement);
       cols = ["--s-pink", "--s-yellow", "--s-purple", "--s-blue"].map((v) => cs.getPropertyValue(v).trim() || "#888");
-      grid = [];
-      for (let y = GAP / 2; y < H; y += GAP) for (let x = GAP / 2; x < W; x += GAP)
-        grid.push({ x, y, a: 0, c: (Math.abs(Math.round(x * 7 + y * 13) / GAP | 0)) % 4, ph: Math.random() * 6.28 });
+      dots = [];
+      for (let y = 0; y < H; y += CELL) for (let x = 0; x < W; x += CELL)
+        dots.push({ x: x + Math.random() * CELL, y: y + Math.random() * CELL, a: 0, c: Math.floor(Math.random() * 4), ph: Math.random() * 6.28, s: 0.7 + Math.random() * 0.6 });
     };
     size(); addEventListener("resize", size);
     matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => setTimeout(size, 30));
-    let mx = -999, my = -999, lx = null, ly = null, energy = 0, last = performance.now();
+    let mx = -999, my = -999, lx = null, ly = null, energy = 0, beat = 0, last = performance.now();
     home.addEventListener("pointermove", (e) => {
       const r = home.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
-      if (lx !== null) energy = Math.min(1, energy + Math.hypot(mx - lx, my - ly) / 260);
+      if (lx !== null) energy = Math.min(1, energy + Math.hypot(mx - lx, my - ly) / 300);
       lx = mx; ly = my;
     });
     home.addEventListener("pointerleave", () => { lx = ly = null; mx = my = -999; });
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const loop = (now) => {
       if (!cv.isConnected) { removeEventListener("resize", size); return; }
-      const dt = Math.min(0.05, (now - last) / 1000); last = now; energy *= Math.pow(0.25, dt);
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; energy *= Math.pow(0.3, dt);
+      beat += dt * (1.2 + energy * 7); // breathes faster the faster the mouse moves
+      const depth = calm ? 0 : 0.12 + energy * 0.45, R = 75 + energy * 95;
       ctx.clearRect(0, 0, W, H);
-      const R = 90 + energy * 170, t = now / 1000;
-      for (const g of grid) {
+      for (const g of dots) {
         const d = Math.hypot(g.x - mx, g.y - my);
         let target = 0;
-        if (d < R) { const f = 1 - d / R; target = f * f * (3 - 2 * f) * (0.35 + 0.65 * energy); }
-        g.a += (target - g.a) * (target > g.a ? 0.25 : 0.04); // appear quickly, linger and fade slowly
+        if (d < R) { const f = 1 - d / R; target = f * f * (3 - 2 * f) * (0.45 + 0.55 * energy); }
+        g.a += (target - g.a) * (target > g.a ? 0.22 : 0.05);
         if (g.a < 0.01) continue;
-        const breathe = calm ? 1 : 0.85 + 0.15 * Math.sin(t * 2.2 + g.ph);
-        ctx.globalAlpha = Math.min(1, g.a * 1.1); ctx.fillStyle = cols[g.c];
-        ctx.beginPath(); ctx.arc(g.x, g.y, (1.6 + g.a * 3.4) * breathe, 0, 6.2832); ctx.fill();
+        const br = 1 + depth * Math.sin(beat + g.ph);
+        ctx.globalAlpha = Math.min(1, g.a * MAXA * (0.8 + 0.2 * br)); ctx.fillStyle = cols[g.c];
+        ctx.beginPath(); ctx.arc(g.x, g.y, Math.max(0.4, (1.2 + g.a * 2.4) * g.s * br), 0, 6.2832); ctx.fill();
       }
       ctx.globalAlpha = 1; requestAnimationFrame(loop);
     };
