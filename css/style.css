@@ -1647,6 +1647,6 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 @media (prefers-reduced-motion: reduce) { .pcard .ov > * { translate: none !important; opacity: 1 !important; transition: none !important; } }
 
 /* desktop cover: cursor dots replace the dot columns; the name moves left into the freed space (bob 2026-12-08) */
-.home.cover2.cdots-on { --rail: clamp(40px, 3.2vw, 56px); }
+.home.cover2.cdots-on { --rail: clamp(84px, 8.5vw, 136px); } /* bob 2026-12-08: text a bit further right (was clamp(40px,3.2vw,56px)) */
 .home.cover2.cdots-on > .streams { display: none; }
 .home.cover2 > .cdots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
