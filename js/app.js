@@ -699,7 +699,7 @@
         if (Array.isArray(s.body)) return `<div class="s-text${s.wide ? " wide" : ""}"><h2>${esc(s.heading || "")}</h2><div class="s-text-body">${s.body.map((b) => `<p>${txt(b)}</p>`).join("")}</div></div>`;
         return `<div class="s-text${s.wide ? " wide" : ""}"><h2>${esc(s.heading || "")}</h2><p>${txt(s.body)}</p></div>`;
       case "image": {
-        const fig = `<figure${s.maxWidth ? ` style="max-width:${esc(s.maxWidth)}${s.center ? ";margin-inline:auto;text-align:center" : ""}"` : ""}>${media(s, s.caption)}${s.caption ? `<figcaption class="mono">${esc(s.caption)}</figcaption>` : ""}</figure>`;
+        const fig = `<figure${s.hang ? ' class="hang"' : ""}${s.maxWidth ? ` style="max-width:${esc(s.maxWidth)}${s.center ? ";margin-inline:auto;text-align:center" : ""}"` : ""}>${media(s, s.caption)}${s.caption ? `<figcaption class="mono">${esc(s.caption)}</figcaption>` : ""}</figure>`;
         return s.heading ? `<div class="s-block${s.bleed ? " bleed" : ""}${s.bleed === "wide" ? " wide" : ""}"><h2>${esc(s.heading)}</h2>${s.intro ? `<p class="s-intro${s.introSmall ? " mono small" : ""}">${txt(s.intro)}</p>` : ""}${fig}</div>` : fig;
       }
       case "pair":
