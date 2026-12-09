@@ -814,6 +814,13 @@
       case "research": return research(s);
       // swipenote: handwritten note + arrow pointing back up at the dare card; arrow sits faint, then draws in with the text (Go For It, 2026-12-01)
       case "swipenote": return `<div class="s-block swn"><div class="swn-in"><svg class="swn-arrow" viewBox="0 0 150 130" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ghost" d="M74 4 C 84 70, 54 106, 10 106"/><path class="ghost" d="M27 92 L8 106 L27 120"/><path class="ink" pathLength="1" d="M74 4 C 84 70, 54 106, 10 106"/><path class="ink head" pathLength="1" d="M27 92 L8 106 L27 120"/></svg><div class="swn-text"><span class="swn-hand">${esc(s.hand)}</span>${s.body ? `<p>${txt(s.body)}</p>` : ""}</div></div></div>`;
+      // altnote: hand-drawn arrow that draws in from the left edge to a handwritten note, then a row of alternate visuals
+      // (Go For It flame difficulty scale under "Harder dares are worth more", bob 2026-12-09). Shares the .swn draw-in trigger.
+      case "altnote": {
+        const fl = '<svg viewBox="0 0 20 24"><path d="M10 1c1 4 6 6.5 6 13a6 6 0 0 1-12 0c0-3 1.5-5 3-6 0 2 1 3.5 2.5 3.5C9.5 8 8.5 5 10 1z"/></svg>';
+        const tiles = (s.scale || []).map((t, i) => `<div class="alt-tile" style="--c:${esc(t.color)};--i:${i}"><span class="alt-fl">${[0, 1, 2].map((k) => `<i class="${k <= i ? "on" : ""}">${fl}</i>`).join("")}</span><b>${esc(t.name)}</b><small class="mono">+${esc(String(t.pts))}</small></div>`).join("");
+        return `<div class="s-block swn alt"><div class="alt-head"><svg class="alt-arrow" viewBox="0 0 170 70" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ghost" d="M4 4 C 8 44, 40 56, 160 54"/><path class="ghost" d="M144 43 L162 54 L144 66"/><path class="ink" pathLength="1" d="M4 4 C 8 44, 40 56, 160 54"/><path class="ink head" pathLength="1" d="M144 43 L162 54 L144 66"/></svg><div class="swn-text"><span class="swn-hand">${esc(s.hand)}</span>${s.body ? `<p>${txt(s.body)}</p>` : ""}</div></div><div class="alt-tiles">${tiles}</div></div>`;
+      }
       case "testing": return testing(s);
       case "solution": return solution(s);
       case "learnings": return `<div class="s-block">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="lrn">${s.items.map((it) => `<div><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
