@@ -76,7 +76,7 @@ addProject({
       ]},
     // 2026-11-30 (bob's pick B): separate "Lo-fi Wireframes" image dropped (its screens repeat in this top row); trimmed image runs wider, 2 rows of 3 on phones
     // 2026-11-30 (bob's pick B): separate "Lo-fi Wireframes" image dropped (its screens repeat in this top row); trimmed image runs wider, 2 rows of 3 on phones
-    { group: "From Lo-fi to Hi-fi", type: "image", src: "assets/digital/gamify/lofi-to-hifi-wide-v4.jpg", ratio: "2876/1882", phoneSrc: "assets/digital/gamify/lofi-to-hifi-phone-v4.jpg", phoneRatio: "1340/3780", hang: true, caption: "Task alert → task card → countdown, and the three tabs" },
+    { group: "From Lo-fi to Hi-fi", type: "image", src: "assets/digital/gamify/lofi-to-hifi-wide-v5.jpg", ratio: "2876/1882", phoneSrc: "assets/digital/gamify/lofi-to-hifi-phone-v5.jpg", phoneRatio: "1340/3780", hang: true, caption: "Task alert → task card → countdown, and the three tabs" },
     { group: "From Lo-fi to Hi-fi", type: "system", heading: "Less swipe pile, more game night.",
       intro: "I wanted Go For It to feel like a game, not a dating app: loud, saturated colors like a card game or an arcade, instead of the soft romantic pinks people expect. Each color has one job (magenta means new, indigo means go, yellow means winning), so you always know what you're looking at.",
       colors: [
