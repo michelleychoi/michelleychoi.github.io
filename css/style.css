@@ -1664,7 +1664,7 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .swn.go .alt-arrow .ink { stroke-dashoffset: 0; transition: stroke-dashoffset .6s cubic-bezier(.4,0,.2,1); }
 .swn.go .alt-arrow .head { transition-delay: .55s; transition-duration: .18s; }
 .swn.alt .swn-text { padding-top: 34px; }
-.alt-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 216px)); gap: 14px; margin: 18px 0 0 var(--alt-x, 182px); }
+.alt-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 216px)); gap: 14px; margin: 6px 0 0 var(--alt-x, 182px); }
 .alt-tile { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 76px; padding: 20px 16px; white-space: nowrap; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(15,16,13,.08), 0 10px 24px -18px rgba(40,30,90,.5); opacity: 0; translate: 0 14px; }
 .swn.go .alt-tile { opacity: 1; translate: 0 0; transition: opacity .4s ease, translate .5s cubic-bezier(.2,.8,.2,1); transition-delay: calc(.75s + var(--i) * .12s); }
 .alt-fl { display: flex; gap: 2px; }
