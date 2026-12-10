@@ -243,12 +243,24 @@
   }
   // scroll-play videos (Statler flythrough, 2026-11-30): start from the beginning each time they scroll into view, pause when they leave
   // Go For It swipe note: draw the arrow + slide the text in once the note is well inside the viewport
+  // jump-to-prototype (2026-12-10): while the page glides down, reveal animations are held back so they still play
+  // when someone scrolls back up. Each reveal registers a hook that re-checks what is on screen once the glide ends.
+  let JUMPING = false; const jumpHooks = [];
+  function startJump(top) {
+    JUMPING = true; let done = false;
+    const end = () => { if (done) return; done = true; JUMPING = false; removeEventListener("scrollend", onEnd); jumpHooks.forEach((f) => f()); };
+    // only the scrollend that lands on the target counts (an earlier scroll can still be settling)
+    const onEnd = () => { if (Math.abs(scrollY - Math.min(top, document.documentElement.scrollHeight - innerHeight)) < 6) end(); };
+    if ("onscrollend" in window) addEventListener("scrollend", onEnd);
+    setTimeout(end, 3000);
+  }
   function swipeNote() {
     const els = document.querySelectorAll(".swn, .has-arrows, .has-tiles");
     if (!els.length) return;
     if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("go")); return; }
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("go"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -15% 0px", threshold: 0.35 });
+    const io = new IntersectionObserver((es) => { if (JUMPING) return; es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("go"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -15% 0px", threshold: 0.35 });
     els.forEach((e) => io.observe(e));
+    jumpHooks.push(() => els.forEach((e) => { if (!e.classList.contains("go")) { io.unobserve(e); io.observe(e); } }));
   }
   function videoAuto() {
     const vids = document.querySelectorAll("video[data-scrollplay]");
@@ -1026,7 +1038,9 @@
       const el = document.getElementById(b.dataset.jump); if (!el) return;
       e.preventDefault();
       const bar = document.querySelector(".bar")?.offsetHeight || 0;
-      scrollTo({ top: el.getBoundingClientRect().top + scrollY - bar - 16, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      const top = Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - bar - 16));
+      startJump(top);
+      scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     };
     document.addEventListener("click", jump);
     const pill = document.querySelector(".float-pill");
@@ -1098,16 +1112,21 @@
     items.forEach((el) => el.classList.add("rv"));
     // everything that enters in the same moment slides in one after another, top to bottom
     const io = new IntersectionObserver((es) => {
+      if (JUMPING) return;
       es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
         .forEach((e, i) => { e.target.style.transitionDelay = (i * (rm ? 80 : 140)) + "ms"; e.target.classList.add("in"); io.unobserve(e.target); });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     items.forEach((el) => io.observe(el));
+    jumpHooks.push(() => items.forEach((el) => { if (!el.classList.contains("in")) { io.unobserve(el); io.observe(el); } }));
     // fast scrolls can jump right past a section: show anything already above the screen
-    const passed = () => items.forEach((el) => { if (!el.classList.contains("in") && el.getBoundingClientRect().bottom < 0) { el.style.transitionDelay = "0ms"; el.classList.add("in"); io.unobserve(el); } });
+    // only on the way DOWN, and not during a jump, so sections skipped by the jump still slide in when scrolled back up
+    let lastY = scrollY;
+    const passed = () => { const down = scrollY > lastY; lastY = scrollY; if (JUMPING || !down) return; items.forEach((el) => { if (!el.classList.contains("in") && el.getBoundingClientRect().bottom < 0) { el.style.transitionDelay = "0ms"; el.classList.add("in"); io.unobserve(el); } }); };
     addEventListener("scroll", passed, { passive: true });
   }
 
   function wire() {
+    jumpHooks.length = 0;
     reveal();
     planAuto();
     drawAuto();
