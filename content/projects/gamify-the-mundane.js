@@ -102,7 +102,7 @@ addProject({
         { label: "Coming up with tasks", title: "Where do the dares come from?", body: "I asked my peers to help come up with tasks, and they spit out a bunch of random ideas. Here are a few of them." },
         { label: "Motivation", title: "Other ideas I tried to keep people playing", body: "Going up to a stranger is nerve-racking, so the game needed a reason to come back. I tried a few ideas before landing on the leaderboard:",
           tried: [
-            { idea: "Daily streaks", flaw: "Missing one day felt like failing, and you can't force a good moment to talk to someone on a schedule." },
+            { idea: "Daily streaks", flaw: "While effective, missing one day felt like failing, and you can't force a good moment to talk to someone on a schedule." },
             { idea: "Badges", flaw: "Fun to collect once, but people stopped caring after the first few." },
             { idea: "A solo score", flaw: "Points meant nothing with no one to compare them to." },
             { idea: "Real prizes", flaw: "Made it about the reward instead of the people, and isn't realistic to fund." },
