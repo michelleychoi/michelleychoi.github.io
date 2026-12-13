@@ -1776,3 +1776,10 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
   .ph-in.feat.imgonly { grid-template-rows: auto minmax(0, 1.5fr) auto auto minmax(0, 1fr); }
   .imgonly .ph-head { padding-bottom: clamp(26px, 4.4vh, 44px); }
 }
+/* pill sits ON TOP of the labels, with white copies of them inside, clipped to the pill (bob 2026-12-13) */
+.ph-bar nav .nav-pill { z-index: 2; overflow: hidden; }
+.ph-bar nav .np-ink { position: absolute; left: 0; top: 0; transition: transform .45s cubic-bezier(.22,1,.36,1); }
+.ph-bar nav .nav-pill[style*="transition: none"] .np-ink { transition: none; }
+.ph-bar nav .np-ink span { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; color: var(--paper); font: 500 .86rem/1 var(--body), Inter, sans-serif; }
+.ph-bar nav a.on { color: var(--ink) !important; }
+@media (max-width: 760px) { .ph-bar nav .np-ink span { font-size: .78rem; } }

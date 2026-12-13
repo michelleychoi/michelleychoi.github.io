@@ -480,7 +480,9 @@
     // are swapped only once the slide has fully arrived, so nothing jumps at the hand-off.
     const SNAP = reduce ? 200 : 520, FULL = reduce ? 200 : 720;
     let drag = null, anim = null, raf = 0;
-    const SCRUB = () => Math.max(360, innerHeight * 0.5); // wheel distance for a full screen change
+    const SCRUB = () => Math.max(440, innerHeight * 0.62); // wheel distance for a full screen change (was 360 / 0.5)
+    // after a screen lands, ignore input briefly so a fast swipe can't fire off another change mid-landing (bob 2026-12-13)
+    const COOL = reduce ? 150 : 480; let coolUntil = 0;
     const easeOut = (x) => 1 - Math.pow(1 - x, 3);
     // Home section transition: true = soft fade + drift up (bob, 2026-11-28); false = the old card slide-over
     const FADE = PHASE_FADE; root.classList.toggle("fade", FADE);
@@ -537,7 +539,7 @@
       const d = drag; drag = null; anim = null; if (raf) { cancelAnimationFrame(raf); raf = 0; }
       els.forEach((e) => { e.style.transition = "none"; });
       [d.a, d.b].forEach((e) => { e.style.transform = ""; e.style.opacity = ""; e.style.boxShadow = ""; e.style.visibility = ""; e.style.willChange = ""; });
-      if (commit) land(d.n); else d.b.classList.remove("is-peek", "play");
+      if (commit) { land(d.n); coolUntil = performance.now() + COOL; } else d.b.classList.remove("is-peek", "play");
       void root.offsetHeight; // apply the final classes with no transition, then turn transitions back on
       requestAnimationFrame(() => els.forEach((e) => { e.style.transition = ""; }));
       afterMove();
@@ -560,7 +562,7 @@
     // - a NEW swipe is recognised by a short pause, a change of direction, or the scroll speeding up again
     // - a classic mouse wheel click just moves one screen
     // - if a gesture scrolled the About page's own content, it stops at the edge; the next gesture moves on
-    const WHEEL_MIN = 45, QUIET = 170, SPEEDUP_AFTER = 300, SETTLE = 150, DEAD = 6;
+    const WHEEL_MIN = 45, QUIET = 170, SPEEDUP_AFTER = 300, SETTLE = 150, DEAD = 14; // DEAD was 6 (bob 2026-12-13: less sensitive)
     let lastT = 0, swallow = false, moved = false, acc = 0, lastDir = 0, fireT = 0, lo = Infinity, pending = 0, peak = 0, settleT = null;
     els.forEach((el) => el.addEventListener("scroll", () => { if (!busy) moved = true; }, { passive: true }));
     const endGesture = (now) => { swallow = true; acc = 0; fireT = now; lo = Infinity; };
@@ -586,6 +588,7 @@
       const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
       if (!dy) return;
       const dir = dy > 0 ? 1 : -1, mag = Math.abs(dy);
+      if (!drag && now < coolUntil) { e.preventDefault(); endGesture(now); lastDir = dir; return; } // still landing
       if (drag && !anim) { lastDir = dir; follow(e, dy, mag, now); return; }
       if (drag && anim && anim.to === 0) { // sliding back: catch it and keep following
         anim = null; drag.t = drag.v; peak = mag; swallow = false; lastDir = dir; follow(e, dy, mag, now); return;
@@ -595,12 +598,7 @@
       if (gap > QUIET || dir !== lastDir || sped) { swallow = false; moved = false; acc = 0; lo = Infinity; }
       lastDir = dir;
       if (swallow) { e.preventDefault(); if (now - fireT > 120) lo = Math.min(lo, mag); return; }
-      if (busy) { // a screen is still arriving: count this swipe, run it right after (at most one)
-        e.preventDefault();
-        if (Math.sign(acc) !== dir) acc = 0;
-        acc += dy; if (Math.abs(acc) >= WHEEL_MIN) fire(dir);
-        return;
-      }
+      if (busy) { e.preventDefault(); acc = 0; return; } // a screen is still arriving: ignore (used to queue one more change, which felt glitchy when swiping fast)
       if (!edge(dir)) { acc = 0; return; } // let the page's own content scroll
       e.preventDefault();
       if (e.deltaMode !== 0 || (acc === 0 && gap > QUIET && mag >= 90)) { fire(dir); return; } // mouse wheel click
@@ -627,7 +625,7 @@
       if (now > tt) { tv = 0.6 * tv + 0.4 * ((ty - y) / (now - tt)); ty = y; tt = now; }
       if (drag && anim) { e.preventDefault(); return; }
       if (!drag) {
-        if (busy) return;
+        if (busy || now < coolUntil) return;
         const dir = dy > 0 ? 1 : -1;
         const ok = (dir > 0 && okDown && edge(1)) || (dir < 0 && okUp && edge(-1));
         if (!ok) return;
@@ -1034,7 +1032,15 @@
     document.querySelectorAll(".ph-bar nav").forEach((nav) => {
       if (nav.querySelector(".nav-pill")) return;
       const pill = document.createElement("i"); pill.className = "nav-pill"; pill.setAttribute("aria-hidden", "true");
-      nav.prepend(pill);
+      // the pill carries white copies of the labels, clipped to its shape, so a word turns white exactly where the
+      // pill covers it while gliding (the real dark labels underneath never disappear)
+      const ink = document.createElement("span"); ink.className = "np-ink";
+      nav.querySelectorAll("a").forEach((a) => { const c = document.createElement("span"); c.textContent = a.textContent; ink.appendChild(c); });
+      pill.appendChild(ink); nav.appendChild(pill);
+      const sync = (x, top) => {
+        [...ink.children].forEach((c, k) => { const a = nav.querySelectorAll("a")[k]; c.style.left = a.offsetLeft + "px"; c.style.top = a.offsetTop + "px"; c.style.width = a.offsetWidth + "px"; c.style.height = a.offsetHeight + "px"; });
+        ink.style.transform = `translate(${-x}px, ${-top}px)`;
+      };
       const place = (instant) => {
         const a = nav.querySelector("a.on");
         if (instant) pill.style.transition = "none";
@@ -1042,6 +1048,7 @@
         else {
           pill.style.opacity = "1";
           pill.style.transform = `translateX(${a.offsetLeft}px)`; pill.style.width = a.offsetWidth + "px"; pill.style.height = a.offsetHeight + "px"; pill.style.top = a.offsetTop + "px";
+          sync(a.offsetLeft, a.offsetTop);
           pillLast = { x: a.offsetLeft, w: a.offsetWidth };
         }
         if (instant) { pill.offsetWidth; pill.style.transition = ""; }
@@ -1050,7 +1057,7 @@
       const a0 = nav.querySelector("a.on");
       if (pillLast && a0) {
         pill.style.transition = "none"; pill.style.opacity = "1"; pill.style.top = a0.offsetTop + "px"; pill.style.height = a0.offsetHeight + "px";
-        pill.style.transform = `translateX(${pillLast.x}px)`; pill.style.width = pillLast.w + "px"; pill.offsetWidth; pill.style.transition = "";
+        pill.style.transform = `translateX(${pillLast.x}px)`; pill.style.width = pillLast.w + "px"; sync(pillLast.x, a0.offsetTop); pill.offsetWidth; pill.style.transition = "";
         requestAnimationFrame(() => place(false));
       } else place(true);
       new MutationObserver(() => place(false)).observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
@@ -1064,7 +1071,7 @@
         const x = P.offsetLeft + (Q.offsetLeft - P.offsetLeft) * e, w = P.offsetWidth + (Q.offsetWidth - P.offsetWidth) * e;
         pill.style.transition = "none";
         pill.style.top = Q.offsetTop + "px"; pill.style.height = Q.offsetHeight + "px";
-        pill.style.transform = `translateX(${x}px)`; pill.style.width = w + "px";
+        pill.style.transform = `translateX(${x}px)`; pill.style.width = w + "px"; sync(x, Q.offsetTop);
         pill.style.opacity = String(!A ? e : !B ? 1 - e : 1);
         pillLast = { x, w };
         clearTimeout(nav._pt); nav._pt = setTimeout(() => { pill.style.transition = ""; }, 120);
