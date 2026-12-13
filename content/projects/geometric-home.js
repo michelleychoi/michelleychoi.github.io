@@ -23,7 +23,10 @@ addProject({
       "I started by building an original geometric form with Zome modeling, studying how shapes fit together. I based mine on an analysis of the axes of the Cairo pentagonal tiling.",
       "Then I had to recreate that model as a home: hollow it out while keeping the original structure. The home had to reflect principles of light and form and what I'd want in my own living space, and it had to include levels and a special space from my childhood. For mine, that's the stairs from my backyard."
     ]},
-    { type: "image", src: "assets/physical/geometric-home/closed-and-open.jpg", ratio: "1448/1086", maxWidth: "83%", center: true, caption: "Original geometry, side by side" },
+    { type: "gallery", justify: true, images: [ // original form photo added by bob 2026-12-13
+      { src: "assets/physical/geometric-home/original-form-top.jpg", ratio: "1500/2000", caption: "Original geometric form" },
+      { src: "assets/physical/geometric-home/closed-and-open.jpg", ratio: "1448/1086", caption: "Original geometry, side by side" }
+    ]},
     { type: "text", heading: "Progress", body: "Progress photos coming soon." }
   ]
 });
