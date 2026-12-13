@@ -1025,6 +1025,39 @@
   // ---------- router (plain #name hashes) ----------
   // home: as "Selected work" scrolls up, the cover recedes (moves up a little, shrinks, fades) underneath it
   let shiftOff = null;
+  // sliding black pill behind the top menu: follows whichever link is .on (bob 2026-12-13). It remembers where it
+  // was, so moving between home screens or opening a project page glides it from the old tab to the new one.
+  let pillLast = null;
+  addEventListener("resize", () => document.querySelectorAll(".ph-bar nav").forEach((n) => n._placePill && n._placePill(true)));
+  function navPills() {
+    document.querySelectorAll(".ph-bar nav").forEach((nav) => {
+      if (nav.querySelector(".nav-pill")) return;
+      const pill = document.createElement("i"); pill.className = "nav-pill"; pill.setAttribute("aria-hidden", "true");
+      nav.prepend(pill);
+      const place = (instant) => {
+        const a = nav.querySelector("a.on");
+        if (instant) pill.style.transition = "none";
+        if (!a) { pill.style.opacity = "0"; }
+        else {
+          pill.style.opacity = "1";
+          pill.style.transform = `translateX(${a.offsetLeft}px)`; pill.style.width = a.offsetWidth + "px"; pill.style.height = a.offsetHeight + "px"; pill.style.top = a.offsetTop + "px";
+          pillLast = { x: a.offsetLeft, w: a.offsetWidth };
+        }
+        if (instant) { pill.offsetWidth; pill.style.transition = ""; }
+      };
+      // start where the pill last was (other page/screen), then slide to the current tab
+      const a0 = nav.querySelector("a.on");
+      if (pillLast && a0) {
+        pill.style.transition = "none"; pill.style.opacity = "1"; pill.style.top = a0.offsetTop + "px"; pill.style.height = a0.offsetHeight + "px";
+        pill.style.transform = `translateX(${pillLast.x}px)`; pill.style.width = pillLast.w + "px"; pill.offsetWidth; pill.style.transition = "";
+        requestAnimationFrame(() => place(false));
+      } else place(true);
+      new MutationObserver(() => place(false)).observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+      nav._placePill = place;
+      if (document.fonts) document.fonts.ready.then(() => place(true));
+    });
+  }
+
   function coverShift() {
     if (shiftOff) { shiftOff(); shiftOff = null; }
     if (document.querySelector(".phases")) return;
@@ -1057,6 +1090,7 @@
     document.title = (PROJECTS[h]?.title ? PROJECTS[h].title + " · " : "") + S.name;
     window.scrollTo(0, 0);
     wire();
+    navPills();
     phases();
     liveCovers();
     coverShift();

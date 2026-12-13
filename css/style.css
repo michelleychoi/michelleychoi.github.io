@@ -1747,9 +1747,15 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 @media (min-width: 761px) {
   .imgonly .f-hero .gfi-cover { --s: 1.23; } /* phone scale for this card's ratio */
   .imgonly .f-hero .gfi-ph { width: calc(20.6cqw * var(--s)); top: calc(18.75cqw * var(--s)); }
-  .imgonly .f-hero .gfi-ph.l { left: calc(57cqw - 30.6cqw * var(--s)); }
-  .imgonly .f-hero .gfi-ph.m { left: calc(57cqw - 11.25cqw * var(--s)); top: calc(13.75cqw * var(--s)); width: calc(22.5cqw * var(--s)); }
-  .imgonly .f-hero .gfi-ph.r { left: calc(57cqw + 10cqw * var(--s)); }
+  .imgonly .f-hero .gfi-ph.l { left: calc(55cqw - 30.6cqw * var(--s)); }
+  .imgonly .f-hero .gfi-ph.m { left: calc(55cqw - 11.25cqw * var(--s)); top: calc(13.75cqw * var(--s)); width: calc(22.5cqw * var(--s)); }
+  .imgonly .f-hero .gfi-ph.r { left: calc(55cqw + 10cqw * var(--s)); }
 }
 /* Design screen uses the same side boundaries as Art & Making (bob 2026-12-13; was max-width 1400px) */
 @media (min-width: 761px) { .ph-in.feat.imgonly { max-width: 1240px; } }
+/* sliding menu pill (navPills() in app.js): the black tab glides between sections */
+.ph-bar nav { position: relative; }
+.ph-bar nav .nav-pill { position: absolute; left: 0; top: 5px; width: 0; z-index: 0; border-radius: 999px; background: var(--ink); pointer-events: none; transition: transform .45s cubic-bezier(.22,1,.36,1), width .45s cubic-bezier(.22,1,.36,1), opacity .25s ease; }
+.ph-bar nav a { position: relative; z-index: 1; }
+.ph-bar nav a.on { background: transparent !important; transition: color .3s ease .05s; }
+@media (prefers-reduced-motion: reduce) { .ph-bar nav .nav-pill { transition: none; } }
