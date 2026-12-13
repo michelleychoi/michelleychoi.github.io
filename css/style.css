@@ -103,7 +103,7 @@ body::before {
 
 .index-head {
   display: flex; justify-content: space-between; align-items: baseline;
-  border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-top: 24px;
+  border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-top: 24px;
 }
 .index-head h2 { font-family: var(--display); font-size: var(--step-2); margin: 0; letter-spacing: -0.02em; }
 .index-head a { text-decoration: none; }
@@ -158,7 +158,7 @@ body::before {
 .p-head .summary { font-size: var(--step-1); max-width: 46ch; margin: 0; }
 .spec {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   margin: 8px 0 36px;
 }
 .spec div { padding: 12px 12px 14px 0; display: grid; gap: 4px; min-width: 0; }
@@ -178,14 +178,14 @@ figcaption { color: var(--muted); }
 .gallery.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .gallery.c1 { grid-template-columns: minmax(0, 1fr); } /* stacked images, e.g. Statler SketchUp models beside First Ideas */
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.stat { border-top: 1px solid var(--ink); padding-top: 10px; display: grid; gap: 2px; min-width: 0; }
+.stat { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 2px; min-width: 0; }
 .stat b { overflow-wrap: anywhere; }
 .stat b { font-family: var(--display); font-weight: 700; font-size: var(--step-3); letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .figma-frame { width: 100%; aspect-ratio: 16/10; max-width: 100%; border: 1px solid var(--line); background: var(--panel); }
 
 .next {
   display: flex; justify-content: space-between; align-items: end; gap: 16px;
-  border-top: 1px solid var(--ink); padding-block: 22px 80px; text-decoration: none;
+  border-top: 1px solid var(--line); padding-block: 22px 80px; text-decoration: none;
 }
 .next .t { font-family: var(--display); font-weight: 700; font-size: var(--step-3); letter-spacing: -0.04em; line-height: 0.9; }
 .next:hover .t { color: var(--accent); }
@@ -434,7 +434,7 @@ html.intro .home .tiles .tile:nth-child(3) { animation-delay: 0.52s; }
 .media img[src*="/screen-"] { object-fit: contain; filter: drop-shadow(0 0 0.5px rgba(0,0,0,.35)) drop-shadow(0 10px 22px rgba(20,10,40,.12)); }
 
 /* "brief" section: Case / Identified challenge lines */
-.brief { margin: 0; display: grid; border-top: 1px solid var(--ink); }
+.brief { margin: 0; display: grid; border-top: 1px solid var(--line); }
 .brief > div { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 8px 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .brief dt { color: var(--muted); }
 .brief dd { margin: 0; font-family: var(--display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.02em; }
@@ -443,7 +443,7 @@ html.intro .home .tiles .tile:nth-child(3) { animation-delay: 0.52s; }
 /* project pages: a clear rule between every section */
 .grp { display: grid; gap: clamp(36px, 6vw, 64px); }
 .grp-item + .grp-item { border-top: 1px solid var(--line); padding-top: clamp(28px, 4vw, 48px); }
-.grp:not(.solo) { border-top: 2px solid var(--ink); padding-top: 18px; }
+.grp:not(.solo) { border-top: 1px solid var(--line); padding-top: 18px; }
 .grp-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: calc(-1 * clamp(8px, 2vw, 24px)); }
 .grp-head .mono { color: var(--name); }
 .grp-t { font-family: var(--serif, "Instrument Serif"), Georgia, serif; font-style: italic; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1; }
@@ -460,7 +460,7 @@ html.intro .home .tiles .tile:nth-child(3) { animation-delay: 0.52s; }
 /* ---------- About: bulletin board ---------- */
 .about-v2 { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; padding-bottom: 40px; }
 .bulletin { padding-bottom: 96px; display: grid; gap: clamp(36px, 5vw, 56px); }
-.b-title { border-top: 2px solid var(--ink); padding-top: 18px; display: grid; gap: 6px; }
+.b-title { border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 6px; }
 .b-title h2 { font-family: var(--display); font-weight: 800; font-size: var(--step-3); letter-spacing: -0.04em; line-height: .95; margin: 0; }
 .pin-board { position: relative; border-radius: 28px; padding: clamp(18px, 3vw, 34px) clamp(18px, 3vw, 34px) clamp(28px, 4vw, 44px);
   background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px, var(--panel); }
@@ -802,7 +802,7 @@ html.phased, html.phased body { height: 100%; overflow: hidden; overscroll-behav
 .phases > .phase.home { height: 100svh; }
 
 .ph-work .ph-in { min-height: 100%; max-width: 1240px; margin: 0 auto; padding: clamp(84px, 11vh, 110px) clamp(20px, 5vw, 72px) 56px; display: flex; flex-direction: column; justify-content: center; }
-.ph-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 6px 24px; border-bottom: 1px solid var(--ink); padding-bottom: 12px; margin-bottom: clamp(16px, 2.6vh, 28px); }
+.ph-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 6px 24px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: clamp(16px, 2.6vh, 28px); }
 .ph-head h2 { margin: 0; font-weight: 600; font-size: clamp(1.9rem, 3.6vw, 3.2rem); letter-spacing: -0.012em; line-height: 1; }
 .ph-head p { margin: 0; color: var(--muted); font-size: clamp(.92rem, 1.1vw, 1.05rem); }
 .pgrid { --cw: min(100%, calc((100svh - 330px) / 2 * 1.6)); display: grid; grid-template-columns: repeat(2, minmax(0, var(--cw))); gap: clamp(18px, 2.6vh, 30px) clamp(18px, 2.4vw, 36px); justify-content: start; }
@@ -855,12 +855,12 @@ html.phased, html.phased body { height: 100%; overflow: hidden; overscroll-behav
 @media (max-width: 760px) { .pgrid, .ph-physical .pgrid { --cw: 100%; } }
 /* title in the empty grid cell (Design: three projects in a 2 × 2 grid) */
 .pgrid:has(.ph-head.cell) { --cw: min(100%, calc((100svh - 300px) / 2 * 1.6)); }
-.ph-head.cell { align-self: end; display: grid; grid-template-columns: 1fr auto; align-content: end; gap: 10px 16px; border-bottom: 0; border-top: 1px solid var(--ink); padding: 14px 0 0; margin: 0 0 clamp(40px, 6vh, 64px); }
+.ph-head.cell { align-self: end; display: grid; grid-template-columns: 1fr auto; align-content: end; gap: 10px 16px; border-bottom: 0; border-top: 1px solid var(--line); padding: 14px 0 0; margin: 0 0 clamp(40px, 6vh, 64px); }
 .ph-head.cell h2 { font-size: clamp(2.6rem, 5.2vw, 4.6rem); grid-column: 1; }
 .ph-head.cell span { grid-column: 2; grid-row: 1; align-self: start; padding-top: 6px; }
 .ph-head.cell p { grid-column: 1 / -1; max-width: 32ch; }
 .phase.is-cur .ph-head.cell { animation: cover-rise .9s cubic-bezier(.7,0,.2,1) .6s both; }
-@media (max-width: 760px) { .ph-head.cell { order: -1; border-top: 0; border-bottom: 1px solid var(--ink); padding: 0 0 12px; margin: 0; } .ph-head.cell h2 { font-size: clamp(1.9rem, 8vw, 2.6rem); } }
+@media (max-width: 760px) { .ph-head.cell { order: -1; border-top: 0; border-bottom: 1px solid var(--line); padding: 0 0 12px; margin: 0; } .ph-head.cell h2 { font-size: clamp(1.9rem, 8vw, 2.6rem); } }
 /* Design title in the top-left cell, Go For It beside it */
 .ph-head.cell { align-self: start; margin: 0; }
 .phase.is-cur .ph-head.cell { animation-delay: .3s; }
@@ -931,7 +931,7 @@ html.phased, html.phased body { height: 100%; overflow: hidden; overscroll-behav
 .f-hero:hover .cta { background-size: 100% 1px; color: var(--name); }
 .f-hero:hover .cta i { background: none; color: inherit; transform: none; }
 /* project pages end with a way back to the swipe-through, plus the next project in order */
-.proj-end { display: grid; gap: 14px; justify-items: start; border-top: 1px solid var(--ink); padding-block: 26px 80px; }
+.proj-end { display: grid; gap: 14px; justify-items: start; border-top: 1px solid var(--line); padding-block: 26px 80px; }
 .back-all { display: grid; gap: 6px; text-decoration: none; }
 .back-all .t { font-weight: 500; font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -0.015em; line-height: 1; transition: color .2s; }
 .back-all:hover .t { color: var(--name); }
@@ -1689,9 +1689,64 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .c-img { aspect-ratio: 4/3; border-radius: 9px; overflow: hidden; background: #111; }
 .c-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22,1,.36,1); }
 .c-file:hover .c-img img { transform: scale(1.04); }
-.c-meta { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 14px; border-top: 1px solid currentColor; padding-top: 12px; }
+.c-meta { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 14px; border-top: 1px solid var(--line); padding-top: 12px; }
 .c-meta b { font-weight: 600; font-size: clamp(1.3rem, 2vw, 1.8rem); }
 .c-meta > span:nth-of-type(2) { grid-column: 2; grid-row: 2; }
 .c-go { grid-row: 1; grid-column: 3; color: var(--name, #4e4af0); }
 @media (max-width: 760px) { .c-files { grid-template-columns: 1fr; } }
 
+
+/* ---------- 2026-12-13 "sleeker" pass, bob's pick C (Soft panels) + hairlines ----------
+   frosted pill nav, sentence-case labels, Role/Tools/Timeline + brief on soft rounded panels,
+   section numbers as small chips, filled pill button, rounder cards. All lines are 1px var(--line). */
+:root { --glass: rgba(255,255,255,.72); --chip: #ecebfd; --soft: #f8f5ef; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --glass: rgba(30,29,36,.72); --chip: rgba(159,158,255,.14); --soft: rgba(255,255,255,.035); } }
+:root[data-theme="dark"] { --glass: rgba(30,29,36,.72); --chip: rgba(159,158,255,.14); --soft: rgba(255,255,255,.035); }
+
+.ph-bar nav, .cover-nav { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 999px; padding: 5px !important; display: inline-flex !important; gap: 2px !important; box-shadow: 0 4px 18px -12px rgba(30,25,60,.25); }
+.ph-bar nav a, .cover-nav a { text-transform: none !important; letter-spacing: 0 !important; font-family: var(--body), Inter, sans-serif !important; font-size: .86rem !important; font-weight: 500 !important; padding: 7px 14px !important; border-radius: 999px; margin: 0 !important; color: var(--ink) !important; transition: background .2s, color .2s; }
+.ph-bar nav a:hover, .cover-nav a:hover { background: var(--line); }
+.ph-bar nav a.on { background: var(--ink) !important; color: var(--paper) !important; }
+.ph-bar nav a::after, .cover-nav a::after { display: none !important; }
+@media (max-width: 760px) { .ph-bar nav a, .cover-nav a { padding: 6px 10px !important; font-size: .78rem !important; } .ph-bar .brand { font-size: .95rem !important; } .ph-bar nav, .cover-nav { padding: 4px !important; } }
+
+.mono { text-transform: none !important; letter-spacing: 0 !important; font-family: var(--body), Inter, sans-serif !important; font-weight: 500 !important; font-size: .8rem !important; }
+.ph-head, .ph-head.cell { border: 0 !important; }
+.ph-head h2 { font-weight: 600 !important; letter-spacing: -0.035em !important; margin-left: -0.05em !important; }
+.grp:not(.solo) { border-top: 0; }
+.grp-head .mono { background: var(--chip); color: var(--name) !important; border-radius: 999px; padding: 3px 9px; font-size: .74rem !important; }
+.grp-t { font-weight: 600 !important; letter-spacing: -0.03em !important; }
+
+.spec { background: var(--soft); border: 0 !important; border-radius: 16px; padding: 18px 24px !important; }
+.spec > div { border: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+.brief { border: 0 !important; background: var(--soft); border-radius: 16px; padding: 8px 24px !important; }
+.brief > div { border-color: rgba(15,16,13,.05) !important; }
+.brief > div:last-child { border-bottom: 0 !important; }
+.project-view .brief dd { font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
+.brief dd.brief-p, .project-view .brief dd.brief-p { font-size: 1rem; line-height: 1.6; }
+
+.play-cta { background: var(--name); color: var(--paper); box-shadow: none; padding: 11px 20px; font-size: .88rem; font-weight: 500; }
+.play-cta:hover { filter: brightness(1.08); }
+.scroll-cue { border: 0 !important; padding-left: 0 !important; font-size: .86rem !important; color: var(--muted) !important; }
+.scroll-cue i { display: none !important; }
+.f-hero .pc-img, .f-sm .pc-img, .gfi-cover { border-radius: 22px !important; }
+.f-hero .pc-img, .f-sm .pc-img { box-shadow: 0 1px 0 rgba(15,16,13,.04), 0 18px 40px -28px rgba(30,25,60,.35); }
+.ov b { font-weight: 600 !important; }
+.ov span { text-transform: none !important; letter-spacing: 0 !important; }
+.nm { letter-spacing: -0.04em !important; }
+.facts .dot { display: none !important; }
+.facts { display: inline-flex !important; background: var(--soft); border-radius: 999px; padding: 7px 14px !important; font-size: .85rem !important; }
+/* Design screen: heading sits just above the cards, its "D" lined up with the Go For It card's left edge (bob) */
+@media (min-width: 761px) { .imgonly .ph-head { grid-row: 2; align-self: end; padding-bottom: clamp(16px, 2.4vh, 26px); } }
+/* Design screen: Go For It a little narrower, Statler + MakerHub wider (bob 2026-12-13; was 2/3 : 1/3) */
+@media (min-width: 761px) { .ph-in.feat.imgonly { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .imgonly .f-sm .pc-img { aspect-ratio: 2 / 1 !important; }
+  .imgonly .f-sm .pc-img img { width: 100%; height: 100%; object-fit: cover; } }
+/* the narrower Go For It card is relatively taller (≈1.43:1 vs 1.6:1), so the phones scale up 1.12x around the
+   group centre to keep bob's original crop (middle phone cut off right at the bottom edge) */
+@media (min-width: 761px) {
+  .imgonly .f-hero .gfi-ph { width: 23.07cqw; }
+  .imgonly .f-hero .gfi-ph.l { left: 25.7cqw; top: 21cqw; }
+  .imgonly .f-hero .gfi-ph.m { left: 47.4cqw; top: 15.4cqw; width: 25.2cqw; }
+  .imgonly .f-hero .gfi-ph.r { left: 71.2cqw; top: 21cqw; }
+}
