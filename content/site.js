@@ -77,7 +77,7 @@ window.SITE = {
       label: "Art & Making",
       blurb: "Napkin sketches, models, fun builds.",
       projects: ["sketches", "physical-sketchbook"], // Physical Sketchbook is a collection (opens a page of Bridge + A Geometric Home)
-      children: ["bridge", "geometric-home"] // "1101" (Hexchange) is hidden for now; add it back here to show it
+      children: ["bridge", "geometric-home", "lightform"] // "1101" (Hexchange) is hidden for now; add it back here to show it
     }
   }
 };
