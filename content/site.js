@@ -70,7 +70,7 @@ window.SITE = {
   tabs: {
     digital: {
       label: "Design",
-      blurb: "Apps and spaces, designed around the people who move through them.",
+      blurb: "Apps, interiors, 3D renders.", // bob 2026-12-13 (was "Apps and spaces, designed around the people who move through them.")
       projects: ["gamify-the-mundane", "statler-hotel-redesign", "makerhub"]
     },
     physical: {

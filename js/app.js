@@ -394,7 +394,7 @@
       // a small label shows on hover (always on phones). Set FEAT_IMG_ONLY = false to bring the text back.
       const hl = (p) => FEAT_IMG_ONLY ? `<span class="hl">${esc(p.label || p.title)}<em>View →</em></span>` : "";
       return `<section class="phase ph-work ph-${id}" aria-label="${esc(t.label)}"><div class="ph-in feat${FEAT_IMG_ONLY ? " imgonly" : ""}">
-        <div class="ph-head" style="--o:0"><h2>${esc(t.label)}</h2><span class="mono muted">0${n} / 02</span></div>
+        <div class="ph-head" style="--o:0"><h2>${esc(t.label)}</h2>${t.blurb ? `<p>${esc(t.blurb)}</p>` : ""}<span class="mono muted">0${n} / 02</span></div>
         <a class="f-hero" href="#${hero.slug}" style="--o:0">${img(hero)}<div class="f-txt">
           <h3>${esc(hero.title)}</h3>${det(hero)}<span class="cta mono"><i>→</i>View case study</span></div>${hl(hero)}</a>
         <div class="f-row">${rest.map((p, k) => `<a class="f-sm" href="#${p.slug}" style="--o:${k + 1}">${img(p, ov(p))}<div>
@@ -487,6 +487,7 @@
     const SH = "0 -24px 60px -20px rgba(30,25,60,.22)"; // soft edge on the screen sliding over
     const paint = () => {
       const { dir, a, b, v } = drag;
+      root.querySelectorAll(".ph-bar nav").forEach((n) => n._scrubPill && n._scrubPill(i, drag.n, v)); // menu tab glides with the swipe
       if (v > 0.35 && !b.classList.contains("play")) b.classList.add("play");
       if (FADE) {
         // 2026-11-28 (bob): sections fade into each other instead of one card sliding over the other. The incoming
@@ -1054,6 +1055,20 @@
       } else place(true);
       new MutationObserver(() => place(false)).observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
       nav._placePill = place;
+      // follow a swipe between home screens: glide from screen `from`'s tab to screen `to`'s tab as v goes 0 → 1
+      // (the cover has no tab, so the pill fades in/out at the other end instead)
+      nav._scrubPill = (from, to, v) => {
+        const A = nav.querySelector(`a[data-go="${from}"]`), B = nav.querySelector(`a[data-go="${to}"]`);
+        if (!A && !B) return;
+        v = Math.min(1, Math.max(0, v)); const e = v * v * (3 - 2 * v), P = A || B, Q = B || A;
+        const x = P.offsetLeft + (Q.offsetLeft - P.offsetLeft) * e, w = P.offsetWidth + (Q.offsetWidth - P.offsetWidth) * e;
+        pill.style.transition = "none";
+        pill.style.top = Q.offsetTop + "px"; pill.style.height = Q.offsetHeight + "px";
+        pill.style.transform = `translateX(${x}px)`; pill.style.width = w + "px";
+        pill.style.opacity = String(!A ? e : !B ? 1 - e : 1);
+        pillLast = { x, w };
+        clearTimeout(nav._pt); nav._pt = setTimeout(() => { pill.style.transition = ""; }, 120);
+      };
       if (document.fonts) document.fonts.ready.then(() => place(true));
     });
   }

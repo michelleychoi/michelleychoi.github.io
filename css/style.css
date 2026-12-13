@@ -1759,3 +1759,15 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .ph-bar nav a { position: relative; z-index: 1; }
 .ph-bar nav a.on { background: transparent !important; transition: color .3s ease .05s; }
 @media (prefers-reduced-motion: reduce) { .ph-bar nav .nav-pill { transition: none; } }
+/* desktop: ONE menu bar on every home screen, cover included (the cover's own Work/About pill swapped with it and
+   glitched); on the cover the brand name hides and no tab is lit */
+@media (min-width: 761px) {
+  .phases .ph-bar { opacity: 1; transform: none; pointer-events: auto; transition: none; }
+  .phases .ph-bar .brand { transition: opacity .4s ease; }
+  .phases[data-phase="0"] .ph-bar .brand { opacity: 0; pointer-events: none; }
+  .phases .home.cover2 > .cover-nav { display: none !important; }
+  .phases.leaving .ph-bar { opacity: 0; transition: opacity .3s ease; }
+}
+/* Design heading gets its one-line blurb beside it, laid out like Art & Making's (bob 2026-12-13) */
+.feat .ph-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 6px 24px; }
+@media (max-width: 760px) { .feat .ph-head { grid-template-columns: minmax(0, 1fr) auto; } .feat .ph-head p { grid-column: 1 / -1; grid-row: 2; } }
