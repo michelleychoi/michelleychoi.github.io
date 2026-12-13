@@ -3,7 +3,7 @@
 addProject({
   slug: "physical-sketchbook",
   tab: "physical",
-  title: "Physical Sketchbook",
+  title: "Physical Folder", // bob 2026-12-13 (was "Physical Sketchbook")
   kicker: "Models & builds",
   year: "2026",
   summary: "Things I've built by hand: structural tests, model homes and whatever else ends up on my desk.",
