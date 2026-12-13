@@ -1734,8 +1734,6 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .ov b { font-weight: 600 !important; }
 .ov span { text-transform: none !important; letter-spacing: 0 !important; }
 .nm { letter-spacing: -0.04em !important; }
-.facts .dot { display: none !important; }
-.facts { display: inline-flex !important; background: var(--soft); border-radius: 999px; padding: 7px 14px !important; font-size: .85rem !important; }
 /* Design screen: heading sits just above the cards, its "D" lined up with the Go For It card's left edge (bob) */
 @media (min-width: 761px) { .imgonly .ph-head { grid-row: 2; align-self: end; padding-bottom: clamp(16px, 2.4vh, 26px); } }
 /* Design screen: Go For It a little narrower, Statler + MakerHub wider (bob 2026-12-13; was 2/3 : 1/3) */
