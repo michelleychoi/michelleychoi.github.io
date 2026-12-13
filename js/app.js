@@ -276,37 +276,34 @@
   // flip cards: tap to flip on touch screens (hover and keyboard focus are handled in CSS)
   document.addEventListener("click", (e) => {
     const f = e.target.closest && e.target.closest(".flip");
-    if (f && !e.target.closest("a") && matchMedia("(hover: none)").matches) { f._manual = true; f.classList.toggle("flipped"); }
+    if (f && !e.target.closest("a") && matchMedia("(hover: none)").matches) f.classList.toggle("flipped");
   });
-  // 2026-12-13 (bob): the My Communities cards turn over by themselves as they scroll into view, one after another,
-  // and turn back to the photo once they leave the screen so it plays again. Hovering a card (desktop) or tapping it
-  // (phones) still flips it the other way. FLIP_AUTO = false brings back hover/tap only.
-  const FLIP_AUTO = true, FLIP_WAIT = 350, FLIP_GAP = 220;
-  let flipNext = 0;
+  // 2026-12-13 (bob): a hint that the My Communities cards flip. When a board scrolls into view, its first card tips
+  // partway over and settles back (CSS .flip.flip-hint), and plays again each time the board comes back on screen.
+  // Hover (desktop) and tap (phones) still turn a card all the way. FLIP_PEEK = false turns the hint off.
+  const FLIP_PEEK = true, PEEK_WAIT = 700;
   function flipAuto() {
-    const cards = document.querySelectorAll(".flip");
-    if (!FLIP_AUTO || !cards.length || !("IntersectionObserver" in window)) return;
-    const turn = (f) => {
-      // if the mouse is already on it, hover is showing the back; settle it there once the mouse leaves
-      if (f.matches(":hover")) { f.addEventListener("mouseleave", () => { if (!f._manual) f.classList.add("flipped"); }, { once: true }); return; }
-      f.classList.add("flipped");
-    };
+    const cards = [...document.querySelectorAll(".pins.flips")].map((g) => g.querySelector(".flip")).filter(Boolean);
+    if (!FLIP_PEEK || !cards.length || !("IntersectionObserver" in window)) return;
     // on the home swipe the About screen can sit invisibly on screen (faded out) before it is the current one, so only count it once current
     const live = (f) => { const ph = f.closest(".phase"); return !ph || ph.classList.contains("is-cur"); };
-    const io = new IntersectionObserver((es) => es.forEach((en) => { const f = en.target; if (f._manual) return;
+    const peek = (f) => { if (f.classList.contains("flipped") || f.matches(":hover")) return;
+      f.classList.remove("flip-hint"); void f.offsetWidth; f.classList.add("flip-hint"); };
+    cards.forEach((f) => f.addEventListener("animationend", () => f.classList.remove("flip-hint")));
+    const io = new IntersectionObserver((es) => es.forEach((en) => { const f = en.target;
       clearTimeout(f._t);
-      if (en.intersectionRatio >= 0.55 && live(f)) {
-        const now = performance.now(), at = Math.max(now + FLIP_WAIT, flipNext + FLIP_GAP);
-        flipNext = at;
-        f._t = setTimeout(() => { if (!f._manual) turn(f); }, at - now);
-      } else if (!en.isIntersecting) f.classList.remove("flipped");
-    }), { threshold: [0, 0.55] });
+      if (en.intersectionRatio >= 0.6 && live(f) && !f._peeked) { f._peeked = true; const img = f.querySelector(".flip-front img");
+        // wait for the photo to load first (it is lazy loaded), so the tip shows the picture, not an empty frame
+        const go = () => { clearTimeout(f._t); f._t = setTimeout(() => peek(f), PEEK_WAIT); };
+        if (img && !img.complete) img.addEventListener("load", go, { once: true }); else go(); }
+      else if (!en.isIntersecting) f._peeked = false;
+    }), { threshold: [0, 0.6] });
     cards.forEach((f) => io.observe(f));
     // when the About screen becomes (or stops being) the current one, look again
-    new Set([...cards].map((f) => f.closest(".phase")).filter(Boolean)).forEach((ph) => {
+    new Set(cards.map((f) => f.closest(".phase")).filter(Boolean)).forEach((ph) => {
       let was = ph.classList.contains("is-cur");
       new MutationObserver(() => { const now = ph.classList.contains("is-cur"); if (now === was) return; was = now;
-        ph.querySelectorAll(".flip").forEach((f) => { clearTimeout(f._t); if (!now) { f._manual = false; f.classList.remove("flipped"); } io.unobserve(f); io.observe(f); });
+        cards.filter((f) => ph.contains(f)).forEach((f) => { clearTimeout(f._t); f._peeked = false; io.unobserve(f); io.observe(f); });
       }).observe(ph, { attributes: true, attributeFilter: ["class"] });
     });
   }
