@@ -1771,3 +1771,8 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 /* Design heading gets its one-line blurb beside it, laid out like Art & Making's (bob 2026-12-13) */
 .feat .ph-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 6px 24px; }
 @media (max-width: 760px) { .feat .ph-head { grid-template-columns: minmax(0, 1fr) auto; } .feat .ph-head p { grid-column: 1 / -1; grid-row: 2; } }
+/* more air between the Design heading and the cards; cards sit a little lower (bob 2026-12-13) */
+@media (min-width: 761px) {
+  .ph-in.feat.imgonly { grid-template-rows: auto minmax(0, 1.5fr) auto auto minmax(0, 1fr); }
+  .imgonly .ph-head { padding-bottom: clamp(26px, 4.4vh, 44px); }
+}
