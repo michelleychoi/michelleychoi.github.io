@@ -1740,16 +1740,16 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 @media (min-width: 761px) { .imgonly .ph-head { grid-row: 2; align-self: end; padding-bottom: clamp(16px, 2.4vh, 26px); } }
 /* Design screen: Go For It a little narrower, Statler + MakerHub wider (bob 2026-12-13; was 2/3 : 1/3) */
 @media (min-width: 761px) { .ph-in.feat.imgonly { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
-  .imgonly .f-sm .pc-img { aspect-ratio: 2 / 1 !important; }
+  .imgonly .f-sm .pc-img { aspect-ratio: 16 / 10 !important; }
   .imgonly .f-sm .pc-img img { width: 100%; height: 100%; object-fit: cover; } }
 /* the narrower Go For It card is relatively taller (≈1.43:1 vs 1.6:1), so the phones scale up 1.12x around the
    group centre to keep bob's original crop (middle phone cut off right at the bottom edge) */
 @media (min-width: 761px) {
-  .imgonly .f-hero .gfi-cover { --s: 1; } /* phone scale for this card's ratio */
+  .imgonly .f-hero .gfi-cover { --s: 1.23; } /* phone scale for this card's ratio */
   .imgonly .f-hero .gfi-ph { width: calc(20.6cqw * var(--s)); top: calc(18.75cqw * var(--s)); }
-  .imgonly .f-hero .gfi-ph.l { left: calc(60cqw - 30.6cqw * var(--s)); }
-  .imgonly .f-hero .gfi-ph.m { left: calc(60cqw - 11.25cqw * var(--s)); top: calc(13.75cqw * var(--s)); width: calc(22.5cqw * var(--s)); }
-  .imgonly .f-hero .gfi-ph.r { left: calc(60cqw + 10cqw * var(--s)); }
+  .imgonly .f-hero .gfi-ph.l { left: calc(57cqw - 30.6cqw * var(--s)); }
+  .imgonly .f-hero .gfi-ph.m { left: calc(57cqw - 11.25cqw * var(--s)); top: calc(13.75cqw * var(--s)); width: calc(22.5cqw * var(--s)); }
+  .imgonly .f-hero .gfi-ph.r { left: calc(57cqw + 10cqw * var(--s)); }
 }
 /* Design screen uses the same side boundaries as Art & Making (bob 2026-12-13; was max-width 1400px) */
 @media (min-width: 761px) { .ph-in.feat.imgonly { max-width: 1240px; } }

@@ -64,7 +64,7 @@
   function cursorDots(home) {
     const cv = document.createElement("canvas"); cv.className = "cdots"; cv.setAttribute("aria-hidden", "true");
     home.insertBefore(cv, home.firstChild);
-    const ctx = cv.getContext("2d"), CELL = 28, MAXA = 0.55;
+    const ctx = cv.getContext("2d"), CELL = 28, MAXA = 0.68; // was .55; a touch more saturated (bob 2026-12-13)
     let W = 0, H = 0, DPR = 1, dots = [], cols = [];
     const size = () => {
       const r = home.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(2, devicePixelRatio || 1);
