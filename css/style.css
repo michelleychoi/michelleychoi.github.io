@@ -522,7 +522,7 @@ html.intro .home .tiles .tile:nth-child(3) { animation-delay: 0.52s; }
 
 /* wide detail rows: landscape drawing beside its notes, one per row */
 .screens.wide { grid-template-columns: 1fr; }
-.screens.wide .screen-note { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.screens.wide .screen-note { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
 @media (max-width: 700px) { .screens.wide .screen-note { grid-template-columns: 1fr; } }
 /* cols: short labeled lists side by side */
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: clamp(14px, 2vw, 22px); }
@@ -1739,14 +1739,17 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 /* Design screen: heading sits just above the cards, its "D" lined up with the Go For It card's left edge (bob) */
 @media (min-width: 761px) { .imgonly .ph-head { grid-row: 2; align-self: end; padding-bottom: clamp(16px, 2.4vh, 26px); } }
 /* Design screen: Go For It a little narrower, Statler + MakerHub wider (bob 2026-12-13; was 2/3 : 1/3) */
-@media (min-width: 761px) { .ph-in.feat.imgonly { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+@media (min-width: 761px) { .ph-in.feat.imgonly { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
   .imgonly .f-sm .pc-img { aspect-ratio: 2 / 1 !important; }
   .imgonly .f-sm .pc-img img { width: 100%; height: 100%; object-fit: cover; } }
 /* the narrower Go For It card is relatively taller (≈1.43:1 vs 1.6:1), so the phones scale up 1.12x around the
    group centre to keep bob's original crop (middle phone cut off right at the bottom edge) */
 @media (min-width: 761px) {
-  .imgonly .f-hero .gfi-ph { width: 23.07cqw; }
-  .imgonly .f-hero .gfi-ph.l { left: 25.7cqw; top: 21cqw; }
-  .imgonly .f-hero .gfi-ph.m { left: 47.4cqw; top: 15.4cqw; width: 25.2cqw; }
-  .imgonly .f-hero .gfi-ph.r { left: 71.2cqw; top: 21cqw; }
+  .imgonly .f-hero .gfi-cover { --s: 1; } /* phone scale for this card's ratio */
+  .imgonly .f-hero .gfi-ph { width: calc(20.6cqw * var(--s)); top: calc(18.75cqw * var(--s)); }
+  .imgonly .f-hero .gfi-ph.l { left: calc(60cqw - 30.6cqw * var(--s)); }
+  .imgonly .f-hero .gfi-ph.m { left: calc(60cqw - 11.25cqw * var(--s)); top: calc(13.75cqw * var(--s)); width: calc(22.5cqw * var(--s)); }
+  .imgonly .f-hero .gfi-ph.r { left: calc(60cqw + 10cqw * var(--s)); }
 }
+/* Design screen uses the same side boundaries as Art & Making (bob 2026-12-13; was max-width 1400px) */
+@media (min-width: 761px) { .ph-in.feat.imgonly { max-width: 1240px; } }
