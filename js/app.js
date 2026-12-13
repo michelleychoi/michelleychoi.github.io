@@ -276,8 +276,40 @@
   // flip cards: tap to flip on touch screens (hover and keyboard focus are handled in CSS)
   document.addEventListener("click", (e) => {
     const f = e.target.closest && e.target.closest(".flip");
-    if (f && !e.target.closest("a") && matchMedia("(hover: none)").matches) f.classList.toggle("flipped");
+    if (f && !e.target.closest("a") && matchMedia("(hover: none)").matches) { f._manual = true; f.classList.toggle("flipped"); }
   });
+  // 2026-12-13 (bob): the My Communities cards turn over by themselves as they scroll into view, one after another,
+  // and turn back to the photo once they leave the screen so it plays again. Hovering a card (desktop) or tapping it
+  // (phones) still flips it the other way. FLIP_AUTO = false brings back hover/tap only.
+  const FLIP_AUTO = true, FLIP_WAIT = 350, FLIP_GAP = 220;
+  let flipNext = 0;
+  function flipAuto() {
+    const cards = document.querySelectorAll(".flip");
+    if (!FLIP_AUTO || !cards.length || !("IntersectionObserver" in window)) return;
+    const turn = (f) => {
+      // if the mouse is already on it, hover is showing the back; settle it there once the mouse leaves
+      if (f.matches(":hover")) { f.addEventListener("mouseleave", () => { if (!f._manual) f.classList.add("flipped"); }, { once: true }); return; }
+      f.classList.add("flipped");
+    };
+    // on the home swipe the About screen can sit invisibly on screen (faded out) before it is the current one, so only count it once current
+    const live = (f) => { const ph = f.closest(".phase"); return !ph || ph.classList.contains("is-cur"); };
+    const io = new IntersectionObserver((es) => es.forEach((en) => { const f = en.target; if (f._manual) return;
+      clearTimeout(f._t);
+      if (en.intersectionRatio >= 0.55 && live(f)) {
+        const now = performance.now(), at = Math.max(now + FLIP_WAIT, flipNext + FLIP_GAP);
+        flipNext = at;
+        f._t = setTimeout(() => { if (!f._manual) turn(f); }, at - now);
+      } else if (!en.isIntersecting) f.classList.remove("flipped");
+    }), { threshold: [0, 0.55] });
+    cards.forEach((f) => io.observe(f));
+    // when the About screen becomes (or stops being) the current one, look again
+    new Set([...cards].map((f) => f.closest(".phase")).filter(Boolean)).forEach((ph) => {
+      let was = ph.classList.contains("is-cur");
+      new MutationObserver(() => { const now = ph.classList.contains("is-cur"); if (now === was) return; was = now;
+        ph.querySelectorAll(".flip").forEach((f) => { clearTimeout(f._t); if (!now) { f._manual = false; f.classList.remove("flipped"); } io.unobserve(f); io.observe(f); });
+      }).observe(ph, { attributes: true, attributeFilter: ["class"] });
+    });
+  }
   // lightbox for tiles: click a tile to see the whole piece; click anywhere or press Esc to close
   document.addEventListener("click", (e) => {
     const t = e.target.closest && e.target.closest(".art-btn");
@@ -1146,6 +1178,7 @@
     jumpHooks.length = 0;
     reveal();
     planAuto();
+    flipAuto();
     drawAuto();
     videoAuto();
     swipeNote();

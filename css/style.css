@@ -589,8 +589,9 @@ html.intro .home .tiles .tile:nth-child(3) { animation-delay: 0.52s; }
 .flip-back { transform: rotateY(180deg); background: #fbf7f0; color: #2a2730; border-radius: 2px; padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; overflow: auto; }
 .flip-back b { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.15rem; line-height: 1; }
 .flip-back p { margin: 0; font-size: clamp(.68rem, .92vw, .88rem); line-height: 1.36; }
-@media (hover: hover) { .flip:hover .flip-in { transform: rotateY(180deg); } }
 .flip:focus-visible .flip-in, .flip.flipped .flip-in { transform: rotateY(180deg); }
+/* hover turns a card the other way: photo to text, or (once it has flipped by itself) text back to the photo */
+@media (hover: hover) { .flip:hover .flip-in { transform: rotateY(180deg); } .flip.flipped:hover .flip-in { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .flip-in { transition: none; } }
 /* phones: flip cards one per row so the back text stays readable */
 @media (max-width: 600px) { .pins.flips { grid-template-columns: minmax(0, 300px); justify-content: center; } .flips .flip-back p { font-size: .86rem; } }
