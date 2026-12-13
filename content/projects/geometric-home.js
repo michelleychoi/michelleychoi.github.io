@@ -14,11 +14,11 @@ addProject({
 
   sections: [
     { type: "gallery", heading: "The Model", columns: 2, images: [
-      { src: "assets/physical/geometric-home/closed-and-open.jpg", ratio: "1448/1086", caption: "Closed and opened up" },
+      { src: "assets/physical/geometric-home/closed-and-open.jpg", ratio: "1448/1086", caption: "Original geometry, side by side" },
       { src: "assets/physical/geometric-home/front-open.jpg", ratio: "1448/1086", caption: "Front, opened" }
     ]},
-    { type: "gallery", columns: 2, images: [
-      { src: "assets/physical/geometric-home/angled-slide.jpg", ratio: "1448/1086", caption: "Angled, with the slide" },
+    { type: "gallery", justify: true, images: [ // justify: both photos the same height, nothing cropped
+      { src: "assets/physical/geometric-home/angled-slide.jpg", ratio: "1448/1086", caption: "Side angle" },
       { src: "assets/physical/geometric-home/side-view-tall.jpg", ratio: "1086/1448", caption: "Side view" }
     ]},
     { type: "text", heading: "Progress", body: "Progress photos coming soon." }
