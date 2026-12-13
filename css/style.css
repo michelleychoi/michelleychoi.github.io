@@ -946,8 +946,8 @@ html.phased, html.phased body { height: 100%; overflow: hidden; overscroll-behav
 .gfi-t { position: absolute; left: 5.6cqw; top: 5cqw; }
 .gfi-t b { display: block; font-family: "Archivo", sans-serif; font-weight: 900; font-stretch: 125%; font-size: 6cqw; line-height: .9; letter-spacing: -.01em; }
 .gfi-t i { display: block; margin-top: 1.3cqw; font-family: "Instrument Serif", serif; font-style: italic; font-size: 2.75cqw; line-height: 1; opacity: .85; }
-.gfi-ph { position: absolute; width: 20.6cqw; aspect-ratio: 780 / 1688; padding: .69cqw; background: #0f100d; border-radius: 3.6cqw; box-shadow: 0 2cqw 4cqw -1.5cqw rgba(40,30,120,.28); }
-.gfi-cover .gfi-ph img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 2.95cqw; filter: none; transform: none !important; }
+.gfi-ph { position: absolute; width: 20.6cqw; aspect-ratio: 780 / 1688; padding: .32cqw; /* was .69cqw, thinner bezel bob 2026-12-13 */ background: #0f100d; border-radius: 3.6cqw; box-shadow: 0 2cqw 4cqw -1.5cqw rgba(40,30,120,.28); }
+.gfi-cover .gfi-ph img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 3.3cqw; /* was 2.95cqw */ filter: none; transform: none !important; }
 .gfi-ph.l { left: 29.4cqw; top: 18.75cqw; rotate: -11deg; }
 .gfi-ph.m { left: 48.75cqw; top: 13.75cqw; width: 22.5cqw; z-index: 2; }
 .gfi-ph.r { left: 70cqw; top: 18.75cqw; rotate: 11deg; }
