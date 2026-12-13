@@ -1727,8 +1727,6 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 
 .play-cta { background: var(--name); color: var(--paper); box-shadow: none; padding: 11px 20px; font-size: .88rem; font-weight: 500; }
 .play-cta:hover { filter: brightness(1.08); }
-.scroll-cue { border: 0 !important; padding-left: 0 !important; font-size: .86rem !important; color: var(--muted) !important; }
-.scroll-cue i { display: none !important; }
 .f-hero .pc-img, .f-sm .pc-img, .gfi-cover { border-radius: 22px !important; }
 .f-hero .pc-img, .f-sm .pc-img { box-shadow: 0 1px 0 rgba(15,16,13,.04), 0 18px 40px -28px rgba(30,25,60,.35); }
 .ov b { font-weight: 600 !important; }
