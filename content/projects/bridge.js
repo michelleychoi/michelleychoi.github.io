@@ -7,6 +7,7 @@
 */
 addProject({
   slug: "bridge",
+  parent: "physical-sketchbook", // lives inside the Physical Sketchbook collection
   tab: "physical",
   title: "Bridge",
   kicker: "Structural model",

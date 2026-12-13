@@ -9,7 +9,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // ---------- load every project file listed in site.js ----------
-  const slugs = [...S.tabs.digital.projects, ...S.tabs.physical.projects];
+  const slugs = [...S.tabs.digital.projects, ...S.tabs.physical.projects, ...(S.tabs.physical.children || [])];
   let pending = slugs.length;
   if (window.__PROJECTS_INLINE) addEventListener("DOMContentLoaded", () => boot());
   else
@@ -324,6 +324,21 @@
         <span class="t"><canvas class="seal" data-seal="${esc(p.slug)}" aria-hidden="true"></canvas>${esc(p.title)}</span><span class="k mono muted">${esc(p.kicker)}</span>
         <span class="y mono muted">${p.locked ? "In progress" : esc(p.year)}</span><span class="arrow">${p.locked ? "" : "→"}</span></${tag}></li>`;
     }).join("");
+  }
+
+  // ---------- collections: one Art & Making card that opens a page of several projects, like a folder (bob, 2026-12-13) ----------
+  // A collection is a project file with "items" (slugs). Each item's own file sets parent: "<collection slug>".
+  const kids = (p) => (p.items || []).map((k) => PROJECTS[k]).filter(Boolean);
+  function collPage(p) {
+    const ks = kids(p);
+    return header(p.tab) + `<main class="view project-view coll-view">
+      <section class="wrap p-head"><a class="crumb mono muted" href="#${p.tab}">← ${esc(S.tabs[p.tab].label)}</a>
+        <span class="mono muted">${esc(p.kicker)}</span>
+        <div class="p-intro"><div class="p-title"><span class="dot p-dot" aria-hidden="true"></span><h1>${esc(p.title)}</h1></div>${p.summary ? `<p class="summary">${txt(p.summary)}</p>` : ""}</div></section>
+      <section class="wrap"><div class="c-files">${ks.map((k, i) => `<a class="c-file" href="#${k.slug}"><div class="c-img"><img src="${esc(k.cover?.src || "")}" alt="${esc(k.title)}"></div>
+        <div class="c-meta"><span class="mono muted">${String(i + 1).padStart(2, "0")}</span><b>${esc(k.title)}</b><span class="mono muted">${esc(k.kicker)} · ${esc(k.year)}</span><span class="c-go mono">Open →</span></div></a>`).join("")}</div></section>
+      <section class="wrap proj-end"><a class="back-all" href="#${p.tab}"><span class="mono muted">Done with this one?</span><span class="t">← Back</span></a></section>
+    </main>` + footer();
   }
 
   // Home is a stack of full-screen phases: cover → Design → Art & Making. Each swipe/scroll swooshes to the next,
@@ -891,7 +906,9 @@
   }
 
   function project(p) {
-    const list = S.tabs[p.tab].projects.filter((s) => PROJECTS[s] && (!PROJECTS[s].locked || s === p.slug));
+    if (p.items) return collPage(p);
+    const par = p.parent && PROJECTS[p.parent] ? PROJECTS[p.parent] : null; // inside a collection: back goes to it, next stays in it
+    const list = (par ? par.items : S.tabs[p.tab].projects).filter((s) => PROJECTS[s] && (!PROJECTS[s].locked || s === p.slug));
     const next = PROJECTS[list[(list.indexOf(p.slug) + 1) % list.length]];
     const spec = [["Role", p.role], ["Tools", p.tools], p.timeline ? ["Timeline", p.timeline] : ["Year", p.year]] // timeline replaces year when set (Statler, 2026-11-30)
       .map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${txt(v)}</dd></div>`).join("");
@@ -912,14 +929,14 @@
     </main>` + footer();
     return header(p.tab) + `<main class="view project-view${p.coverFirst ? " cover-first" : ""}">
       <section class="wrap p-head">
-        <a class="crumb mono muted" href="#${p.tab}">← ${esc(S.tabs[p.tab].label)}</a>
+        <a class="crumb mono muted" href="#${par ? par.slug : p.tab}">← ${esc(par ? par.title : S.tabs[p.tab].label)}</a>
         <span class="mono muted">${esc(p.kicker)}</span>
         <div class="p-intro"><div class="p-title"><span class="dot p-dot" aria-hidden="true"></span><canvas class="seal big" data-seal="${esc(p.slug)}" aria-hidden="true"></canvas><h1>${esc(p.title)}</h1></div>${p.summaryLabel ? `<span class="summary-label mono muted">${esc(p.summaryLabel)}</span>` : ""}<p class="summary"${p.summaryExtend ? ` data-extend="${+p.summaryExtend}"` : ""}>${txt(p.summary)}</p>${p.hint ? `<span class="p-hint mono muted">${esc(p.hint)}</span>` : ""}${p.play ? `<div class="play-row"><button class="play-cta" type="button" data-jump="try-proto">${esc(p.play.label || "Jump to the prototype ↓")}</button></div>` : ""}</div>
       </section>
       <section class="wrap"><dl class="spec">${spec}</dl>${p.heroVideo ? `<div class="media hero-video" style="aspect-ratio:${esc(p.heroVideo.ratio || "16/9")}"><video src="${esc(p.heroVideo.src)}"${p.heroVideo.poster ? ` poster="${esc(p.heroVideo.poster)}"` : ""} autoplay muted loop playsinline preload="auto" aria-label="${esc(p.heroVideo.alt || p.title + " video")}"></video></div>` : p.hideCover ? "" : p.sideBrief ? `<div class="cover-brief">${media(p.cover, "Cover image")}<div class="cb-txt">${section(p.sideBrief)}</div></div>` : media(p.cover, "Cover image")}</section>
       <section class="wrap sections">${cfPlay(p, sectionsHTML(p.sections || []))}</section>
       <section class="wrap proj-end">
-        <a class="back-all" href="#${p.tab}"><span class="mono muted">Done with this one?</span><span class="t">← Back</span></a>
+        <a class="back-all" href="#${par ? par.slug : p.tab}"><span class="mono muted">Done with this one?</span><span class="t">← Back</span></a>
         ${next && next.slug !== p.slug ? `<a class="next-sm mono" href="#${next.slug}">Next project: ${esc(next.title)} →</a>` : ""}
       </section>
     </main>` + (p.play && p.play.pill ? `<button class="float-pill" type="button" data-jump="try-proto" aria-label="${esc(p.play.pill)}">${p.play.thumb ? `<img src="${esc(p.play.thumb)}" alt="">` : ""}${esc(p.play.pill)}${p.play.time ? `<small>${esc(p.play.time)}</small>` : ""}</button>` : "") + footer();
