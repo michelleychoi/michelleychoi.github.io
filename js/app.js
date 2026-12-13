@@ -279,7 +279,7 @@
     if (f && !e.target.closest("a") && matchMedia("(hover: none)").matches) f.classList.toggle("flipped");
   });
   // 2026-12-13 (bob): a hint that the My Communities cards flip. When a board scrolls into view, its first card tips
-  // partway over and settles back (CSS .flip.flip-hint), and plays again each time the board comes back on screen.
+  // partway over and settles back (CSS .pinned.flip-hint, the whole card), and plays again each time the board comes back on screen.
   // Hover (desktop) and tap (phones) still turn a card all the way. FLIP_PEEK = false turns the hint off.
   const FLIP_PEEK = true, PEEK_WAIT = 700;
   function flipAuto() {
@@ -288,8 +288,8 @@
     // on the home swipe the About screen can sit invisibly on screen (faded out) before it is the current one, so only count it once current
     const live = (f) => { const ph = f.closest(".phase"); return !ph || ph.classList.contains("is-cur"); };
     const peek = (f) => { if (f.classList.contains("flipped") || f.matches(":hover")) return;
-      f.classList.remove("flip-hint"); void f.offsetWidth; f.classList.add("flip-hint"); };
-    cards.forEach((f) => f.addEventListener("animationend", () => f.classList.remove("flip-hint")));
+      const c = f.closest(".pinned") || f; c.classList.remove("flip-hint"); void c.offsetWidth; c.classList.add("flip-hint"); };
+    cards.forEach((f) => { const c = f.closest(".pinned") || f; c.addEventListener("animationend", (e) => { if (e.target === c) c.classList.remove("flip-hint"); }); });
     const io = new IntersectionObserver((es) => es.forEach((en) => { const f = en.target;
       clearTimeout(f._t);
       if (en.intersectionRatio >= 0.6 && live(f) && !f._peeked) { f._peeked = true; const img = f.querySelector(".flip-front img");
