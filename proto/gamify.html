@@ -175,7 +175,7 @@ canvas.g{display:block}
 .rate span{height:34px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:13px}
 .rate span.f{background:var(--name);border-color:var(--name);color:#fff}
 /* softer camera island (2026-11-30) */
-.island{background:rgba(0,0,0,.45);height:24px;top:13px;width:112px}
+.island{background:#000;height:11px;top:20px;width:96px;border-radius:6px} /* bob 2026-12-21: much thinner + black, same height as the status dots (was rgba(0,0,0,.45) 24px tall, top 13px, 112px wide) */
 /* task card centered vertically under the header (bob 2026-11-30) */
 #s-task{display:flex;flex-direction:column;padding-bottom:34px}#s-task .deck{margin-top:auto;flex:none}#s-task .hint{margin-bottom:auto}
 .miss{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff}.miss i{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1}.miss.big{gap:12px}.miss.big i{font-size:26px}
@@ -511,7 +511,7 @@ $('#b-no').onclick=e=>{e.stopPropagation();decide(false)};$('#b-yes').onclick=e=
 const ARC_P=[[143,132,255],[255,111,174],[255,170,40]];
 function arcCol(f){f=Math.max(0,Math.min(1,f));const t=1-f,m=(a,b,u)=>a.map((v,i)=>Math.round(v+(b[i]-v)*u));return t<.5?m(ARC_P[0],ARC_P[1],t*2):m(ARC_P[1],ARC_P[2],(t-.5)*2);}
 function arcDraw(l){const g=$('#arc');if(!g)return;const end=l/900*360;if(end<=0.5){g.innerHTML='';return;}
-  const A=arcCol((l-104)/900),B=arcCol((l+156)/900),pt=a=>{const r=(a-90)*Math.PI/180;return (125+110*Math.cos(r)).toFixed(2)+' '+(125+110*Math.sin(r)).toFixed(2)};
+  const A=arcCol((l-104)/900),B=arcCol((l+260)/900),pt=a=>{const r=(a-90)*Math.PI/180;return (125+110*Math.cos(r)).toFixed(2)+' '+(125+110*Math.sin(r)).toFixed(2)};
   const N=Math.max(2,Math.ceil(end/2));let h='';for(let i=0;i<N;i++){const a0=end*i/N,a1=Math.min(end,end*(i+1)/N+.6),u=N>1?i/(N-1):1,c=A.map((v,j)=>Math.round(v+(B[j]-v)*u));
    h+=`<path d="M${pt(a0)}A110 110 0 0 1 ${pt(a1)}" stroke="rgb(${c})" stroke-width="16" fill="none"${i===0||i===N-1?' stroke-linecap="round"':''}/>`;}
   g.innerHTML=h;}
