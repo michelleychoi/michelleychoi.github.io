@@ -67,7 +67,7 @@ addProject({
       { heading: "Task Generator", src: "assets/digital/gamify/screen-generator-locked.png?v=202612210840", video: "assets/digital/gamify/loop-gen-2.mp4", poster: "assets/digital/gamify/loop-gen-2-poster.jpg", tag: "Locked state", body: "__**The tab everyone wants.**__ It stays locked unless you're Winner of the Week.", points: ["Blurred form hints at what you're missing", "Progress bar shows how far behind first place you are", "Gives a reason to accept harder cards instead of passing"] }
     ]},
     { group: "Making It a Game", type: "image", heading: "User Flow", bleed: true, intro: "Accept, race the timer, snap proof, climb the leaderboard", introSmall: true,
-      src: "assets/digital/gamify/user-flow-v2.jpg", ratio: "3200/1449" },
+      src: "assets/digital/gamify/user-flow-v3.jpg", ratio: "3200/1449" },
     { group: "Making It a Game", type: "safety", heading: "No one should feel stuck.",
       intro: "Every dare involves a real person, so I made sure no one ever feels stuck doing something they don't want to do.",
       items: [
