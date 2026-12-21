@@ -10,11 +10,11 @@ addProject({
   role: "Designer/Builder",
   tools: "Board, basswood", // PLACEHOLDER: bob to confirm materials
   summary: "A model that uses the sun's angle on one specific day to shape the light inside a room.",
-  cover: { src: "assets/physical/lightform/interior-light-black.jpg", ratio: "4/3", alt: "Open white model with light falling across the walls and wooden steps" },
+  cover: { src: "assets/physical/lightform/interior-light-clean.jpg", ratio: "4/3", alt: "Open white model with light falling across the walls and wooden steps" },
 
   sections: [
     { type: "gallery", justify: true, images: [
-      { src: "assets/physical/lightform/interior-light-black.jpg", ratio: "2000/1500", caption: "Inside, with the light coming in" },
+      { src: "assets/physical/lightform/interior-light-clean.jpg", ratio: "2000/1500", caption: "Inside, with the light coming in" },
       { src: "assets/physical/lightform/exterior-black.jpg", ratio: "2000/1500", caption: "Exterior" }
     ]},
     { type: "text", heading: "The Brief", body: [
