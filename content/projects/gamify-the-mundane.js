@@ -77,7 +77,7 @@ addProject({
       ]},
     // 2026-11-30 (bob's pick B): separate "Lo-fi Wireframes" image dropped (its screens repeat in this top row); trimmed image runs wider, 2 rows of 3 on phones
     // 2026-11-30 (bob's pick B): separate "Lo-fi Wireframes" image dropped (its screens repeat in this top row); trimmed image runs wider, 2 rows of 3 on phones
-    { group: "From Low-Fidelity to High-Fidelity", type: "image", src: "assets/digital/gamify/lofi-to-hifi-wide-v9.jpg", ratio: "2876/1882", phoneSrc: "assets/digital/gamify/lofi-to-hifi-phone-v9.jpg", phoneRatio: "1340/3780", hang: true, caption: "Task alert → task card → countdown, and the three tabs" },
+    { group: "From Low-Fidelity to High-Fidelity", type: "image", src: "assets/digital/gamify/lofi-to-hifi-wide-v10.jpg", ratio: "2876/1882", phoneSrc: "assets/digital/gamify/lofi-to-hifi-phone-v10.jpg", phoneRatio: "1340/3780", hang: true, caption: "Task alert → task card → countdown, and the three tabs" },
     { group: "From Low-Fidelity to High-Fidelity", type: "system", heading: "Less swipe pile, more game night.",
       intro: "I wanted Go For It to feel like a game, not a dating app. My first hi-fi used loud arcade colors, but four bright colors fighting each other looked cluttered. The final palette keeps each color's job in softer tints (lilac means you, butter yellow means winning, pink means new) with one strong indigo for go for it. The timer warms from purple to pink to amber as time runs out.",
       colors: [
@@ -117,7 +117,7 @@ addProject({
     // Clickable prototype (proto/gamify.html). To use a Figma link instead, swap this for:
     // { type: "figma", heading: "Interactive Prototype", url: "https://www.figma.com/..." },
     // live: tag on the phone; tapNote: handwritten hint; shift: page background fades to light lilac here
-    { group: "Try It", type: "embed", heading: "Try the Prototype", src: "proto/gamify.html?v=202612210905", title: "Go For It clickable prototype",
+    { group: "Try It", type: "embed", heading: "Try the Prototype", src: "proto/gamify.html?v=202612210910", title: "Go For It clickable prototype",
       live: "Live · tap to play", tapNote: "start here! tap the notification", shift: true, titleBeside: true,
       aside: [
         { label: "01 · Alert", body: "Tap the notification to open your card." },
