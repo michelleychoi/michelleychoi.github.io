@@ -33,9 +33,9 @@ addProject({
     { group: "The Solution", type: "solution", heading: "A dare game you play with your friends.",
       intro: "Go For It turns meeting new people into a weekly game. Three ideas carry the whole thing:",
       items: [
-        { title: "A surprise dare with a timer", body: "A card arrives when you least expect it. You have 15 minutes to go for it, or pass and lose points.", src: "assets/digital/gamify/screen-task-centered.png?v=202612210925" },
-        { title: "A leaderboard with friends", body: "Every dare you finish earns points, and your group races to the top each week.", src: "assets/digital/gamify/screen-leaderboard.png?v=202612210925" },
-        { title: "The winner writes the dares", body: "Winner of the Week unlocks the Task Generator and writes everyone's next round.", src: "assets/digital/gamify/screen-generator.png?v=202612210925" }
+        { title: "A surprise dare with a timer", body: "A card arrives when you least expect it. You have 15 minutes to go for it, or pass and lose points.", src: "assets/digital/gamify/screen-task-centered.png?v=202612211510" },
+        { title: "A leaderboard with friends", body: "Every dare you finish earns points, and your group races to the top each week.", src: "assets/digital/gamify/screen-leaderboard.png?v=202612211510" },
+        { title: "The winner writes the dares", body: "Winner of the Week unlocks the Task Generator and writes everyone's next round.", src: "assets/digital/gamify/screen-generator.png?v=202612211510" }
       ]},
     // Early sketch on the left, pitch board on the right (sideFirst)
     { group: "Early Exploration", type: "split", sideFirst: true, heading: "It started as a dare between friends.", intro: "My first lo-fi flow, annotated with notes and open questions from the pitch, next to an early sketch.",
@@ -64,7 +64,7 @@ addProject({
     { group: "Making It a Game", type: "altnote", hand: "Other visuals I tried", note: "Flames instead of bars, to match the flirty, spicy feel of a dating app.", scale: [{ name: "Easy", color: "#ffc81f", pts: 150 }, { name: "Medium", color: "#ff3d8b", pts: 250 }, { name: "Hard", color: "#5a46f0", pts: 400 }] },
     { group: "Making It a Game", type: "duo", layout: "note", items: [
       { heading: "Profile", src: "assets/digital/gamify/screen-proof.png?v=202611161905", video: "assets/digital/gamify/loop-profile-6.mp4", poster: "assets/digital/gamify/loop-profile-6-poster.jpg", caption: "Photo proof staged with friends :)", tag: "Profile sheet", body: "__**Keeps a history**__ of every card, and becomes a little portfolio of the people you met by taking a chance.", points: ["Photo proof with the time it was taken and points earned", "Their name and number, how fast you finished, and the difficulty", "Going on a date? Yes or no, plus a 1–10 rating"], color: "magenta" },
-      { heading: "Task Generator", src: "assets/digital/gamify/screen-generator-locked.png?v=202612210925", video: "assets/digital/gamify/loop-gen-3.mp4", poster: "assets/digital/gamify/loop-gen-3-poster.jpg", tag: "Locked state", body: "__**The tab everyone wants.**__ It stays locked unless you're Winner of the Week.", points: ["Blurred form hints at what you're missing", "Progress bar shows how far behind first place you are", "Gives a reason to accept harder cards instead of passing"] }
+      { heading: "Task Generator", src: "assets/digital/gamify/screen-generator-locked.png?v=202612211510", video: "assets/digital/gamify/loop-gen-3.mp4", poster: "assets/digital/gamify/loop-gen-3-poster.jpg", tag: "Locked state", body: "__**The tab everyone wants.**__ It stays locked unless you're Winner of the Week.", points: ["Blurred form hints at what you're missing", "Progress bar shows how far behind first place you are", "Gives a reason to accept harder cards instead of passing"] }
     ]},
     { group: "Making It a Game", type: "image", heading: "User Flow", bleed: true, intro: "Accept, race the timer, snap proof, climb the leaderboard", introSmall: true,
       src: "assets/digital/gamify/user-flow-v3.jpg", ratio: "3200/1449" },
@@ -77,7 +77,7 @@ addProject({
       ]},
     // 2026-11-30 (bob's pick B): separate "Lo-fi Wireframes" image dropped (its screens repeat in this top row); trimmed image runs wider, 2 rows of 3 on phones
     // 2026-11-30 (bob's pick B): separate "Lo-fi Wireframes" image dropped (its screens repeat in this top row); trimmed image runs wider, 2 rows of 3 on phones
-    { group: "From Low-Fidelity to High-Fidelity", type: "image", src: "assets/digital/gamify/lofi-to-hifi-wide-v11.jpg", ratio: "2876/1882", phoneSrc: "assets/digital/gamify/lofi-to-hifi-phone-v11.jpg", phoneRatio: "1340/3780" }, // hang + caption removed (bob 2026-12-21): fits the content column
+    { group: "From Low-Fidelity to High-Fidelity", type: "image", src: "assets/digital/gamify/lofi-to-hifi-wide-v12.jpg", ratio: "2876/1882", phoneSrc: "assets/digital/gamify/lofi-to-hifi-phone-v12.jpg", phoneRatio: "1340/3780" }, // hang + caption removed (bob 2026-12-21): fits the content column
     { group: "From Low-Fidelity to High-Fidelity", type: "system", heading: "Less swipe pile, more game night.",
       intro: "I wanted Go For It to feel like a game, not a dating app. My first hi-fi used loud arcade colors, but four bright colors fighting each other looked cluttered. The final palette keeps each color's job in softer tints (lilac means you, butter yellow means winning, pink means new) with one strong indigo for go for it. The timer warms from purple to pink to amber as time runs out.",
       colors: [
@@ -86,9 +86,9 @@ addProject({
         { name: "Indigo", hex: "#5A46F0", role: "Go for it" },
         { name: "Magenta", hex: "#FF3D8B", role: "New card, camera" },
         { name: "Lilac", hex: "#DCD6FF", role: "You" },
-        { name: "Butter", hex: "#FFF1C2", role: "Leader" }
+        { name: "Butter", hex: "#FFE28A", role: "Leader" }
       ],
-      keep: { name: "Soft arcade", colors: ["#5a46f0", "#ff3d8b", "#dcd6ff", "#fff1c2", "#ffe3ee"], note: "Still playful, but calm enough to read at a glance. One strong color for the main action." },
+      keep: { name: "Soft arcade", colors: ["#5a46f0", "#ff3d8b", "#dcd6ff", "#ffe28a", "#ffe3ee"], note: "Still playful, but calm enough to read at a glance. One strong color for the main action." },
       alts: [
         { name: "Bold arcade", colors: ["#ff3d8b", "#5a46f0", "#ffc81f", "#6f8cff", "#0f100d"], note: "My first hi-fi. Fun, but four loud colors fought for attention." },
         { name: "Sunset", colors: ["#ff5a3c", "#c2305f", "#ffb84d", "#ff9e7a", "#4a1a32"], note: "Warm and flirty, but it read like any other dating app." },
@@ -110,14 +110,14 @@ addProject({
           ],
           after: "A ++**leaderboard with friends**++ stuck: it's social, it resets every week so anyone can win, and the Winner of the Week writing the next dares makes first place worth fighting for." }
       ],
-      shot: "assets/digital/gamify/screen-leaderboard.png?v=202612210925" },
+      shot: "assets/digital/gamify/screen-leaderboard.png?v=202612211510" },
     // Clickable prototype (proto/gamify.html). To use a Figma link instead, swap this for:
     // { type: "figma", heading: "Interactive Prototype", url: "https://www.figma.com/..." },
     // live: tag on the phone; tapNote: handwritten hint; shift: page background fades to light lilac here
     // Clickable prototype (proto/gamify.html). To use a Figma link instead, swap this for:
     // { type: "figma", heading: "Interactive Prototype", url: "https://www.figma.com/..." },
     // live: tag on the phone; tapNote: handwritten hint; shift: page background fades to light lilac here
-    { group: "Try It", type: "embed", heading: "Try the Prototype", src: "proto/gamify.html?v=202612210925", title: "Go For It clickable prototype",
+    { group: "Try It", type: "embed", heading: "Try the Prototype", src: "proto/gamify.html?v=202612211510", title: "Go For It clickable prototype",
       live: "Live · tap to play", tapNote: "start here! tap the notification", shift: true, titleBeside: true,
       aside: [
         { label: "01 · Alert", body: "Tap the notification to open your card." },
