@@ -512,10 +512,14 @@ const ARC_P=[[143,132,255],[255,111,174],[255,170,40]];
 function arcCol(f){f=Math.max(0,Math.min(1,f));const t=1-f,m=(a,b,u)=>a.map((v,i)=>Math.round(v+(b[i]-v)*u));return t<.5?m(ARC_P[0],ARC_P[1],t*2):m(ARC_P[1],ARC_P[2],(t-.5)*2);}
 function arcDraw(l){const g=$('#arc');if(!g)return;const end=l/900*360;if(end<=0.5){g.innerHTML='';return;}
   const A=arcCol((l-104)/900),B=arcCol((l+156)/900),pt=a=>{const r=(a-90)*Math.PI/180;return (125+110*Math.cos(r)).toFixed(2)+' '+(125+110*Math.sin(r)).toFixed(2)};
-  const N=Math.max(2,Math.ceil(end/4));let h='';for(let i=0;i<N;i++){const a0=end*i/N,a1=Math.min(end,end*(i+1)/N+.6),u=N>1?i/(N-1):1,c=A.map((v,j)=>Math.round(v+(B[j]-v)*u));
+  const N=Math.max(2,Math.ceil(end/2));let h='';for(let i=0;i<N;i++){const a0=end*i/N,a1=Math.min(end,end*(i+1)/N+.6),u=N>1?i/(N-1):1,c=A.map((v,j)=>Math.round(v+(B[j]-v)*u));
    h+=`<path d="M${pt(a0)}A110 110 0 0 1 ${pt(a1)}" stroke="rgb(${c})" stroke-width="16" fill="none"${i===0||i===N-1?' stroke-linecap="round"':''}/>`;}
   g.innerHTML=h;}
-function ringDraw(){const l=S.left;arcDraw(l);$('#ring').style.strokeDashoffset=691*(1-l/900);const a=l/900*6.2832;$('#knob').setAttribute('cx',125+110*Math.sin(a));$('#knob').setAttribute('cy',125-110*Math.cos(a));const f=l<=0?0:((l-1)%60+1)/60;$('#sec').style.strokeDashoffset=565.5*(1-f);}
+/* smooth arc: between the 1-second ticks, glide toward the next value every frame */
+let arcFrom=900,arcTo=900,arcAt=0,arcLoop=0;
+function arcTick(){const t=Math.min(1,(performance.now()-arcAt)/1000);arcDraw(arcFrom+(arcTo-arcFrom)*t);arcLoop=t<1?requestAnimationFrame(arcTick):0;}
+function ringDraw(){const l=S.left;const now=performance.now();const cur=arcFrom+(arcTo-arcFrom)*Math.min(1,(now-arcAt)/1000);
+  if(Math.abs(cur-l)>2){arcFrom=arcTo=l;arcDraw(l);}else{arcFrom=cur;arcTo=l;arcAt=now;if(!arcLoop)arcLoop=requestAnimationFrame(arcTick);}$('#ring').style.strokeDashoffset=691*(1-l/900);const a=l/900*6.2832;$('#knob').setAttribute('cx',125+110*Math.sin(a));$('#knob').setAttribute('cy',125-110*Math.cos(a));const f=l<=0?0:((l-1)%60+1)/60;$('#sec').style.strokeDashoffset=565.5*(1-f);}
 function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function startCd(c){S.done=c;S.left=900;$('#cd-text').textContent=c.plain;$('#burst-t').textContent='+'+c.pts;
   const cd=$('#s-cd');cd.classList.remove('taken');$('#vf').classList.remove('taken');$('#vf-p').style.display='';$('#cd-t').textContent=fmt(S.left);ringDraw();
