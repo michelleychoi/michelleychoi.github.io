@@ -30,7 +30,7 @@
   const GFI = "assets/digital/gamify/";
   function liveCover(img) {
     if (img.live !== "gfi") return "";
-    const ph = (c, f) => `<div class="gfi-ph ${c}"><img src="${GFI}screen-${f}.png?v=202612210855" alt="" loading="lazy"></div>`;
+    const ph = (c, f) => `<div class="gfi-ph ${c}"><img src="${GFI}screen-${f}.png?v=202612210905" alt="" loading="lazy"></div>`;
     return `<div class="gfi-cover" role="img" aria-label="${esc(img.alt || "Go For It cover")}">
       <div class="gfi-t"><b>Go For It.</b><i>Gamify the Mundane Challenge</i></div>
       ${ph("l", "countdown")}${ph("m", "task-centered")}${ph("r", "leaderboard")}</div>`;
