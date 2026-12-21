@@ -1410,6 +1410,11 @@ body { transition: background-color .15s linear; }
 .vs-btn { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 1.1rem; font-weight: 700; }
 .vs-btn.no { border: 1.5px solid #0f100d; color: #0f100d; background: #fff; }
 .vs-btn.yes { background: #5a46f0; color: #fff; }
+/* Go For It style D (2026-12-21): soft pastel pieces, no outlines */
+.vs-chip { border-color: transparent; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.vs-chip.pink { background: #ffe3ee; border-color: #ffe3ee; color: #c4135c; box-shadow: none; }
+.vs-chip.ink { background: #ffc81f; border-color: #ffc81f; box-shadow: none; }
+.vs-btn.no { border: 0; background: #f3f1f0; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
 @media (max-width: 900px) { .vs-grid { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .sf-cards { grid-template-columns: 1fr; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sf-card { background: var(--panel); } }

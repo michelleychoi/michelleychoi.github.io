@@ -269,6 +269,31 @@ button{font-family:inherit}
 .sheet-wrap.on{pointer-events:auto}.sheet-wrap.on .sheet-bg{opacity:1}.sheet-wrap.on .sheet{transform:none}
 .yn span,.rate span{cursor:pointer;transition:all .15s}
 .hist{max-height:420px;overflow:auto;scrollbar-width:none}
+/* ---------- 2026-12-21 style D (bob's pick): soft pastels, no outlines, light tab bar, color-changing timer, midnight proof box ---------- */
+.nav{background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border:1px solid #e6e2e0;box-shadow:0 10px 30px rgba(20,10,40,.10);height:74px}
+.nav span{width:auto;height:auto;padding:8px 16px 6px;border-radius:16px;color:#9a95a0;display:flex;flex-direction:column;gap:3px;align-items:center;font:600 11px var(--sans)}
+.nav span svg{width:23px;height:23px}.nav span em{font-style:normal}
+.nav span.on{background:#ecebff;color:#5a46f0}
+.eyebrow{font-family:var(--mono);font-style:normal;font-size:11px!important;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.card .task em{font-family:var(--sans);font-style:normal;font-size:23px;font-weight:700}
+.card{border:0}
+.card.b1{background:#d6ddff}.card.b2{background:#ffe6a6}
+.card.main{box-shadow:0 20px 50px rgba(60,40,120,.16),0 2px 6px rgba(60,40,120,.06)}
+.btn-c.no{border:0;background:#f3f1f0}
+.chip.pink{background:#ffe3ee;color:#c4135c;border-color:#ffe3ee}
+.chip{border-color:transparent;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.winner{background:#fff1c2;color:#4a3800}
+.row{border-color:transparent;box-shadow:0 1px 3px rgba(20,10,40,.05)}
+.row.me{background:#dcd6ff;color:#2b2273;border-color:#dcd6ff}.row.me .rk,.row.me .n small{color:#6b64a8}.row.me .up{color:#1c9a5a}
+.cd .mini,.prof .st div,.h{border-color:transparent;box-shadow:0 1px 3px rgba(20,10,40,.05)}
+.cd .vf .live{background:linear-gradient(150deg,#1d1a3d,#3b2f9a);animation:none}
+.cd .vf p svg{display:block;margin:0 auto 10px}
+.cd .shut .s{border-color:#ff3d8b;border-width:3px}
+.add{border-color:#d9d4dc}
+#ring,#sec,#knob{display:none}
+.locked .veil{border:0;box-shadow:0 24px 60px rgba(60,40,120,.18)}
+.gen .ta{border:0;box-shadow:0 1px 3px rgba(20,10,40,.06)}
+.who span{border-color:transparent;box-shadow:0 1px 3px rgba(20,10,40,.05)}
 </style>
 
 <div class="stage" id="stage">
@@ -325,14 +350,14 @@ button{font-family:inherit}
     <div class="top"><div class="brand">Go For It<i>.</i></div><span class="chip pink">Accepted</span></div>
     <div class="ring">
       <svg viewBox="0 0 250 250"><circle cx="125" cy="125" r="110" fill="none" stroke="#ebe7e6" stroke-width="16"/>
-        <circle class="prog" id="ring" cx="125" cy="125" r="110" fill="none" stroke="url(#gr)" stroke-width="16" stroke-linecap="round" stroke-dasharray="691" stroke-dashoffset="0" transform="rotate(-90 125 125)"/>
+        <g id="arc"></g><circle class="prog" id="ring" cx="125" cy="125" r="110" fill="none" stroke="url(#gr)" stroke-width="16" stroke-linecap="round" stroke-dasharray="691" stroke-dashoffset="0" transform="rotate(-90 125 125)"/>
         <circle id="sec" cx="125" cy="125" r="90" fill="none" stroke="#ff3d8b" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0" transform="rotate(-90 125 125)"/><circle id="knob" cx="125" cy="15" r="10" fill="#fff" stroke="#ff3d8b" stroke-width="4.5" style="filter:drop-shadow(0 2px 4px rgba(80,30,120,.35))"/><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d8b"/><stop offset="1" stop-color="#5a46f0"/></linearGradient></defs></svg>
       <div class="t"><div><b id="cd-t">15:00</b><span>left to go for it</span></div></div>
     </div>
     <div class="mini"><span class="tic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff3d8b" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="3" width="13" height="17" rx="3"/><path d="M3.5 7.5v10.5a3 3 0 0 0 3 3h8"/></svg></span><p id="cd-text"></p></div>
     <div class="vf" id="vf"><div class="live"></div><div class="shot" id="shot"><span class="done-ic"><svg width="64" height="64" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><path d="M15 24.5l6 6 12-13"/></svg></span><span class="chip" id="shot-t" style="position:absolute;left:14px;bottom:14px;color:var(--ink)">Proof</span></div>
       <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
-      <p id="vf-p">Snap your proof<small>a pic with them, or a screenshot of the DM</small></p></div>
+      <p id="vf-p"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg>Snap your proof<small>a pic with them, or a screenshot of the DM</small></p></div>
     <div class="shut"><span class="o"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f100d" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>
       <button class="s" id="snap" aria-label="Take photo"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg></i></button>
       <span class="o"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f100d" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span></div>
@@ -389,9 +414,9 @@ button{font-family:inherit}
       <div class="hist" id="hist"></div>
     </section>
     <div class="nav" id="nav">
-      <span class="on" data-t="t-lb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg></span>
-      <span data-t="t-gen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
-      <span data-t="t-prof"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.5 4.3-7 8.5-7s7.7 2.5 8.5 7z"/></svg></span>
+      <span class="on" data-t="t-lb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg><em>Board</em></span>
+      <span data-t="t-gen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg><em>Create</em></span>
+      <span data-t="t-prof"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.5 4.3-7 8.5-7s7.7 2.5 8.5 7z"/></svg><em>Profile</em></span>
     </div>
     <div class="sheet-wrap prof" id="sheet">
       <div class="sheet-bg" id="sheet-bg"></div>
@@ -483,7 +508,14 @@ $('#b-no').onclick=e=>{e.stopPropagation();decide(false)};$('#b-yes').onclick=e=
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);})();
 
 // ---------- countdown ----------
-function ringDraw(){const l=S.left;$('#ring').style.strokeDashoffset=691*(1-l/900);const a=l/900*6.2832;$('#knob').setAttribute('cx',125+110*Math.sin(a));$('#knob').setAttribute('cy',125-110*Math.cos(a));const f=l<=0?0:((l-1)%60+1)/60;$('#sec').style.strokeDashoffset=565.5*(1-f);}
+const ARC_P=[[143,132,255],[255,111,174],[255,170,40]];
+function arcCol(f){f=Math.max(0,Math.min(1,f));const t=1-f,m=(a,b,u)=>a.map((v,i)=>Math.round(v+(b[i]-v)*u));return t<.5?m(ARC_P[0],ARC_P[1],t*2):m(ARC_P[1],ARC_P[2],(t-.5)*2);}
+function arcDraw(l){const g=$('#arc');if(!g)return;const end=l/900*360;if(end<=0.5){g.innerHTML='';return;}
+  const A=arcCol((l-104)/900),B=arcCol((l+156)/900),pt=a=>{const r=(a-90)*Math.PI/180;return (125+110*Math.cos(r)).toFixed(2)+' '+(125+110*Math.sin(r)).toFixed(2)};
+  const N=Math.max(2,Math.ceil(end/4));let h='';for(let i=0;i<N;i++){const a0=end*i/N,a1=Math.min(end,end*(i+1)/N+.6),u=N>1?i/(N-1):1,c=A.map((v,j)=>Math.round(v+(B[j]-v)*u));
+   h+=`<path d="M${pt(a0)}A110 110 0 0 1 ${pt(a1)}" stroke="rgb(${c})" stroke-width="16" fill="none"${i===0||i===N-1?' stroke-linecap="round"':''}/>`;}
+  g.innerHTML=h;}
+function ringDraw(){const l=S.left;arcDraw(l);$('#ring').style.strokeDashoffset=691*(1-l/900);const a=l/900*6.2832;$('#knob').setAttribute('cx',125+110*Math.sin(a));$('#knob').setAttribute('cy',125-110*Math.cos(a));const f=l<=0?0:((l-1)%60+1)/60;$('#sec').style.strokeDashoffset=565.5*(1-f);}
 function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function startCd(c){S.done=c;S.left=900;$('#cd-text').textContent=c.plain;$('#burst-t').textContent='+'+c.pts;
   const cd=$('#s-cd');cd.classList.remove('taken');$('#vf').classList.remove('taken');$('#vf-p').style.display='';$('#cd-t').textContent=fmt(S.left);ringDraw();
@@ -498,7 +530,7 @@ $('#submit').onclick=()=>{clearInterval(S.timer);const c=S.done;const b=$('#burs
 function people(youPts){return [...FRIENDS.map(f=>({...f})),{n:'You',p:youPts,sub:'',bg:PFP,me:true}].sort((a,b)=>b.p-a.p);}
 function renderLB(from){const rows=$('#rows');const list=people(S.you);
   const lead=list[0];const others=list.slice(1);
-  $('#w-av').innerHTML=AV(lead,46);$('#w-av').style.background=lead.me?PFP:lead.bg;$('#w-name').textContent=(lead.me?'You':lead.n)+' · '+lead.p;$('#w-eye').textContent=S.ended?'Winner of the Week':'In the lead';
+  $('#w-av').innerHTML=AV(lead,46);$('#w-av').style.background=lead.me?PFP:'#fff';$('#w-name').textContent=(lead.me?'You':lead.n)+' · '+lead.p;$('#w-eye').textContent=S.ended?'Winner of the Week':'In the lead';
   $('#w-sub').textContent=lead.me?'You passed Jamie this round':lead.sub;$('#lb-chip').textContent=S.ended?'Round 3 over':'2 days left';
   rows.innerHTML=others.map((p,i)=>`<div class="row${p.me?' me':''}" data-n="${p.n}"><span class="rk">0${i+2}</span><span class="av sm" style="background:${p.bg}">${AV(p,38)}</span><span class="n">${p.n}<small>${p.me?'this week':p.sub}</small></span><span class="p">${p.me?'<span class="up">▲</span>':''}<span class="num">${p.p}</span></span></div>`).join('');
   glyphs($('#t-lb'));
@@ -551,7 +583,7 @@ const tellPage=(m)=>{try{parent!==window&&parent.postMessage({gfiProto:m},'*')}c
 $('#notif').onclick=()=>{go('s-task');showCard();tellPage('started');};
 function restart(){clearInterval(S&&S.timer);reset();$('#sheet').classList.remove('on');go('s-lock');const n=$('#notif');n.classList.remove('in');void n.offsetWidth;n.classList.add('in');tab('t-lb');tellPage('lock');}
 $('#restart').onclick=restart;
-window.__P={get S(){return S},go,tab,openSheet,showCard};/* used by the screen-capture scripts */
+window.__P={get S(){return S},go,tab,openSheet,showCard,renderGen,renderLB,ringDraw};/* used by the screen-capture scripts */
 glyphs();restart();
 })();
 </script>
