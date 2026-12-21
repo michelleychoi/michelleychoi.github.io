@@ -103,6 +103,10 @@ canvas.g{display:block}
 .winner small{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 .av{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;position:relative}
 .av.sm{width:38px;height:38px}
+.ini{font-family:var(--disp);font-weight:700;line-height:1;letter-spacing:-.02em}
+.appic{font-family:var(--brand);font-weight:800;color:#fff;font-size:20px;line-height:1;position:relative}.appic i{position:absolute;right:-6px;bottom:1px;width:5px;height:5px;border-radius:50%;background:var(--g-magenta)}
+.tic{flex:none;width:34px;height:34px;border-radius:10px;background:#ffe3ee;display:grid;place-items:center}
+.done-ic{display:grid;place-items:center}
 .rows{margin:12px 22px 0;display:grid;gap:8px}
 .row{display:grid;grid-template-columns:22px 38px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border-radius:18px;background:#fff;border:1px solid var(--line)}
 .row .rk{font-family:var(--mono);font-size:13px;color:var(--muted)}
@@ -281,7 +285,7 @@ button{font-family:inherit}
     </div>
     <div class="nlabel">Notifications</div>
     <div class="notif in" id="notif">
-      <div class="ic"><canvas class="g" data-g="237623" data-pal="1,1,1,3" data-px="32"></canvas></div>
+      <div class="ic"><span class="appic">G<i></i></span></div>
       <div><b>♡ Task alert</b><p>Your card has arrived. You have 15 minutes to go for it.</p></div>
       <span class="when">now</span>
     </div>
@@ -303,7 +307,7 @@ button{font-family:inherit}
         <p class="task" id="c-text"></p>
         <div class="meter"><div class="bar" id="c-bar"><span></span><span></span><span></span></div>
           <div class="lb"><span>Easy</span><span>Medium</span><span style="text-align:right">Hard</span></div></div>
-        <div class="from"><span class="av sm" style="background:#fff4cc;width:30px;height:30px"><canvas class="g" data-g="michelle" data-pal="0,1" data-px="22"></canvas></span><span>Set by <b>Jamie</b>, Winner of Round 2</span></div>
+        <div class="from"><span class="av sm" style="background:#fff1c2;width:30px;height:30px"><span class="ini" style="font-size:14px;color:#9a6a00">J</span></span><span>Set by <b>Jamie</b>, Winner of Round 2</span></div>
         <span class="stamp go">GO!</span><span class="stamp no">PASS</span>
         <div class="acts">
           <button class="btn-c no" id="b-no" aria-label="Pass"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f100d" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -325,8 +329,8 @@ button{font-family:inherit}
         <circle id="sec" cx="125" cy="125" r="90" fill="none" stroke="#ff3d8b" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0" transform="rotate(-90 125 125)"/><circle id="knob" cx="125" cy="15" r="10" fill="#fff" stroke="#ff3d8b" stroke-width="4.5" style="filter:drop-shadow(0 2px 4px rgba(80,30,120,.35))"/><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d8b"/><stop offset="1" stop-color="#5a46f0"/></linearGradient></defs></svg>
       <div class="t"><div><b id="cd-t">15:00</b><span>left to go for it</span></div></div>
     </div>
-    <div class="mini"><canvas class="g" data-g="237623" data-pal="1,1,1,3" data-px="34" style="flex:none"></canvas><p id="cd-text"></p></div>
-    <div class="vf" id="vf"><div class="live"></div><div class="shot"><canvas class="g" data-g="michelle" data-pal="0,1" data-px="80"></canvas><span class="chip" id="shot-t" style="position:absolute;left:14px;bottom:14px;color:var(--ink)">Proof</span></div>
+    <div class="mini"><span class="tic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff3d8b" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="3" width="13" height="17" rx="3"/><path d="M3.5 7.5v10.5a3 3 0 0 0 3 3h8"/></svg></span><p id="cd-text"></p></div>
+    <div class="vf" id="vf"><div class="live"></div><div class="shot" id="shot"><span class="done-ic"><svg width="64" height="64" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><path d="M15 24.5l6 6 12-13"/></svg></span><span class="chip" id="shot-t" style="position:absolute;left:14px;bottom:14px;color:var(--ink)">Proof</span></div>
       <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
       <p id="vf-p">Snap your proof<small>a pic with them, or a screenshot of the DM</small></p></div>
     <div class="shut"><span class="o"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f100d" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>
@@ -447,7 +451,9 @@ const CARDS=[
   {diff:2,pts:400,pass:100,text:'Ask someone cute to go on a <em>spontaneous</em> 10-minute date.',plain:'Ask someone cute to go on a spontaneous 10-minute date.'},
   {diff:0,pts:150,pass:25,text:'Stop someone, tell them they\'re <em>cute</em>, then take a pic together.',plain:'Tell a stranger they\'re cute, then take a pic together.'}];
 const DIFF=['Easy','Medium','Hard'],BAR=['var(--g-yellow)','var(--g-magenta)','var(--name)'];
-const FRIENDS=[{n:'Jamie',p:500,sub:'12 cards · 9 done',g:'michelle',pal:'0,1',bg:'#fff4cc'},{n:'Priya',p:300,sub:'3 cards passed',g:'#245496',pal:'soft',bg:'#ecebff'},{n:'Sam',p:200,sub:'on a streak',g:'sam',pal:'0,2',bg:'#fff4cc'},{n:'Leo',p:100,sub:'1 card open',g:'leo',pal:'1,3',bg:'#ffe3ee'}];
+const FRIENDS=[{n:'Jamie',p:500,sub:'12 cards · 9 done',bg:'#fff1c2',fg:'#9a6a00'},{n:'Priya',p:300,sub:'3 cards passed',bg:'#ecebff',fg:'#5a46f0'},{n:'Sam',p:200,sub:'on a streak',bg:'#e4ebff',fg:'#3653c9'},{n:'Leo',p:100,sub:'1 card open',bg:'#ffe3ee',fg:'#d42a6f'}];
+const PFP='url(../assets/digital/gamify/pfp.jpg) center/cover';
+const AV=(p,px)=>p.me?'':`<span class="ini" style="font-size:${Math.round(px*.5)}px;color:${p.fg}">${p.n[0]}</span>`;
 let S;
 function reset(){S={screen:'s-lock',card:0,you:400,week:0,done:null,timer:null,left:900,ended:false,tab:'t-lb',hist:[
   {t:'Tell a stranger they\'re cute, then take a pic together',sub:'Got name ✓ · number ✓',tag:['ok','Completed'],p:'+150',bg:'linear-gradient(140deg,#ff6fae,#8a4dff)',img:'../assets/digital/gamify/proof-photo.jpg',g:'michelle',pal:'0,1',name:'Alex',num:'Saved ✓',fin:'6:12',diff:'Easy',date:0,rate:8},
@@ -483,18 +489,18 @@ function startCd(c){S.done=c;S.left=900;$('#cd-text').textContent=c.plain;$('#bu
   const cd=$('#s-cd');cd.classList.remove('taken');$('#vf').classList.remove('taken');$('#vf-p').style.display='';$('#cd-t').textContent=fmt(S.left);ringDraw();
   go('s-cd');clearInterval(S.timer);S.timer=setInterval(()=>{S.left=Math.max(0,S.left-1);$('#cd-t').textContent=fmt(S.left);ringDraw();},1000);}
 $('#snap').onclick=()=>{const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
-  setTimeout(()=>{$('#vf').classList.add('taken');$('#vf-p').style.display='none';$('#shot-t').textContent='Proof · '+fmt(900-S.left)+' in';$('#s-cd').classList.add('taken');},120);};
+  setTimeout(()=>{$('#vf').classList.add('taken');$('#vf-p').style.display='none';$('#shot-t').textContent='Proof · '+fmt(900-S.left)+' in';const sh=$('#shot');sh.style.background=S.done&&S.done.img?`url(${S.done.img}) center/cover`:'';sh.querySelector('.done-ic').style.display=S.done&&S.done.img?'none':'';$('#s-cd').classList.add('taken');},120);};
 $('#submit').onclick=()=>{clearInterval(S.timer);const c=S.done;const b=$('#burst');const fast=900-S.left<300,pts=c.pts+(fast?50:0);$('#burst-t').innerHTML='+'+pts+(fast?'<small>+50 speed bonus</small>':'');b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
   const before=S.you;S.you+=pts;S.hist.unshift({t:c.plain.replace(/\.$/,''),sub:'Got name ✓ · number ✓',tag:['ok','Completed'],p:'+'+pts,bg:'linear-gradient(140deg,#ffc81f,#ff6fae 55%,#8a4dff)',g:'michelle',pal:'0,1',img:c.img,name:'Riley',num:'Saved ✓',fin:fmt(900-S.left),diff:DIFF[c.diff],date:-1,rate:0,fresh:true});
   setTimeout(()=>{go('s-tabs');tab('t-lb');renderLB(before);},1100);};
 
 // ---------- leaderboard ----------
-function people(youPts){return [...FRIENDS.map(f=>({...f})),{n:'You',p:youPts,sub:'',g:'237623',pal:'1,1,1,3',bg:'#fff',me:true}].sort((a,b)=>b.p-a.p);}
+function people(youPts){return [...FRIENDS.map(f=>({...f})),{n:'You',p:youPts,sub:'',bg:PFP,me:true}].sort((a,b)=>b.p-a.p);}
 function renderLB(from){const rows=$('#rows');const list=people(S.you);
   const lead=list[0];const others=list.slice(1);
-  $('#w-av').innerHTML=G(lead.g,lead.pal,34);$('#w-name').textContent=(lead.me?'You':lead.n)+' · '+lead.p;$('#w-eye').textContent=S.ended?'Winner of the Week':'In the lead';
+  $('#w-av').innerHTML=AV(lead,46);$('#w-av').style.background=lead.me?PFP:lead.bg;$('#w-name').textContent=(lead.me?'You':lead.n)+' · '+lead.p;$('#w-eye').textContent=S.ended?'Winner of the Week':'In the lead';
   $('#w-sub').textContent=lead.me?'You passed Jamie this round':lead.sub;$('#lb-chip').textContent=S.ended?'Round 3 over':'2 days left';
-  rows.innerHTML=others.map((p,i)=>`<div class="row${p.me?' me':''}" data-n="${p.n}"><span class="rk">0${i+2}</span><span class="av sm" style="background:${p.bg}">${G(p.g,p.pal,28)}</span><span class="n">${p.n}<small>${p.me?'this week':p.sub}</small></span><span class="p">${p.me?'<span class="up">▲</span>':''}<span class="num">${p.p}</span></span></div>`).join('');
+  rows.innerHTML=others.map((p,i)=>`<div class="row${p.me?' me':''}" data-n="${p.n}"><span class="rk">0${i+2}</span><span class="av sm" style="background:${p.bg}">${AV(p,38)}</span><span class="n">${p.n}<small>${p.me?'this week':p.sub}</small></span><span class="p">${p.me?'<span class="up">▲</span>':''}<span class="num">${p.p}</span></span></div>`).join('');
   glyphs($('#t-lb'));
   if(from!=null){ // animate: count up and slide in from previous position
     const prev=people(from);const prevIdx=prev.findIndex(p=>p.me),nowIdx=list.findIndex(p=>p.me);
@@ -521,12 +527,12 @@ $('#gen-go').onclick=()=>{const n=$$('#who span.on').length;if(!n){toast('Pick a
 // ---------- profile ----------
 function renderProf(){const done=13+S.hist.filter(h=>h.fresh).length;$('#p-done').textContent=done;$('#p-pts').textContent=S.you;$('#p-sub').textContent='@mychoi1881 · '+ordinal(people(S.you).findIndex(p=>p.me)+1)+' this week';
   $('#p-dates').textContent=3+S.hist.filter(h=>h.fresh&&h.date===0).length;
-  $('#hist').innerHTML=S.hist.map((h,i)=>`<div class="h${h.fresh&&!h.seen?' new':''}" data-i="${i}"><div class="ph" style="background:${h.img?`url(${h.img}) 45% 50%/cover`:h.bg}">${h.miss?`<span class="miss"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="20"/><circle cx="17" cy="20" r="1.6" fill="#fff"/><circle cx="31" cy="20" r="1.6" fill="#fff"/><path d="M16 33c4.5-5 11.5-5 16 0"/></svg><i>next time!</i></span>`:h.img?'':G(h.g,h.pal,44)}${h.miss?'':`<span class="cam"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0f100d" stroke-width="2.4"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/></svg></span>`}</div>
+  $('#hist').innerHTML=S.hist.map((h,i)=>`<div class="h${h.fresh&&!h.seen?' new':''}" data-i="${i}"><div class="ph" style="background:${h.img?`url(${h.img}) 45% 50%/cover`:h.bg}">${h.miss?`<span class="miss"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="20"/><circle cx="17" cy="20" r="1.6" fill="#fff"/><circle cx="31" cy="20" r="1.6" fill="#fff"/><path d="M16 33c4.5-5 11.5-5 16 0"/></svg><i>next time!</i></span>`:h.img?'':`<span class="done-ic"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><path d="M15 24.5l6 6 12-13"/></svg></span>`}${h.miss?'':`<span class="cam"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0f100d" stroke-width="2.4"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/></svg></span>`}</div>
     <div class="tx"><b>${h.t}</b><span class="sub">${h.sub}</span><div class="meta"><span class="tag ${h.tag[0]}">${h.tag[1]}</span><span class="p">${h.p}</span></div></div></div>`).join('');
   S.hist.forEach(h=>h.seen=true);glyphs($('#hist'));$$('#hist .h').forEach(el=>el.onclick=()=>openSheet(+el.dataset.i));}
 function ordinal(n){return n+(['th','st','nd','rd'][n]||'th')}
 let cur=null;
-function openSheet(i){cur=S.hist[i];const h=cur;$('#sh-photo').style.background=h.img?`url(${h.img}) center/cover`:h.bg;$('#sh-photo').style.height=h.img?'auto':'';$('#sh-photo').style.aspectRatio=h.img?'4/3':'';$('#sh-photo').innerHTML=(h.miss?`<span class="miss big"><svg width="84" height="84" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="20"/><circle cx="17" cy="20" r="1.6" fill="#fff"/><circle cx="31" cy="20" r="1.6" fill="#fff"/><path d="M16 33c4.5-5 11.5-5 16 0"/></svg><i>Better luck next time!</i></span>`:h.img?'':G(h.g,h.pal,90))+(h.miss?'':`<span class="chip" style="position:absolute;left:14px;bottom:14px">Proof</span>`)+`<span class="chip ink" style="position:absolute;right:14px;top:14px">${h.p} pts</span>`;
+function openSheet(i){cur=S.hist[i];const h=cur;$('#sh-photo').style.background=h.img?`url(${h.img}) center/cover`:h.bg;$('#sh-photo').style.height=h.img?'auto':'';$('#sh-photo').style.aspectRatio=h.img?'4/3':'';$('#sh-photo').innerHTML=(h.miss?`<span class="miss big"><svg width="84" height="84" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="20"/><circle cx="17" cy="20" r="1.6" fill="#fff"/><circle cx="31" cy="20" r="1.6" fill="#fff"/><path d="M16 33c4.5-5 11.5-5 16 0"/></svg><i>Better luck next time!</i></span>`:h.img?'':`<span class="done-ic"><svg width="84" height="84" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><path d="M15 24.5l6 6 12-13"/></svg></span>`)+(h.miss?'':`<span class="chip" style="position:absolute;left:14px;bottom:14px">Proof</span>`)+`<span class="chip ink" style="position:absolute;right:14px;top:14px">${h.p} pts</span>`;
   $('#sh-h').textContent=h.t;$('#sh-kv').innerHTML=[['Their name',h.name],['Number',h.num],['Finished in',h.fin],['Difficulty',h.diff]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
   glyphs($('#sh-photo'));paintSheet();$('#sheet').classList.add('on');}
 function paintSheet(){$$('#yn span').forEach((s,i)=>s.classList.toggle('on',cur.date===i));
@@ -545,6 +551,7 @@ const tellPage=(m)=>{try{parent!==window&&parent.postMessage({gfiProto:m},'*')}c
 $('#notif').onclick=()=>{go('s-task');showCard();tellPage('started');};
 function restart(){clearInterval(S&&S.timer);reset();$('#sheet').classList.remove('on');go('s-lock');const n=$('#notif');n.classList.remove('in');void n.offsetWidth;n.classList.add('in');tab('t-lb');tellPage('lock');}
 $('#restart').onclick=restart;
+window.__P={get S(){return S},go,tab,openSheet,showCard};/* used by the screen-capture scripts */
 glyphs();restart();
 })();
 </script>

@@ -33,8 +33,8 @@ addProject({
     { group: "The Solution", type: "solution", heading: "A dare game you play with your friends.",
       intro: "Go For It turns meeting new people into a weekly game. Three ideas carry the whole thing:",
       items: [
-        { title: "A surprise dare with a timer", body: "A card arrives when you least expect it. You have 15 minutes to go for it, or pass and lose points.", src: "assets/digital/gamify/screen-task-centered.png" },
-        { title: "A leaderboard with friends", body: "Every dare you finish earns points, and your group races to the top each week.", src: "assets/digital/gamify/screen-leaderboard.png" },
+        { title: "A surprise dare with a timer", body: "A card arrives when you least expect it. You have 15 minutes to go for it, or pass and lose points.", src: "assets/digital/gamify/screen-task-centered.png?v=202612210730" },
+        { title: "A leaderboard with friends", body: "Every dare you finish earns points, and your group races to the top each week.", src: "assets/digital/gamify/screen-leaderboard.png?v=202612210730" },
         { title: "The winner writes the dares", body: "Winner of the Week unlocks the Task Generator and writes everyone's next round.", src: "assets/digital/gamify/screen-generator.png" }
       ]},
     // Early sketch on the left, pitch board on the right (sideFirst)
@@ -63,7 +63,7 @@ addProject({
     { group: "Making It a Game", type: "image", heading: "Harder dares are worth more.", src: "assets/digital/gamify/difficulty-cards.jpg", ratio: "3200/1440", caption: "Easy 150, Medium 250, Hard 400, plus 50 for finishing in under 5 minutes. Passing costs part of the card, and running out of time earns nothing." },
     { group: "Making It a Game", type: "altnote", hand: "Other visuals I tried", note: "Flames instead of bars, to match the flirty, spicy feel of a dating app.", scale: [{ name: "Easy", color: "#ffc81f", pts: 150 }, { name: "Medium", color: "#ff3d8b", pts: 250 }, { name: "Hard", color: "#5a46f0", pts: 400 }] },
     { group: "Making It a Game", type: "duo", layout: "note", items: [
-      { heading: "Profile", src: "assets/digital/gamify/screen-proof.png?v=202611161905", video: "assets/digital/gamify/loop-profile-3.mp4", poster: "assets/digital/gamify/loop-profile-3-poster.jpg", caption: "Photo proof staged with friends :)", tag: "Profile sheet", body: "__**Keeps a history**__ of every card, and becomes a little portfolio of the people you met by taking a chance.", points: ["Photo proof with the time it was taken and points earned", "Their name and number, how fast you finished, and the difficulty", "Going on a date? Yes or no, plus a 1–10 rating"], color: "magenta" },
+      { heading: "Profile", src: "assets/digital/gamify/screen-proof.png?v=202611161905", video: "assets/digital/gamify/loop-profile-4.mp4", poster: "assets/digital/gamify/loop-profile-4-poster.jpg", caption: "Photo proof staged with friends :)", tag: "Profile sheet", body: "__**Keeps a history**__ of every card, and becomes a little portfolio of the people you met by taking a chance.", points: ["Photo proof with the time it was taken and points earned", "Their name and number, how fast you finished, and the difficulty", "Going on a date? Yes or no, plus a 1–10 rating"], color: "magenta" },
       { heading: "Task Generator", src: "assets/digital/gamify/screen-generator-locked.png?v=202611161905", video: "assets/digital/gamify/loop-gen.mp4?v=1", poster: "assets/digital/gamify/loop-gen-poster.jpg?v=1", tag: "Locked state", body: "__**The tab everyone wants.**__ It stays locked unless you're Winner of the Week.", points: ["Blurred form hints at what you're missing", "Progress bar shows how far behind first place you are", "Gives a reason to accept harder cards instead of passing"] }
     ]},
     { group: "Making It a Game", type: "image", heading: "User Flow", bleed: true, intro: "Accept, race the timer, snap proof, climb the leaderboard", introSmall: true,
@@ -77,7 +77,7 @@ addProject({
       ]},
     // 2026-11-30 (bob's pick B): separate "Lo-fi Wireframes" image dropped (its screens repeat in this top row); trimmed image runs wider, 2 rows of 3 on phones
     // 2026-11-30 (bob's pick B): separate "Lo-fi Wireframes" image dropped (its screens repeat in this top row); trimmed image runs wider, 2 rows of 3 on phones
-    { group: "From Low-Fidelity to High-Fidelity", type: "image", src: "assets/digital/gamify/lofi-to-hifi-wide-v5.jpg", ratio: "2876/1882", phoneSrc: "assets/digital/gamify/lofi-to-hifi-phone-v5.jpg", phoneRatio: "1340/3780", hang: true, caption: "Task alert → task card → countdown, and the three tabs" },
+    { group: "From Low-Fidelity to High-Fidelity", type: "image", src: "assets/digital/gamify/lofi-to-hifi-wide-v6.jpg", ratio: "2876/1882", phoneSrc: "assets/digital/gamify/lofi-to-hifi-phone-v6.jpg", phoneRatio: "1340/3780", hang: true, caption: "Task alert → task card → countdown, and the three tabs" },
     { group: "From Low-Fidelity to High-Fidelity", type: "system", heading: "Less swipe pile, more game night.",
       intro: "I wanted Go For It to feel like a game, not a dating app: loud, saturated colors like a card game or an arcade, instead of the soft romantic pinks people expect. Each color has one job (magenta means new, indigo means go, yellow means winning), so you always know what you're looking at.",
       colors: [
@@ -110,14 +110,14 @@ addProject({
           ],
           after: "A ++**leaderboard with friends**++ stuck: it's social, it resets every week so anyone can win, and the Winner of the Week writing the next dares makes first place worth fighting for." }
       ],
-      shot: "assets/digital/gamify/screen-leaderboard.png" },
+      shot: "assets/digital/gamify/screen-leaderboard.png?v=202612210730" },
     // Clickable prototype (proto/gamify.html). To use a Figma link instead, swap this for:
     // { type: "figma", heading: "Interactive Prototype", url: "https://www.figma.com/..." },
     // live: tag on the phone; tapNote: handwritten hint; shift: page background fades to light lilac here
     // Clickable prototype (proto/gamify.html). To use a Figma link instead, swap this for:
     // { type: "figma", heading: "Interactive Prototype", url: "https://www.figma.com/..." },
     // live: tag on the phone; tapNote: handwritten hint; shift: page background fades to light lilac here
-    { group: "Try It", type: "embed", heading: "Try the Prototype", src: "proto/gamify.html?v=202612090002", title: "Go For It clickable prototype",
+    { group: "Try It", type: "embed", heading: "Try the Prototype", src: "proto/gamify.html?v=202612210730", title: "Go For It clickable prototype",
       live: "Live · tap to play", tapNote: "start here! tap the notification", shift: true, titleBeside: true,
       aside: [
         { label: "01 · Alert", body: "Tap the notification to open your card." },
