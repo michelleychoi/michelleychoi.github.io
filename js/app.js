@@ -41,6 +41,8 @@
     const ratio = img.ratio || "16/10";
     if (!img.src) return ph("", ratio, label);
     // phoneSrc/phoneRatio: a rearranged image for narrow screens (e.g. Go For It Lo-fi to Hi-fi in 2 rows of 3)
+    // loop: muted looping video that plays like a gif (src = its poster still, shown until the video is added). Hexchange, 2026-12-24
+    if (img.loop) return `<div class="media" style="aspect-ratio:${esc(ratio)}"><video src="${esc(img.loop)}" poster="${esc(img.src)}"${img.wait ? " data-wait" : " autoplay data-scrollplay"} muted loop playsinline preload="auto" aria-label="${esc(img.alt || img.caption || label || "Video")}" style="width:100%;height:100%;object-fit:cover;display:block"></video></div>`;
     if (img.phoneSrc) return `<div class="media has-phone" style="aspect-ratio:${esc(ratio)};--pr:${esc(img.phoneRatio || ratio)}"><picture><source media="(max-width: 700px)" srcset="${esc(img.phoneSrc)}"><img src="${esc(img.src)}" alt="${esc(img.alt || img.caption || "")}" loading="lazy"
       data-ratio="${esc(ratio)}" data-label="${esc(label || "Image")}" onerror="window.__ph(this)"></picture></div>`;
     // tiles: { box: [w, h], items: [{ src, x, y, w, h }] } swatches laid out on the page background that rise in one by one (Statler materials, 2026-12-01)
@@ -261,6 +263,20 @@
     const io = new IntersectionObserver((es) => { if (JUMPING) return; es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("go"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -15% 0px", threshold: 0.35 });
     els.forEach((e) => io.observe(e));
     jumpHooks.push(() => els.forEach((e) => { if (!e.classList.contains("go")) { io.unobserve(e); io.observe(e); } }));
+  }
+  // notebox swipe (Hexchange 2026-12-26): the box slides in from the left only once the section above it has been
+  // scrolled past into view and the box itself comes on screen; its video (data-wait) starts playing as it lands
+  function nbxSwipe() {
+    document.querySelectorAll(".nbx-swipe").forEach((box) => {
+      const item = box.closest(".grp-item") || box; const prev = item.previousElementSibling;
+      const show = () => { box.classList.add("go"); const v = box.querySelector("video[data-wait]"); if (v) { v.currentTime = 0; setTimeout(() => v.play().catch(() => {}), 350); } };
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { show(); return; }
+      let prevSeen = !prev, inView = false;
+      const check = () => { if (prevSeen && inView && !box.classList.contains("go")) show(); };
+      if (prev) { const po = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { prevSeen = true; po.disconnect(); check(); } }), { threshold: 0.4 }); po.observe(prev); }
+      const io = new IntersectionObserver((es) => es.forEach((e) => { inView = e.isIntersecting; check(); }), { rootMargin: "0px 0px -12% 0px", threshold: 0.3 });
+      io.observe(box);
+    });
   }
   function videoAuto() {
     const vids = document.querySelectorAll("video[data-scrollplay]");
@@ -735,7 +751,7 @@
   }
   // solution preview: items [{ title, body, src }] = one phone screen + short text each (Go For It, mockup 2026-12-01)
   function solution(s) {
-    return `<div class="s-block sol">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="sol-row">${s.items.map((it, i) => `<div class="sol-it"><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy"></div><span class="mono sol-n">0${i + 1}</span><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
+    return `<div class="s-block sol"${s.id ? ` id="${esc(s.id)}"` : ""}>${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="sol-row">${s.items.map((it, i) => `<div class="sol-it"><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy"></div><span class="mono sol-n">0${i + 1}</span><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
   }
   // label: small uppercase eyebrow above a section's heading, so the heading itself can be a sentence (mockup 2026-12-01)
   function section(s) {
@@ -763,7 +779,7 @@
       case "gallery":
         return `<div class="s-block">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}
           <div class="gallery ${s.justify ? "just" : "c" + (s.columns === 3 ? 3 : s.columns === 1 ? 1 : 2)}">${s.images.map((im) =>
-            `<figure${s.justify ? ` style="flex:${(([a, b]) => (+a / (+b || 1)) || 1)(String(im.ratio || "1").split("/"))} 1 0"` : ""}>${media(im, im.caption)}${im.caption ? `<figcaption class="mono">${capSplit(im.caption, s.boldCap)}</figcaption>` : ""}</figure>`).join("")}</div></div>`;
+            `<figure${s.justify ? ` style="flex:${(([a, b]) => (+a / (+b || 1)) || 1)(String(im.ratio || "1").split("/"))} 1 0"` : ""}>${media(im, im.caption)}${im.caption ? `<figcaption class="mono">${im.capMd ? txt(im.caption) : capSplit(im.caption, s.boldCap)}</figcaption>` : ""}</figure>`).join("")}</div></div>`;
       case "stats":
         return `<div class="stats">${s.items.map((i) => `<div class="stat"><span class="mono muted">${esc(i.label)}</span><b>${esc(i.value)}</b></div>`).join("")}</div>`;
       case "rows":
@@ -868,13 +884,37 @@
       case "progress": return progress(s);
       case "research": return research(s);
       // swipenote: handwritten note + arrow pointing back up at the dare card; arrow sits faint, then draws in with the text (Go For It, 2026-12-01)
-      case "swipenote": return `<div class="s-block swn"><div class="swn-in"><svg class="swn-arrow" viewBox="0 0 150 130" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ghost" d="M74 4 C 84 70, 54 106, 10 106"/><path class="ghost" d="M27 92 L8 106 L27 120"/><path class="ink" pathLength="1" d="M74 4 C 84 70, 54 106, 10 106"/><path class="ink head" pathLength="1" d="M27 92 L8 106 L27 120"/></svg><div class="swn-text"><span class="swn-hand">${esc(s.hand)}</span>${s.body ? `<p>${txt(s.body)}</p>` : ""}</div></div></div>`;
+      // stackarrow: images stacked with a small hand-drawn arrow pointing down between them (Hexchange 2026-12-26)
+      case "stackarrow": return `<div class="s-block stk${s.row ? " stk-row" : ""}">${s.images.map((im) => `<figure style="${s.row ? `flex:${(([a, b]) => (+a / (+b || 1)) || 1)(String(im.ratio || "1").split("/"))} 1 0` : im.maxWidth ? `max-width:${esc(im.maxWidth)};margin-inline:auto` : ""}">${media(im, im.caption)}${im.caption ? `<figcaption class="mono">${esc(im.caption)}</figcaption>` : ""}</figure>`).join(s.row ? `<svg class="stk-arrow stk-arrow-r" viewBox="0 0 56 40" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20 H48"/><path d="M38 10 L50 20 L38 30"/></svg>` : `<svg class="stk-arrow" viewBox="0 0 40 56" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4 C 17 20, 23 34, 20 50"/><path d="M11 41 L20 51 L29 41"/></svg>`)}</div>`;
+      // notebox: soft rounded box (same as the brief) with a handwritten title, paragraphs left, image right (Hexchange 2026-12-24)
+      case "notebox": return `<div class="s-block nbx${s.swipe ? " nbx-swipe" : ""}"><div class="nbx-in"><div class="nbx-text"><span class="swn-hand">${esc(s.hand)}</span>${(s.paras || []).map((t) => `<p>${txt(t)}</p>`).join("")}</div>${s.image ? `<figure class="nbx-img">${media(s.image, s.image.caption)}${s.image.caption ? `<figcaption class="mono">${esc(s.image.caption)}</figcaption>` : ""}</figure>` : ""}</div></div>`;
+      // swipenote dir:"right": arrow on the left drawing down and pointing right, note to its right (Hexchange, 2026-12-24)
+      case "swipenote": if (s.dir === "right") return `<div class="s-block swn swn-r"><div class="swn-in"><svg class="swn-arrow" viewBox="0 40 150 90" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ghost" d="M64 44 C 58 88, 88 106, 140 106"/><path class="ghost" d="M123 92 L142 106 L123 120"/><path class="ink" pathLength="1" d="M64 44 C 58 88, 88 106, 140 106"/><path class="ink head" pathLength="1" d="M123 92 L142 106 L123 120"/></svg><div class="swn-text"><span class="swn-hand">${esc(s.hand)}</span>${s.body ? `<p>${txt(s.body)}</p>` : ""}</div></div></div>`;
+        return `<div class="s-block swn"><div class="swn-in"><svg class="swn-arrow" viewBox="0 0 150 130" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ghost" d="M74 4 C 84 70, 54 106, 10 106"/><path class="ghost" d="M27 92 L8 106 L27 120"/><path class="ink" pathLength="1" d="M74 4 C 84 70, 54 106, 10 106"/><path class="ink head" pathLength="1" d="M27 92 L8 106 L27 120"/></svg><div class="swn-text"><span class="swn-hand">${esc(s.hand)}</span>${s.body ? `<p>${txt(s.body)}</p>` : ""}</div></div></div>`;
       // altnote: hand-drawn arrow that draws in from the left edge to a handwritten note, then a row of alternate visuals
       // (Go For It flame difficulty scale under "Harder dares are worth more", bob 2026-12-09). Shares the .swn draw-in trigger.
       case "altnote": {
         const fl = '<svg viewBox="0 0 20 24"><path d="M10 1c1 4 6 6.5 6 13a6 6 0 0 1-12 0c0-3 1.5-5 3-6 0 2 1 3.5 2.5 3.5C9.5 8 8.5 5 10 1z"/></svg>';
         const tiles = (s.scale || []).map((t, i) => `<div class="alt-tile" style="--c:${esc(t.color)};--i:${i}"><span class="alt-fl">${[0, 1, 2].map((k) => `<i class="${k <= i ? "on" : ""}">${fl}</i>`).join("")}</span><b>${esc(t.name)}</b><small class="mono">+${esc(String(t.pts))}</small></div>`).join("");
         return `<div class="s-block swn alt"><div class="alt-head"><svg class="alt-arrow" viewBox="0 0 170 70" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ghost" d="M4 4 C 8 44, 40 56, 160 54"/><path class="ghost" d="M144 43 L162 54 L144 66"/><path class="ink" pathLength="1" d="M4 4 C 8 44, 40 56, 160 54"/><path class="ink head" pathLength="1" d="M144 43 L162 54 L144 66"/></svg><div class="swn-text"><span class="swn-hand">${esc(s.hand)}</span>${s.body ? `<p>${txt(s.body)}</p>` : ""}</div></div><div class="alt-tiles">${tiles}</div>${s.note ? `<p class="alt-note">${txt(s.note)}</p>` : ""}</div>`;
+      }
+      // link card: photo + short intro + button to another project page (Hexchange app -> object page, 2026-12-21)
+      case "link": return `<div class="s-block lk">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}<div class="lk-card">${s.src ? `<figure class="lk-img">${media({ src: s.src, ratio: s.ratio || "4/3", alt: s.alt || s.heading }, s.heading)}</figure>` : ""}<div class="lk-txt">${s.kicker ? `<span class="mono lk-k">${esc(s.kicker)}</span>` : ""}${s.body ? `<p>${txt(s.body)}</p>` : ""}${s.points ? `<ul>${s.points.map((t) => `<li>${txt(t)}</li>`).join("")}</ul>` : ""}<a class="lk-btn" href="#${esc(s.to)}">${esc(s.button || "Read more")} <span aria-hidden="true">→</span></a></div></div></div>`;
+      // decisions: "on the object" -> "in the app" pairs, one card each (Hexchange app, 2026-12-21)
+      case "decisions": return `<div class="s-block dc">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="dc-list">${s.items.map((it, i) => `<div class="dc-it"><span class="mono dc-n">0${i + 1}</span><h3>${esc(it.title)}</h3><div class="dc-pair"><div class="dc-a"><span class="mono dc-k">${esc(s.leftLabel || "On the object")}</span><p>${txt(it.object)}</p></div><span class="dc-arrow" aria-hidden="true">→</span><div class="dc-b"><span class="mono dc-k">${esc(s.rightLabel || "In the app")}</span><p>${txt(it.app)}</p></div></div></div>`).join("")}</div></div>`;
+      // youtube: embedded video (privacy-enhanced). url = any YouTube watch/share link; no url = placeholder box + optional channel link (Hexchange, 2026-12-21)
+      case "youtube": {
+        const m = String(s.url || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+        // facade: thumbnail (s.poster, else YouTube's) + play button; click swaps in the player, autoplaying in place (Hexchange 2026-12-24)
+        if (m && !s.inline) {
+          const poster = s.poster || `https://i.ytimg.com/vi/${m[1]}/maxresdefault.jpg`;
+          const fac = `<button type="button" class="media yt-fac" style="aspect-ratio:16/9" data-yt="${m[1]}" aria-label="Play ${esc(s.title || "video")}"><img src="${esc(poster)}" alt="" loading="lazy" decoding="async"><svg class="yt-play" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></button>`;
+          const link = s.url || s.channel;
+          return `<div class="s-block">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}${fac}${link ? `<p class="mono" style="margin-top:12px"><a href="${esc(link)}" target="_blank" rel="noopener">${esc(s.linkLabel || "Watch on YouTube")} ↗</a></p>` : ""}</div>`;
+        }
+        const body = m ? `<div class="media yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="${esc(s.title || s.heading || "Video")}" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" style="width:100%;height:100%;border:0;border-radius:12px"></iframe></div>` : ph("paste the YouTube link into this project file", "16/9", s.title || "YouTube video");
+        const link = s.url || s.channel;
+        return `<div class="s-block">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}${body}${link ? `<p class="mono" style="margin-top:12px"><a href="${esc(link)}" target="_blank" rel="noopener">${esc(s.linkLabel || "Watch on YouTube")} ↗</a></p>` : ""}</div>`;
       }
       case "testing": return testing(s);
       case "solution": return solution(s);
@@ -936,8 +976,9 @@
   function project(p) {
     if (p.items) return collPage(p);
     const par = p.parent && PROJECTS[p.parent] ? PROJECTS[p.parent] : null; // inside a collection: back goes to it, next stays in it
-    const list = (par ? par.items : S.tabs[p.tab].projects).filter((s) => PROJECTS[s] && (!PROJECTS[s].locked || s === p.slug));
-    const next = PROJECTS[list[(list.indexOf(p.slug) + 1) % list.length]];
+    // parent that isn't a collection (Hexchange object page -> Hexchange app, 2026-12-21): back and next both go to the parent
+    const list = (par && par.items ? par.items : S.tabs[p.tab].projects).filter((s) => PROJECTS[s] && (!PROJECTS[s].locked || s === p.slug));
+    const next = par && !par.items ? par : PROJECTS[list[(list.indexOf(p.slug) + 1) % list.length]];
     const spec = [["Role", p.role], ["Tools", p.tools], p.timeline ? ["Timeline", p.timeline] : ["Year", p.year]] // timeline replaces year when set (Statler, 2026-11-30)
       .map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${txt(v)}</dd></div>`).join("");
     // heroSplit: cover on the left, kicker + title + context + role/tools/timeline on the right, all at the top (Statler, bob 2026-12-01)
@@ -1235,6 +1276,7 @@
     drawAuto();
     videoAuto();
     swipeNote();
+    nbxSwipe();
     if (window.Glyphs) {
       document.querySelectorAll("canvas[data-seal]").forEach((c) => Glyphs.seal(c, c.dataset.seal, c.dataset.colors === "soft" ? "soft" : c.dataset.colors ? c.dataset.colors.split(",").map(Number) : null));
       const cfg = {
@@ -1299,3 +1341,11 @@
     setTimeout(() => document.documentElement.classList.remove("intro"), 1400);
   }
 })();
+
+// YouTube facade: swap the thumbnail for the real player and start it, without leaving the page
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest(".yt-fac"); if (!b) return;
+  const f = document.createElement("div"); f.className = "media yt"; f.style.aspectRatio = "16/9";
+  f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1" title="${b.getAttribute("aria-label") || "Video"}" allow="autoplay; accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0;border-radius:12px"></iframe>`;
+  b.replaceWith(f);
+});
