@@ -125,7 +125,7 @@
     const sp = [...document.querySelectorAll(".cover2 .nm > span, .op-name .nm > span")].pop(); if (!sp) return;
     const wrap = document.createElement("div"); wrap.className = "gi-wrap"; wrap.setAttribute("aria-hidden", "true");
     const slide = document.createElement("div"); slide.className = "gi-slide";
-    cv.dataset.thick = cv.dataset.small ? "4" : "2"; // bolder lines at this small size (bob 2026-12-08)
+    cv.dataset.thick = cv.dataset.small ? "1" : "2"; // small one-page girl: thin lines so her face stays open (4 clogged it, bob 2026-12-27); bolder lines at this small size (bob 2026-12-08)
     slide.appendChild(cv); wrap.appendChild(slide); sp.appendChild(wrap); sp.classList.add("has-girl");
     const place = () => {
       if (!wrap.isConnected) { removeEventListener("resize", place); return; }
@@ -1162,7 +1162,7 @@
         pillLast = { x, w };
         clearTimeout(nav._pt); nav._pt = setTimeout(() => { pill.style.transition = ""; }, 120);
       };
-      if (document.fonts) document.fonts.ready.then(() => place(true));
+      if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => place(true)); // only while fonts load: otherwise this cut the glide short when changing pages
     });
   }
 
