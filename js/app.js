@@ -470,7 +470,7 @@
   function onePage() {
     const parts = S.name.trim().split(" "), last = parts.length > 1 ? parts.pop() : "";
     const pic = {
-      "gamify-the-mundane": ["gfi", ["l", "m", "r"].map((c, k) => `<div class="op-ph ${c}"><img src="assets/home/gfi-${k + 1}.jpg" alt=""></div>`).join("")],
+      "gamify-the-mundane": ["gfi", ["l", "m", "r"].map((c, k) => `<div class="op-ph ${c}">${c === "m" ? `<div class="op-deck"><img src="assets/home/gfi-2-base.jpg" alt="">${[3, 2, 1].map((n) => `<div class="op-dare" data-n="${n}"><img src="assets/home/gfi-dare-${n}.webp" alt=""><img class="go" src="assets/home/gfi-go.webp" alt=""></div>`).join("")}</div>` : `<img src="assets/home/gfi-${k + 1}.jpg" alt="">`}</div>`).join("")],
       "hexchange": ["hex", `<div class="op-ph"><div class="op-scr"><div class="op-strip">${["hexchange-home", "hexchange", "hexchange-reflect", "hexchange-home"].map((f) => `<img src="assets/home/${f}.jpg" alt="">`).join("")}</div></div></div>`]
     };
     const card = (p) => { const [cls, inner] = pic[p.slug] || ["photo", `<img src="${esc(p.cover?.src || "")}" alt="">`];
@@ -514,6 +514,29 @@
       card.addEventListener("focus", () => { if (card.matches(":focus-visible")) play(); }); card.addEventListener("blur", rest);
     } else if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((es) => { if (!es[0].isIntersecting) return; io.disconnect(); play(); setTimeout(() => { if (card.isConnected) rest(); }, HEX_STEP * 3); }, { threshold: 0.6 });
+      io.observe(card);
+    }
+  }
+
+  // Go For It cover: hovering swipes the top dare to the right with a GO! stamp, next dare underneath, looping through three.
+  // Leaving puts the first dare back. Without a mouse it swipes through once after the phones have risen. (bob 2026-12-27)
+  const DARE_STEP = 1900;
+  function dareCover() {
+    const card = document.querySelector(".op-gfi"), deck = card && card.querySelector(".op-deck"); if (!deck) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const dares = [1, 2, 3].map((n) => deck.querySelector(`[data-n="${n}"]`)); let k = 0, on = false, t = null;
+    const top = (n) => { k = n; dares.forEach((d, j) => { d.classList.remove("fly"); d.classList.toggle("top", j === n); d.classList.toggle("under", j === (n + 1) % 3); }); };
+    const swipe = () => { if (!card.isConnected) return; dares[k].classList.add("fly");
+      t = setTimeout(() => { top((k + 1) % 3); t = null; if (on) t = setTimeout(swipe, DARE_STEP - 900); else if (k) back(); }, 900); };
+    const back = () => { dares[0].classList.add("in"); top(0); setTimeout(() => dares[0].classList.remove("in"), 400); };
+    const play = () => { if (on) return; on = true; if (!dares[k].classList.contains("fly")) { clearTimeout(t); t = setTimeout(swipe, 650); } };
+    const rest = () => { on = false; if (!dares[k].classList.contains("fly")) { clearTimeout(t); t = null; if (k) back(); } };
+    top(0);
+    if (matchMedia("(hover: hover)").matches) {
+      card.addEventListener("mouseenter", play); card.addEventListener("mouseleave", rest);
+      card.addEventListener("focus", () => { if (card.matches(":focus-visible")) play(); }); card.addEventListener("blur", rest);
+    } else if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => { if (!es[0].isIntersecting) return; io.disconnect(); setTimeout(() => { play(); setTimeout(rest, DARE_STEP * 2 + 900); }, 1500); }, { threshold: 0.6 });
       io.observe(card);
     }
   }
@@ -1238,6 +1261,7 @@
     navPills();
     phases();
     hexCover();
+    dareCover();
     liveCovers();
     coverShift();
     fitIntro();
