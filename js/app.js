@@ -499,13 +499,13 @@
   }
   // Hexchange cover: hovering walks through the app (home > Speak > Reflect, looping); at rest it sits on Speak.
   // Where there is no mouse it plays through once when the cover scrolls into view. (bob 2026-12-27)
-  const HEX_STEP = 1700;
+  const HEX_STEP = 2800; // bob wanted it slower (was 1700)
   function hexCover() {
     const card = document.querySelector(".op-hex"), strip = card && card.querySelector(".op-strip"); if (!strip) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let k = 1, t = null, snap = null; // k = screen shown: 0 home, 1 speak, 2 reflect, 3 home again (jumps back to 0 unseen)
     const show = (n, still) => { k = n; strip.style.transition = still ? "none" : ""; strip.style.transform = `translateX(${-25 * n}%)`; if (still) void strip.offsetWidth; };
-    const next = () => { if (!card.isConnected) return stop(); show(k + 1); if (k === 3) snap = setTimeout(() => show(0, true), 750); };
+    const next = () => { if (!card.isConnected) return stop(); show(k + 1); if (k === 3) snap = setTimeout(() => show(0, true), 1300); };
     const stop = () => { clearInterval(t); clearTimeout(snap); t = null; };
     const rest = () => { stop(); if (k === 3) show(0, true); if (k !== 1) show(1); };
     const play = () => { if (t) return; show(0); t = setInterval(next, HEX_STEP); };
