@@ -474,7 +474,7 @@
       "hexchange": ["hex", `<div class="op-ph"><img src="assets/home/hexchange.jpg" alt=""></div>`]
     };
     const card = (p) => { const [cls, inner] = pic[p.slug] || ["photo", `<img src="${esc(p.cover?.src || "")}" alt="">`];
-      return `<a class="op-card op-${cls}" href="#${p.slug}"><div class="op-pic">${inner}</div><div class="op-ov"><b>${esc(p.label || p.title)}</b><span>${esc(p.tags || p.kicker).replace(/\n/g, " · ")}</span></div></a>`; };
+      return `<a class="op-card op-${cls}" href="#${p.slug}"><div class="op-pic">${inner}</div><div class="op-ov"><b>${esc(p.label || p.title)}</b><span>${esc(p.tags || p.kicker).replace(/\n/g, " · ").replace(/^[^·]+(?= ·)/, "<strong>$&</strong>")}</span></div></a>`; }; // first part (what it is) in bold, tools after it lighter
     return `<div class="op-page">${header("digital")}<main class="view op-main">
       <section class="op-top" aria-label="Intro">
         <h1 class="op-name"><span class="hi">Hi, I'm</span><span class="nm">${parts.map((w) => `<span>${esc(w)}</span>`).join("")}${last ? `<span>${esc(last)}</span>` : ""}</span></h1>

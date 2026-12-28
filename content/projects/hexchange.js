@@ -9,7 +9,7 @@ addProject({
   year: "2026",
   timeline: "Fall 2026",
   coverFirst: true,
-  tags: "App concept · Physical product",
+  tags: "App concept + 3D product · Figma",
   role: "Designer",
   tools: "Figma, Arduino",
   blurb: "An app that helps two people start, and finish, a hard conversation.",
