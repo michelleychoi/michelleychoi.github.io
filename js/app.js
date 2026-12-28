@@ -522,17 +522,17 @@
   }
 
   // Go For It cover: on hover the X on the top dare is tapped, the card slides off to the left (left = pass, like in the app)
-  // and the next dare comes up. Loops through three; leaving puts the first dare back. Without a mouse it plays two passes once in view. (bob 2026-12-27)
+  // and the next dare comes up. Taps alternate no, yes, no, yes: a yes (.yes) taps the check and slides right, and the timer never opens. Loops through three; leaving puts the first dare back. Without a mouse it plays two passes once in view. (bob 2026-12-27)
   const DARE_READ = 1500, DARE_TAP = 650, DARE_FLY = 1300; // ms: read the card, X pressed, card leaving
   function dareCover() {
     const card = document.querySelector(".op-gfi"), deck = card && card.querySelector(".op-deck"); if (!deck) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const dares = [1, 2, 3].map((n) => deck.querySelector(`[data-n="${n}"]`)); let k = 0, on = false, t = null, flying = false;
+    const dares = [1, 2, 3].map((n) => deck.querySelector(`[data-n="${n}"]`)); let k = 0, on = false, t = null, flying = false, yes = false;
     const top = (n) => { k = n; flying = false; dares.forEach((d, j) => { d.classList.remove("fly", "tap"); d.classList.toggle("top", j === n); d.classList.toggle("under", j === (n + 1) % 3); }); };
-    const tap = () => { if (!card.isConnected) return; dares[k].classList.add("tap"); t = setTimeout(fly, DARE_TAP); };
+    const tap = () => { if (!card.isConnected) return; dares.forEach((d) => d.classList.remove("yes")); dares[k].classList.toggle("yes", yes); yes = !yes; dares[k].classList.add("tap"); t = setTimeout(fly, DARE_TAP); };
     const fly = () => { flying = true; dares[k].classList.add("fly"); t = setTimeout(() => { top((k + 1) % 3); if (on) t = setTimeout(tap, DARE_READ); else if (k) back(); }, DARE_FLY); };
     const back = () => { dares[0].classList.add("in"); top(0); setTimeout(() => dares[0].classList.remove("in"), 400); };
-    const play = () => { if (on) return; on = true; if (!flying) { clearTimeout(t); t = setTimeout(tap, 900); } };
+    const play = () => { if (on) return; on = true; if (!flying) { yes = false; clearTimeout(t); t = setTimeout(tap, 900); } };
     const rest = () => { on = false; if (!flying) { clearTimeout(t); dares[k].classList.remove("tap"); if (k) back(); } };
     top(0);
     if (matchMedia("(hover: hover)").matches) {
