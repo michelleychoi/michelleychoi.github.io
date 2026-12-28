@@ -51,12 +51,12 @@ addProject({
     { group: "The App", type: "solution", id: "try-proto", heading: "Start, rotate, reflect.",
       intro: "Three screens carry the whole conversation, each one mirroring a moment on the hexagon.",
       items: [
-        { title: "Ask to talk", body: "The same signal as one rotation. Hexchange starts pulsing at home, and Elliot gets a gentle note, so he can answer when he's ready.", src: "assets/digital/hexchange/screen-home.png" },
-        { title: "Rotate together", body: "Each rotation moves both phones to the next side. The ring fills in like the lights, so the phone can stay face down.", src: "assets/digital/hexchange/screen-live.png" },
-        { title: "Reflect, then save it", body: "The last side is reflection. Both people confirm one shared agreement, and each writes a private note.", src: "assets/digital/hexchange/screen-close.png" }
+        { title: "Ask to talk", body: "The same signal as one rotation. Hexchange starts pulsing at home, and Elliot gets a gentle note, so he can answer when he's ready.", src: "assets/home/hexchange-home.jpg" },
+        { title: "Rotate together", body: "Each rotation moves both phones to the next side. The ring fills in like the lights, so the phone can stay face down.", src: "assets/home/hexchange.jpg?v=2" },
+        { title: "Reflect, then save it", body: "The last side is reflection. Both people confirm one shared agreement, and each writes a private note.", src: "assets/home/hexchange-reflect.jpg" }
       ]},
 
-    { group: "Designing the Look", type: "image", heading: "Three directions.", src: "assets/digital/hexchange/directions.jpg", ratio: "1352/928", maxWidth: "820px",
+    { group: "Designing the Look", type: "image", heading: "Three directions.", src: "assets/digital/hexchange/directions-v2.jpg", ratio: "1352/928", maxWidth: "820px",
       intro: "I mocked up three visual directions on the same screen. **Paper & Cobalt** won because it matches the Hexchange brand, so the app and the object feel like one product. These early versions still had a written prompt, which I later removed.",
       caption: "Paper & Cobalt, Afterglow (dark, glowing), and Clay & Shade (soft, raised forms)" },
     { group: "Designing the Look", type: "image", heading: "Getting the ring right.", src: "assets/digital/hexchange/ring-iterations.jpg", ratio: "1760/580",
