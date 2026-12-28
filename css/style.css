@@ -1885,11 +1885,14 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 /* ---------- one-page home (ONE_PAGE in app.js, bob 2026-12-27): small cover, then big / big / small project covers ---------- */
 .op-page { position: relative; min-height: 100vh; min-height: 100svh; }
 .op-page > .cdots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-.op-page > .ph-bar.is-page { background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border: 0 !important; box-shadow: none !important; pointer-events: none; }
-.op-page > .ph-bar .brand { visibility: hidden; } /* the big name is right there */
-.op-page > .ph-bar nav { pointer-events: auto; }
+/* the menu shows on every screen; on the first one the brand hides (the big name is right there) */
+.one-page .phases .ph-bar { opacity: 1; transform: none; pointer-events: none; }
+.one-page .phases .ph-bar nav, .one-page .phases .ph-bar .brand { pointer-events: auto; }
+.one-page .phases .ph-bar .brand { transition: opacity .4s ease; }
+.one-page .phases[data-phase="0"] .ph-bar { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.one-page .phases[data-phase="0"] .ph-bar .brand { opacity: 0; pointer-events: none; }
 .op-main { position: relative; z-index: 1; width: min(1096px, 100% - 40px); margin: 0 auto; padding-bottom: 72px; }
-.op-top { margin-top: -30px; padding-bottom: 60px; }
+.op-top { padding: 56px 0 60px; }
 .op-name { margin: 0; font-weight: 400; font-size: 1rem; line-height: 1; letter-spacing: 0; }
 .op-name .hi { display: block; font: 600 34px/1 "Caveat", "Bradley Hand", cursive; color: var(--ink); transform: rotate(-3deg); transform-origin: left bottom; margin: 0 0 5px 3px; }
 .op-name .nm { display: block; font-family: Inter, var(--display), sans-serif; font-weight: 600; font-size: 66px; line-height: .9; letter-spacing: -.012em; color: var(--name); margin-left: -4px; }
@@ -1926,7 +1929,7 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .op-card:hover .op-ov > *, .op-card:focus-visible .op-ov > * { translate: 0 0; }
 @media (hover: none) { .op-ov { opacity: 1; } .op-ov > * { translate: 0 0 !important; } }
 @media (max-width: 760px) {
-  .op-top { margin-top: 12px; padding-bottom: 38px; }
+  .op-top { padding: 82px 0 38px; }
   .op-name .hi { font-size: 30px; } .op-name .nm { font-size: 58px; margin-left: -3px; } .op-tag { margin-top: 16px; }
   .op-facts { font-size: .78rem; }
   .op-grid { grid-template-columns: minmax(0,1fr); gap: 16px; } .op-main { padding-bottom: 48px; }
@@ -1935,7 +1938,7 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
   .op-ov b { font-size: 19px; } .op-ov span { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .op-name .gi-slide { animation: none; } .op-pic, .op-ov, .op-ov > * { transition: none; } }
-.phases.solo .ph-head > span.mono { display: none; } /* "02 / 02" counter belongs to the old swipe home */
+.one-page .ph-physical .ph-head > span.mono { display: none; } /* "02 / 02" counter belongs to the old swipe home */
 /* menu: a bit smaller, current tab in a soft tint of the name indigo (bob 2026-12-27). Solid mix, so the dark label under the pill doesn't show through. */
 .one-page .ph-bar nav { padding: 4px !important; }
 .one-page .ph-bar nav a { font-size: .79rem !important; padding: 5px 12px !important; }

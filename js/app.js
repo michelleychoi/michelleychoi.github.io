@@ -5,7 +5,7 @@
   window.addProject = (p) => { PROJECTS[p.slug] = p; };
 
   const S = window.SITE;
-  // One-page home (bob 2026-12-27): small cover on top, the three project covers right under it, normal scrolling.
+  // One-page home (bob 2026-12-27): small cover on top, the three project covers right under it; past the end it swipes on to Art & Making, then About.
   // The original swipe-through home (full cover > Design > Art & Making > About) is kept below, untouched:
   // set ONE_PAGE to false to bring it back, or open the site with ?layout=old to look at it.
   const ONE_PAGE = !/[?&]layout=old\b/.test(location.search);
@@ -96,8 +96,8 @@
     };
     home.addEventListener("pointermove", (e) => { cx = e.clientX; cy = e.clientY; track(e.target); });
     // on a scrolling page the dots keep following the mouse while the page moves under it
-    const onScroll = () => { if (!cv.isConnected) removeEventListener("scroll", onScroll); else if (cx !== null) track(document.elementFromPoint(cx, cy)); };
-    if (avoid) addEventListener("scroll", onScroll, { passive: true });
+    const onScroll = () => { if (!cv.isConnected) removeEventListener("scroll", onScroll, true); else if (cx !== null) track(document.elementFromPoint(cx, cy)); };
+    if (avoid) addEventListener("scroll", onScroll, { passive: true, capture: true }); // capture: the screen scrolls, not the window
     home.addEventListener("pointerleave", () => { cx = cy = lx = ly = null; mx = my = -999; });
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const loop = (now) => {
@@ -475,23 +475,27 @@
     };
     const card = (p) => { const [cls, inner] = pic[p.slug] || ["photo", `<img src="${esc(p.cover?.src || "")}" alt="">`];
       return `<a class="op-card op-${cls}" href="#${p.slug}"><div class="op-pic">${inner}</div><div class="op-ov"><b>${esc(p.label || p.title)}</b><span>${esc(p.tags || p.kicker).replace(/\n/g, " · ").replace(/^[^·]+(?= ·)/, "<strong>$&</strong>")}</span></div></a>`; }; // first part (what it is) in bold, tools after it lighter
-    return `<div class="op-page">${header("digital")}<main class="view op-main">
+    // Art & Making and About are the same screens as the old swipe home; scrolling past the last project swipes on to them
+    // (phases() lets a tall screen scroll to its end first). A <template> is inert, so the old covers don't download.
+    const t = document.createElement("template"); t.innerHTML = home();
+    const old = (c) => t.content.querySelector(c).outerHTML;
+    const tabs = [["digital", S.tabs.digital.label], ["physical", S.tabs.physical.label], ["about", "About"]];
+    return `<main class="view phases">
+      <section class="phase ph-one" aria-label="${esc(S.tabs.digital.label)}"><div class="op-page"><div class="op-main">
       <section class="op-top" aria-label="Intro">
         <h1 class="op-name"><span class="hi">Hi, I'm</span><span class="nm">${parts.map((w) => `<span>${esc(w)}</span>`).join("")}${last ? `<span>${esc(last)}</span>` : ""}</span></h1>
         <p class="op-tag">${txt(S.tagline)}</p><p class="op-facts"><i></i>${esc(S.school)}</p>
         ${COVER_GIRL ? `<canvas class="peek-girl" data-small="1" data-src="assets/girl-draw.png?v=202611231210d" aria-hidden="true"></canvas>` : ""}
       </section>
       <section class="op-grid" aria-label="${esc(S.tabs.digital.label)}">${S.tabs.digital.projects.map((s) => PROJECTS[s]).filter((p) => p && !p.locked).map(card).join("")}</section>
-    </main></div>`;
+    </div></div></section>
+      ${old(".ph-physical")}
+      ${old(".ph-about")}
+      <div class="ph-bar"><a class="brand" href="#" data-go="0">${esc(S.name)}</a>
+        <nav class="mono" aria-label="Sections">${tabs.map(([k, l], n) => `<a href="#${k}" data-go="${n}"${n === homePhase ? ' class="on"' : ""}>${esc(l)}</a>`).join("")}</nav></div>
+      <nav class="ph-dots" aria-label="Screens">${tabs.map(([k, l], n) => `<a href="#${k}" data-go="${n}" aria-label="${esc(l)}"><i></i><span class="mono">${esc(l)}</span></a>`).join("")}</nav>
+    </main>`;
   }
-  // Art & Making and About as their own pages: the same screens as the old swipe home, one at a time, under the normal menu
-  function soloPage(id) {
-    const d = document.createElement("div"); d.innerHTML = home();
-    const sec = d.querySelector(".ph-" + id), n = id === "about" ? 3 : 2;
-    return `<main class="view phases solo" data-solo="${n}">${sec.outerHTML}
-      <div class="ph-bar"><a class="brand" href="#">${esc(S.name)}</a><nav class="mono" aria-label="Sections">${[["digital", S.tabs.digital.label], ["physical", S.tabs.physical.label], ["about", "About"]].map(([k, l]) => `<a href="#${k}"${k === id ? ' class="on" aria-current="page"' : ""}>${esc(l)}</a>`).join("")}</nav></div></main>`;
-  }
-
   let phasesOff = null;
   const COVER_GIRL = true; // bob's line-drawn girl: hidden 2026-12-04, back 2026-12-08 small + mirrored beside the "i" in Choi (girlByI); false hides her
   const CURSOR_DOTS = true; // desktop cover: dots appear under the mouse instead of the dot columns (bob 2026-12-08)
@@ -510,7 +514,7 @@
       // "play" starts the entrance animations (Design text slides in, Go For It cover builds); a swipe adds it
       // part-way through the slide, otherwise it's added as the screen arrives
       const cur = els[n]; if (!cur.classList.contains("play")) requestAnimationFrame(() => requestAnimationFrame(() => { if (i === n) cur.classList.add("play"); }));
-      root.dataset.phase = root.dataset.solo || n;
+      root.dataset.phase = n;
       root.querySelectorAll("[data-go]").forEach((a) => a.classList.toggle("on", +a.dataset.go === n));
     };
     // project screens: shrink the cards until the screen fits without scrolling (desktop only)
@@ -524,11 +528,11 @@
     };
     const onResize = () => fit();
     addEventListener("resize", onResize);
-    const HASH = ["", "digital", "physical", "about"];
+    const HASH = ONE_PAGE ? ["", "physical", "about"] : ["", "digital", "physical", "about"];
     const land = (n) => {
       set(n);
       history.replaceState(null, "", HASH[n] ? "#" + HASH[n] : location.pathname + location.search);
-      document.title = (n ? ["", S.tabs.digital.label, S.tabs.physical.label, "About"][n] + " · " : "") + S.name;
+      document.title = (n ? ({ digital: S.tabs.digital.label, physical: S.tabs.physical.label, about: "About" })[HASH[n]] + " · " : "") + S.name;
     };
     const afterMove = () => { busy = false; const d = pending; pending = 0; if (d && edge(d)) go(i + d); };
     // can the current screen still scroll in this direction? then let it scroll first
@@ -582,7 +586,7 @@
     const begin = (dir) => {
       const n = i + dir; if (busy || drag || n < 0 || n > last) return false;
       const a = els[i], b = els[n];
-      b.scrollTop = 0; fit(n);
+      b.scrollTop = ONE_PAGE && dir < 0 ? b.scrollHeight : 0; fit(n); // swiping back up lands at the end of the projects, where you left them
       b.classList.add("is-peek"); // the incoming screen shows fully formed while it slides
       [a, b].forEach((e) => { e.style.transition = "none"; e.style.visibility = "visible"; e.style.willChange = "transform, opacity"; });
       if (!FADE) (dir > 0 ? b : a).style.boxShadow = SH;
@@ -606,9 +610,9 @@
       afterMove();
     };
     // jump straight to a screen (nav, dots, keys, mouse wheel clicks): neighbours slide on the same loop
-    const go = (n) => {
+    const go = (n, top) => {
       if (busy || n < 0 || n > last || n === i) return;
-      if (Math.abs(n - i) === 1) { if (begin(n - i)) settleTo(true, FULL); return; }
+      if (Math.abs(n - i) === 1) { if (begin(n - i)) { if (top) els[n].scrollTop = 0; settleTo(true, FULL); } return; }
       busy = true; els[n].scrollTop = 0; fit(n); land(n);
       setTimeout(afterMove, DUR);
     };
@@ -709,8 +713,8 @@
     };
     const onClick = (e) => {
       const a = e.target.closest("[data-go]"); if (!a || !root.contains(a)) return;
-      e.preventDefault(); const n = +a.dataset.go; if (n === i) return;
-      if (drag) return; busy = false; pending = 0; go(n);
+      e.preventDefault(); const n = +a.dataset.go; if (n === i) { if (ONE_PAGE) els[i].scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); return; }
+      if (drag) return; busy = false; pending = 0; go(n, true);
     };
     addEventListener("wheel", onWheel, { passive: false });
     addEventListener("touchstart", onStart, { passive: true });
@@ -1188,10 +1192,8 @@
   function render() {
     const h = decodeURIComponent(location.hash.slice(1));
     let html;
-    const PH = { digital: 1, physical: 2, about: 3 };
-    const solo = ONE_PAGE && (h === "physical" || h === "about");
-    if (solo) { homePhase = 0; html = soloPage(h); }
-    else if (ONE_PAGE && !PROJECTS[h]) html = onePage();
+    const PH = ONE_PAGE ? { digital: 0, physical: 1, about: 2 } : { digital: 1, physical: 2, about: 3 };
+    if (ONE_PAGE && !PROJECTS[h]) { homePhase = PH[h] || 0; html = onePage(); }
     else if (h in PH) { homePhase = PH[h]; html = home(); }
     else if (PROJECTS[h] && PROJECTS[h].locked) { location.replace("#" + PROJECTS[h].tab); return; }
     else if (PROJECTS[h]) html = project(PROJECTS[h]);
@@ -1199,7 +1201,7 @@
     app.innerHTML = html;
     app.dataset.page = PROJECTS[h] ? h : ""; // lets CSS style one project page (Statler rounded images, 2026-12-01)
     document.title = (PROJECTS[h]?.title ? PROJECTS[h].title + " · " : "") + S.name;
-    if (solo) document.title = (h === "about" ? "About" : S.tabs.physical.label) + " · " + S.name;
+    if (ONE_PAGE && PH[h]) document.title = (h === "about" ? "About" : S.tabs.physical.label) + " · " + S.name;
     window.scrollTo(0, 0);
     wire();
     navPills();
@@ -1350,7 +1352,7 @@
       if (CURSOR_DOTS && fine && home0) { home0.classList.add("cdots-on"); cursorDots(home0); }
       else if (st && Glyphs.streams) Glyphs.streams(st, { count: 3 }); // 3 columns of dots, not 4 (bob 2026-11-24)
       const op = document.querySelector(".op-page");
-      if (op && CURSOR_DOTS && fine) cursorDots(op, ".op-card, .ph-bar nav"); // rainbow dots everywhere on the page except over the project covers (bob 2026-12-27)
+      if (op && CURSOR_DOTS && fine) cursorDots(op, ".op-card, .ph-bar, .ph-dots, .phase:not(.ph-one)"); // rainbow dots everywhere on the page except over the project covers (bob 2026-12-27)
       const pg = document.querySelector(".peek-girl[data-src]");
       if (pg) { girlByI(pg); peekGirl(pg); }
       const orb = document.getElementById("orb");
