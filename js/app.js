@@ -5,11 +5,17 @@
   window.addProject = (p) => { PROJECTS[p.slug] = p; };
 
   const S = window.SITE;
+  // One-page home (bob 2026-12-27): small cover on top, the three project covers right under it, normal scrolling.
+  // The original swipe-through home (full cover > Design > Art & Making > About) is kept below, untouched:
+  // set ONE_PAGE to false to bring it back, or open the site with ?layout=old to look at it.
+  const ONE_PAGE = !/[?&]layout=old\b/.test(location.search);
+  document.documentElement.classList.toggle("one-page", ONE_PAGE);
+  if (!ONE_PAGE && S.tabs.digital.oldProjects) S.tabs.digital.projects = S.tabs.digital.oldProjects;
   let app;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // ---------- load every project file listed in site.js ----------
-  const slugs = [...S.tabs.digital.projects, ...S.tabs.physical.projects, ...(S.tabs.physical.children || [])];
+  const slugs = [...new Set([...S.tabs.digital.projects, ...S.tabs.physical.projects, ...(S.tabs.physical.children || [])])];
   let pending = slugs.length;
   if (window.__PROJECTS_INLINE) addEventListener("DOMContentLoaded", () => boot());
   else
@@ -63,7 +69,8 @@
   // baseline and on her left side. Sizes are in the name's font size so she scales with it; re-placed on resize.
   // soft dots on an even grid that fade in only within a small round patch around the mouse; how fast
   // and how deeply they breathe follows the mouse speed, and they settle back out about a second after it stops (bob 2026-12-08)
-  function cursorDots(home) {
+  // avoid: selector the dots stay away from (the project covers on the one-page home)
+  function cursorDots(home, avoid) {
     const cv = document.createElement("canvas"); cv.className = "cdots"; cv.setAttribute("aria-hidden", "true");
     home.insertBefore(cv, home.firstChild);
     const ctx = cv.getContext("2d"), CELL = 28, MAXA = 0.68; // was .55; a touch more saturated (bob 2026-12-13)
@@ -80,12 +87,18 @@
     size(); addEventListener("resize", size);
     matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => setTimeout(size, 30));
     let mx = -999, my = -999, lx = null, ly = null, energy = 0, beat = 0, last = performance.now();
-    home.addEventListener("pointermove", (e) => {
-      const r = home.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+    let cx = null, cy = null;
+    const track = (el) => {
+      if (avoid && el?.closest?.(avoid)) { mx = my = -999; lx = ly = null; return; }
+      const r = home.getBoundingClientRect(); mx = cx - r.left; my = cy - r.top;
       if (lx !== null) energy = Math.min(1, energy + Math.hypot(mx - lx, my - ly) / 300);
       lx = mx; ly = my;
-    });
-    home.addEventListener("pointerleave", () => { lx = ly = null; mx = my = -999; });
+    };
+    home.addEventListener("pointermove", (e) => { cx = e.clientX; cy = e.clientY; track(e.target); });
+    // on a scrolling page the dots keep following the mouse while the page moves under it
+    const onScroll = () => { if (!cv.isConnected) removeEventListener("scroll", onScroll); else if (cx !== null) track(document.elementFromPoint(cx, cy)); };
+    if (avoid) addEventListener("scroll", onScroll, { passive: true });
+    home.addEventListener("pointerleave", () => { cx = cy = lx = ly = null; mx = my = -999; });
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const loop = (now) => {
       if (!cv.isConnected) { removeEventListener("resize", size); return; }
@@ -109,10 +122,10 @@
   }
 
   function girlByI(cv) {
-    const sp = [...document.querySelectorAll(".cover2 .nm > span")].pop(); if (!sp) return;
+    const sp = [...document.querySelectorAll(".cover2 .nm > span, .op-name .nm > span")].pop(); if (!sp) return;
     const wrap = document.createElement("div"); wrap.className = "gi-wrap"; wrap.setAttribute("aria-hidden", "true");
     const slide = document.createElement("div"); slide.className = "gi-slide";
-    cv.dataset.thick = "2"; // bolder lines at this small size (bob 2026-12-08)
+    cv.dataset.thick = cv.dataset.small ? "4" : "2"; // bolder lines at this small size (bob 2026-12-08)
     slide.appendChild(cv); wrap.appendChild(slide); sp.appendChild(wrap); sp.classList.add("has-girl");
     const place = () => {
       if (!wrap.isConnected) { removeEventListener("resize", place); return; }
@@ -133,7 +146,9 @@
     const img = new Image();
     img.onload = () => {
       const w = img.naturalWidth, h = img.naturalHeight;
-      cv.width = w; cv.height = h;
+      // data-small (one-page home): drawn big off screen, then scaled down in steps so the lines stay smooth at that size
+      const small = !!cv.dataset.small, k = devicePixelRatio >= 1.5 ? 5 : 9, vw = small ? Math.round(w / k) : w, vh = small ? Math.round(h / k) : h;
+      cv.width = vw; cv.height = vh;
       const o = document.createElement("canvas"); o.width = w; o.height = h;
       const oc = o.getContext("2d"); oc.drawImage(img, 0, 0);
       const src = oc.getImageData(0, 0, w, h).data;
@@ -156,13 +171,16 @@
         }
         body.getContext("2d").putImageData(bd, 0, 0); arm.getContext("2d").putImageData(ad, 0, 0);
       };
-      const ctx = cv.getContext("2d"), px = 0.25 * w, py = 0.4886 * h; // pivot where the arm meets her side
+      const big = small ? layer() : cv, half = small ? layer() : null, ctx = big.getContext("2d"), px = 0.25 * w, py = 0.4886 * h; // pivot where the arm meets her side
       const draw = (deg) => {
         // data-thick (image px) stamps each layer around a small ring so the lines read bolder when she is drawn small
         const T = +cv.dataset.thick || 0, offs = T ? [[0, 0], ...Array.from({ length: 12 }, (_, k) => [T * Math.cos(k * Math.PI / 6), T * Math.sin(k * Math.PI / 6)])] : [[0, 0]];
         const stamp = (lay) => { for (let k = offs.length - 1; k >= 0; k--) ctx.drawImage(lay, offs[k][0], offs[k][1]); };
         ctx.clearRect(0, 0, w, h); stamp(body);
         ctx.save(); ctx.translate(px, py); ctx.rotate((deg * Math.PI) / 180); ctx.translate(-px, -py); stamp(arm); ctx.restore();
+        if (small) { const hx = half.getContext("2d"), out = cv.getContext("2d");
+          hx.clearRect(0, 0, w, h); hx.drawImage(big, 0, 0, w / 2, h / 2); hx.globalCompositeOperation = "copy"; hx.drawImage(half, 0, 0, w / 2, h / 2, 0, 0, w / 4, h / 4); hx.globalCompositeOperation = "source-over";
+          out.clearRect(0, 0, vw, vh); out.drawImage(half, 0, 0, w / 4, h / 4, 0, 0, vw, vh); }
       };
       paintLayers(); draw(0);
       matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => setTimeout(() => { paintLayers(); draw(0); }, 30));
@@ -447,6 +465,33 @@
     </main>`;
   }
 
+  // ---------- one-page home (ONE_PAGE) ----------
+  // Covers carry no text of their own: app screens on a soft ombre, or the render. White title fades in on hover, always on where there is no hover.
+  function onePage() {
+    const parts = S.name.trim().split(" "), last = parts.length > 1 ? parts.pop() : "";
+    const pic = {
+      "gamify-the-mundane": ["gfi", ["l", "m", "r"].map((c, k) => `<div class="op-ph ${c}"><img src="assets/home/gfi-${k + 1}.jpg" alt=""></div>`).join("")],
+      "hexchange": ["hex", `<div class="op-ph"><img src="assets/home/hexchange.jpg" alt=""></div>`]
+    };
+    const card = (p) => { const [cls, inner] = pic[p.slug] || ["photo", `<img src="${esc(p.cover?.src || "")}" alt="">`];
+      return `<a class="op-card op-${cls}" href="#${p.slug}"><div class="op-pic">${inner}</div><div class="op-ov"><b>${esc(p.label || p.title)}</b><span>${esc(p.tags || p.kicker).replace(/\n/g, " · ")}</span></div></a>`; };
+    return `<div class="op-page">${header("digital")}<main class="view op-main">
+      <section class="op-top" aria-label="Intro">
+        <h1 class="op-name"><span class="hi">Hi, I'm</span><span class="nm">${parts.map((w) => `<span>${esc(w)}</span>`).join("")}${last ? `<span>${esc(last)}</span>` : ""}</span></h1>
+        <p class="op-tag">${txt(S.tagline)}</p><p class="op-facts"><i></i>${esc(S.school)}</p>
+        ${COVER_GIRL ? `<canvas class="peek-girl" data-small="1" data-src="assets/girl-draw.png?v=202611231210d" aria-hidden="true"></canvas>` : ""}
+      </section>
+      <section class="op-grid" aria-label="${esc(S.tabs.digital.label)}">${S.tabs.digital.projects.map((s) => PROJECTS[s]).filter((p) => p && !p.locked).map(card).join("")}</section>
+    </main></div>`;
+  }
+  // Art & Making and About as their own pages: the same screens as the old swipe home, one at a time, under the normal menu
+  function soloPage(id) {
+    const d = document.createElement("div"); d.innerHTML = home();
+    const sec = d.querySelector(".ph-" + id), n = id === "about" ? 3 : 2;
+    return `<main class="view phases solo" data-solo="${n}">${sec.outerHTML}
+      <div class="ph-bar"><a class="brand" href="#">${esc(S.name)}</a><nav class="mono" aria-label="Sections">${[["digital", S.tabs.digital.label], ["physical", S.tabs.physical.label], ["about", "About"]].map(([k, l]) => `<a href="#${k}"${k === id ? ' class="on" aria-current="page"' : ""}>${esc(l)}</a>`).join("")}</nav></div></main>`;
+  }
+
   let phasesOff = null;
   const COVER_GIRL = true; // bob's line-drawn girl: hidden 2026-12-04, back 2026-12-08 small + mirrored beside the "i" in Choi (girlByI); false hides her
   const CURSOR_DOTS = true; // desktop cover: dots appear under the mouse instead of the dot columns (bob 2026-12-08)
@@ -465,7 +510,7 @@
       // "play" starts the entrance animations (Design text slides in, Go For It cover builds); a swipe adds it
       // part-way through the slide, otherwise it's added as the screen arrives
       const cur = els[n]; if (!cur.classList.contains("play")) requestAnimationFrame(() => requestAnimationFrame(() => { if (i === n) cur.classList.add("play"); }));
-      root.dataset.phase = n;
+      root.dataset.phase = root.dataset.solo || n;
       root.querySelectorAll("[data-go]").forEach((a) => a.classList.toggle("on", +a.dataset.go === n));
     };
     // project screens: shrink the cards until the screen fits without scrolling (desktop only)
@@ -1144,13 +1189,17 @@
     const h = decodeURIComponent(location.hash.slice(1));
     let html;
     const PH = { digital: 1, physical: 2, about: 3 };
-    if (h in PH) { homePhase = PH[h]; html = home(); }
+    const solo = ONE_PAGE && (h === "physical" || h === "about");
+    if (solo) { homePhase = 0; html = soloPage(h); }
+    else if (ONE_PAGE && !PROJECTS[h]) html = onePage();
+    else if (h in PH) { homePhase = PH[h]; html = home(); }
     else if (PROJECTS[h] && PROJECTS[h].locked) { location.replace("#" + PROJECTS[h].tab); return; }
     else if (PROJECTS[h]) html = project(PROJECTS[h]);
     else { if (!h) homePhase = 0; html = home(); }
     app.innerHTML = html;
     app.dataset.page = PROJECTS[h] ? h : ""; // lets CSS style one project page (Statler rounded images, 2026-12-01)
     document.title = (PROJECTS[h]?.title ? PROJECTS[h].title + " · " : "") + S.name;
+    if (solo) document.title = (h === "about" ? "About" : S.tabs.physical.label) + " · " + S.name;
     window.scrollTo(0, 0);
     wire();
     navPills();
@@ -1300,6 +1349,8 @@
       const fine = matchMedia("(hover: hover) and (pointer: fine)").matches, home0 = document.querySelector(".home.cover2");
       if (CURSOR_DOTS && fine && home0) { home0.classList.add("cdots-on"); cursorDots(home0); }
       else if (st && Glyphs.streams) Glyphs.streams(st, { count: 3 }); // 3 columns of dots, not 4 (bob 2026-11-24)
+      const op = document.querySelector(".op-page");
+      if (op && CURSOR_DOTS && fine) cursorDots(op, ".op-card, .ph-bar nav"); // rainbow dots everywhere on the page except over the project covers (bob 2026-12-27)
       const pg = document.querySelector(".peek-girl[data-src]");
       if (pg) { girlByI(pg); peekGirl(pg); }
       const orb = document.getElementById("orb");

@@ -1881,3 +1881,63 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .nbx-swipe .nbx-in { opacity: 0; translate: -90px 0; }
 .nbx-swipe.go .nbx-in { opacity: 1; translate: 0 0; transition: opacity .6s ease, translate .9s cubic-bezier(.22,1,.36,1); }
 @media (prefers-reduced-motion: reduce) { .nbx-swipe .nbx-in { opacity: 1; translate: none; } }
+
+/* ---------- one-page home (ONE_PAGE in app.js, bob 2026-12-27): small cover, then big / big / small project covers ---------- */
+.op-page { position: relative; min-height: 100vh; min-height: 100svh; }
+.op-page > .cdots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.op-page > .ph-bar.is-page { background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border: 0 !important; box-shadow: none !important; pointer-events: none; }
+.op-page > .ph-bar .brand { visibility: hidden; } /* the big name is right there */
+.op-page > .ph-bar nav { pointer-events: auto; }
+.op-main { position: relative; z-index: 1; width: min(1096px, 100% - 40px); margin: 0 auto; padding-bottom: 72px; }
+.op-top { margin-top: -30px; padding-bottom: 60px; }
+.op-name { margin: 0; font-weight: 400; font-size: 1rem; line-height: 1; letter-spacing: 0; }
+.op-name .hi { display: block; font: 600 34px/1 "Caveat", "Bradley Hand", cursive; color: var(--ink); transform: rotate(-3deg); transform-origin: left bottom; margin: 0 0 5px 3px; }
+.op-name .nm { display: block; font-family: Inter, var(--display), sans-serif; font-weight: 600; font-size: 66px; line-height: .9; letter-spacing: -.012em; color: var(--name); margin-left: -4px; }
+.op-name .nm > span { display: block; width: max-content; }
+.op-name .has-girl { position: relative; isolation: isolate; }
+.op-name .gi-wrap { position: absolute; overflow: hidden; pointer-events: none; z-index: -1; }
+.op-name .gi-slide { position: absolute; top: 0; animation: gi-peek 1.4s cubic-bezier(.22,1,.36,1) .6s both; }
+.op-name .peek-girl { position: absolute; inset: 0; width: 100%; height: 100%; transform: scaleX(-1); color: var(--ink); --pg-hl: var(--paper); }
+.op-tag { margin: 18px 0 0; max-width: 47ch; font-size: 1rem; line-height: 1.5; }
+.op-facts { margin: 8px 0 0; font-size: .84rem; color: var(--muted); }
+.op-facts i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--name); margin-right: 8px; vertical-align: 1px; }
+.op-grid { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 22px; }
+.op-card { position: relative; display: block; overflow: hidden; border-radius: 22px; container-type: inline-size; isolation: isolate; color: inherit; text-decoration: none; }
+.op-gfi { aspect-ratio: 16/10; --sh: 60,40,140; background: radial-gradient(ellipse 60% 70% at 0 100%,rgba(224,217,251,.55),rgba(224,217,251,0)),linear-gradient(135deg,#f8f6f7 0%,#f2effb 55%,#e5dffb 100%); }
+.op-hex { grid-column: 2; grid-row: 1 / 3; --sh: 30,70,90; background: radial-gradient(ellipse 70% 45% at 0 100%,rgba(188,220,230,.7),rgba(188,220,230,0)),linear-gradient(135deg,#f1f6f5 0%,#dceef2 50%,#b9d9e3 100%); }
+.op-photo { height: 236px; }
+.op-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block; }
+.op-pic { position: absolute; inset: 0; transition: scale .6s cubic-bezier(.22,1,.36,1); }
+.op-card:hover .op-pic { scale: 1.025; }
+.op-ph { position: absolute; translate: -50% 0; aspect-ratio: 780/1688; background: #0f100d; box-shadow: 0 2.4cqw 5cqw -1.6cqw rgba(var(--sh),.34); }
+.op-ph img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.op-gfi .op-ph { width: 25cqw; top: 12.5cqw; left: 22cqw; padding: .36cqw; border-radius: 4.3cqw; }
+.op-gfi .op-ph img { border-radius: 3.95cqw; }
+.op-gfi .op-ph.m { width: 28cqw; top: 8.5cqw; left: 50cqw; z-index: 1; }
+.op-gfi .op-ph.r { left: 78cqw; }
+.op-hex .op-ph { width: 64cqw; top: 13cqw; left: 50cqw; padding: .55cqw; border-radius: 10.6cqw; }
+.op-hex .op-ph img { border-radius: 10.05cqw; }
+.op-ov { position: absolute; z-index: 4; inset: auto 0 0 0; padding: 96px 26px 22px; color: #fff; font-family: Inter, var(--body), sans-serif; background: linear-gradient(to top, rgba(20,16,40,.78), rgba(20,16,40,.5) 45%, rgba(20,16,40,0)); opacity: 0; transition: opacity .35s; }
+.op-ov b, .op-ov span { display: block; translate: 0 10px; transition: translate .5s cubic-bezier(.22,1,.36,1); }
+.op-ov b { font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
+.op-ov span { margin-top: 3px; font-size: 14px; opacity: .9; }
+.op-card:hover .op-ov, .op-card:focus-visible .op-ov { opacity: 1; }
+.op-card:hover .op-ov > *, .op-card:focus-visible .op-ov > * { translate: 0 0; }
+@media (hover: none) { .op-ov { opacity: 1; } .op-ov > * { translate: 0 0 !important; } }
+@media (max-width: 760px) {
+  .op-top { margin-top: 12px; padding-bottom: 38px; }
+  .op-name .hi { font-size: 30px; } .op-name .nm { font-size: 58px; margin-left: -3px; } .op-tag { margin-top: 16px; }
+  .op-facts { font-size: .78rem; }
+  .op-grid { grid-template-columns: minmax(0,1fr); gap: 16px; } .op-main { padding-bottom: 48px; }
+  .op-hex { grid-column: 1; grid-row: auto; aspect-ratio: 1/1.1; } .op-photo { height: auto; aspect-ratio: 16/9; }
+  .op-ov { padding: 64px 18px 16px; background: linear-gradient(to top, rgba(20,16,40,.9), rgba(20,16,40,.68) 50%, rgba(20,16,40,0)); }
+  .op-ov b { font-size: 19px; } .op-ov span { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .op-name .gi-slide { animation: none; } .op-pic, .op-ov, .op-ov > * { transition: none; } }
+.phases.solo .ph-head > span.mono { display: none; } /* "02 / 02" counter belongs to the old swipe home */
+/* menu: a bit smaller, current tab in a soft tint of the name indigo (bob 2026-12-27). Solid mix, so the dark label under the pill doesn't show through. */
+.one-page .ph-bar nav { padding: 4px !important; }
+.one-page .ph-bar nav a { font-size: .79rem !important; padding: 5px 12px !important; }
+.one-page .ph-bar nav .np-ink span { font-size: .79rem; color: var(--name); }
+.one-page .ph-bar nav .nav-pill { background: color-mix(in srgb, var(--name) 20%, var(--paper)); }
+@media (max-width: 760px) { .one-page .ph-bar nav a { font-size: .74rem !important; padding: 5px 9px !important; } .one-page .ph-bar nav .np-ink span { font-size: .74rem; } }
