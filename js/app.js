@@ -471,7 +471,7 @@
     const parts = S.name.trim().split(" "), last = parts.length > 1 ? parts.pop() : "";
     const pic = {
       "gamify-the-mundane": ["gfi", ["l", "m", "r"].map((c, k) => `<div class="op-ph ${c}"><img src="assets/home/gfi-${k + 1}.jpg" alt=""></div>`).join("")],
-      "hexchange": ["hex", `<div class="op-ph"><img src="assets/home/hexchange.jpg" alt=""></div>`]
+      "hexchange": ["hex", `<div class="op-ph"><div class="op-scr"><div class="op-strip">${["hexchange-home", "hexchange", "hexchange-reflect", "hexchange-home"].map((f) => `<img src="assets/home/${f}.jpg" alt="">`).join("")}</div></div></div>`]
     };
     const card = (p) => { const [cls, inner] = pic[p.slug] || ["photo", `<img src="${esc(p.cover?.src || "")}" alt="">`];
       return `<a class="op-card op-${cls}" href="#${p.slug}"><div class="op-pic">${inner}</div><div class="op-ov"><b>${esc(p.label || p.title)}</b><span>${esc(p.tags || p.kicker).replace(/\n/g, " · ").replace(/^[^·]+(?= ·)/, "<strong>$&</strong>")}</span></div></a>`; }; // first part (what it is) in bold, tools after it lighter
@@ -497,6 +497,27 @@
       <nav class="ph-dots" aria-label="Screens">${tabs.map(([k, l], n) => `<a href="#${k}" data-go="${n}" aria-label="${esc(l)}"><i></i><span class="mono">${esc(l)}</span></a>`).join("")}</nav>
     </main>`;
   }
+  // Hexchange cover: hovering walks through the app (home > Speak > Reflect, looping); at rest it sits on Speak.
+  // Where there is no mouse it plays through once when the cover scrolls into view. (bob 2026-12-27)
+  const HEX_STEP = 1700;
+  function hexCover() {
+    const card = document.querySelector(".op-hex"), strip = card && card.querySelector(".op-strip"); if (!strip) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let k = 1, t = null, snap = null; // k = screen shown: 0 home, 1 speak, 2 reflect, 3 home again (jumps back to 0 unseen)
+    const show = (n, still) => { k = n; strip.style.transition = still ? "none" : ""; strip.style.transform = `translateX(${-25 * n}%)`; if (still) void strip.offsetWidth; };
+    const next = () => { if (!card.isConnected) return stop(); show(k + 1); if (k === 3) snap = setTimeout(() => show(0, true), 750); };
+    const stop = () => { clearInterval(t); clearTimeout(snap); t = null; };
+    const rest = () => { stop(); if (k === 3) show(0, true); if (k !== 1) show(1); };
+    const play = () => { if (t) return; show(0); t = setInterval(next, HEX_STEP); };
+    if (matchMedia("(hover: hover)").matches) {
+      card.addEventListener("mouseenter", play); card.addEventListener("mouseleave", rest);
+      card.addEventListener("focus", () => { if (card.matches(":focus-visible")) play(); }); card.addEventListener("blur", rest);
+    } else if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => { if (!es[0].isIntersecting) return; io.disconnect(); play(); setTimeout(() => { if (card.isConnected) rest(); }, HEX_STEP * 3); }, { threshold: 0.6 });
+      io.observe(card);
+    }
+  }
+
   let phasesOff = null;
   const COVER_GIRL = true; // bob's line-drawn girl: hidden 2026-12-04, back 2026-12-08 small + mirrored beside the "i" in Choi (girlByI); false hides her
   const CURSOR_DOTS = true; // desktop cover: dots appear under the mouse instead of the dot columns (bob 2026-12-08)
@@ -1216,6 +1237,7 @@
     wire();
     navPills();
     phases();
+    hexCover();
     liveCovers();
     coverShift();
     fitIntro();

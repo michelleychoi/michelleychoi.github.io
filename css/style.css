@@ -1919,7 +1919,9 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .op-gfi .op-ph.m { width: 28cqw; top: 8.5cqw; left: 50cqw; z-index: 1; }
 .op-gfi .op-ph.r { left: 78cqw; }
 .op-hex .op-ph { width: 64cqw; top: 13cqw; left: 50cqw; padding: .55cqw; border-radius: 10.6cqw; }
-.op-hex .op-ph img { border-radius: 10.05cqw; }
+.op-scr { width: 100%; height: 100%; overflow: hidden; border-radius: 10.05cqw; }
+.op-strip { display: flex; width: 400%; height: 100%; transform: translateX(-25%); transition: transform .7s cubic-bezier(.22,1,.36,1); }
+.op-strip img { width: 25%; flex: none; }
 .op-ov { position: absolute; z-index: 4; inset: auto 0 0 0; padding: 96px 26px 22px; color: #fff; font-family: Inter, var(--body), sans-serif; background: linear-gradient(to top, rgba(20,16,40,.78), rgba(20,16,40,.5) 45%, rgba(20,16,40,0)); opacity: 0; transition: opacity .35s; }
 .op-ov b, .op-ov span { display: block; translate: 0 10px; transition: translate .5s cubic-bezier(.22,1,.36,1); }
 .op-ov b { font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
@@ -1951,3 +1953,13 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .op-next i { font-style: normal; color: var(--name); animation: cue-bob 1.8s ease-in-out infinite; }
 .op-next:hover { color: var(--name); }
 @media (prefers-reduced-motion: reduce) { .op-next { transition: none; } .op-next i { animation: none; } }
+/* Go For It cover: the phones rise in one after another each time the screen comes up (like the old cover), and lift in a small wave on hover */
+.op-gfi .op-ph { transition: translate 1.2s cubic-bezier(.22,1,.36,1), opacity .8s ease; }
+.ph-one:not(.play) .op-gfi .op-ph { translate: -50% 52cqw; opacity: 0; transition: none; }
+.ph-one.play .op-gfi .op-ph.l { transition-delay: .2s; } .ph-one.play .op-gfi .op-ph.m { transition-delay: .33s; } .ph-one.play .op-gfi .op-ph.r { transition-delay: .46s; }
+@media (hover: hover) {
+  .op-gfi:hover .op-ph { animation: op-lift .9s cubic-bezier(.35,0,.25,1); }
+  .op-gfi:hover .op-ph.m { animation-delay: .12s; } .op-gfi:hover .op-ph.r { animation-delay: .24s; }
+}
+@keyframes op-lift { 45% { translate: -50% -3cqw; } }
+@media (prefers-reduced-motion: reduce) { .op-gfi .op-ph { translate: -50% 0 !important; opacity: 1 !important; transition: none !important; animation: none !important; } .op-strip { transition: none; } }
