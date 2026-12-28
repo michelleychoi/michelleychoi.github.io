@@ -9,6 +9,7 @@ addProject({
   year: "2026",
   timeline: "Fall 2026",
   coverFirst: true,
+  heroSide: { line: "Turn the tension into connection.", alt: "Hexchange app on a phone: stage 3 of 6, Speak, with a six-part ring around a timer" }, // app screens cover left, details right; remove to go back to the wide cover on top
   tags: "App concept + 3D product · Figma",
   role: "Designer",
   tools: "Figma, Arduino",

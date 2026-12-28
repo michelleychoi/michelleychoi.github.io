@@ -1973,3 +1973,15 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 @keyframes op-in { from { opacity: 0; } }
 .op-dare .go { position: absolute; inset: 0; opacity: 0; }
 .op-dare.fly .go { opacity: 1; transition: opacity .2s ease .05s; }
+
+/* heroSide: app screens cover left, title + details + brief + jump button right (Hexchange, bob 2026-12-27) */
+.hero-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(24px, 3.4vw, 44px); align-items: stretch; margin-top: 18px; }
+.hero-side .op-hex { grid-column: auto; grid-row: auto; min-height: 100%; border-radius: 9px; }
+.hsd-txt { display: grid; gap: 16px; align-content: center; justify-items: stretch; }
+.hsd-txt h1 { margin: 0; font-family: Inter, var(--body), sans-serif; font-weight: 600; font-size: clamp(2.1rem, 3.4vw, 2.9rem); line-height: 1.05; letter-spacing: -.02em; }
+.hsd-line { margin: 8px 0 0; font-size: 1.05rem; color: var(--muted); }
+.hsd-txt .spec, .hsd-txt .brief { margin: 0; }
+.hsd-txt .brief > div { grid-template-columns: 1fr; gap: 4px; }
+.hsd-txt .spec { row-gap: 12px; }
+.hsd-txt .play-cta { justify-self: start; }
+@media (max-width: 760px) { .hero-side { grid-template-columns: minmax(0, 1fr); } .hero-side .op-hex { min-height: 0; aspect-ratio: 1/1.1; } }

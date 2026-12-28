@@ -465,13 +465,16 @@
     </main>`;
   }
 
+  // Hexchange app cover (phone on a pale teal ombre): used on the home card and at the top of the Hexchange page. hexCover() animates it.
+  const hexPic = () => `<div class="op-ph"><div class="op-scr"><div class="op-strip">${["hexchange-home", "hexchange", "hexchange-reflect", "hexchange-home"].map((f) => `<img src="assets/home/${f}.jpg" alt="">`).join("")}</div></div></div>`;
+
   // ---------- one-page home (ONE_PAGE) ----------
   // Covers carry no text of their own: app screens on a soft ombre, or the render. White title fades in on hover, always on where there is no hover.
   function onePage() {
     const parts = S.name.trim().split(" "), last = parts.length > 1 ? parts.pop() : "";
     const pic = {
       "gamify-the-mundane": ["gfi", ["l", "m", "r"].map((c, k) => `<div class="op-ph ${c}">${c === "m" ? `<div class="op-deck"><img src="assets/home/gfi-2-base.jpg" alt="">${[3, 2, 1].map((n) => `<div class="op-dare" data-n="${n}"><img src="assets/home/gfi-dare-${n}.webp" alt=""><img class="go" src="assets/home/gfi-go.webp" alt=""></div>`).join("")}</div>` : `<img src="assets/home/gfi-${k + 1}.jpg" alt="">`}</div>`).join("")],
-      "hexchange": ["hex", `<div class="op-ph"><div class="op-scr"><div class="op-strip">${["hexchange-home", "hexchange", "hexchange-reflect", "hexchange-home"].map((f) => `<img src="assets/home/${f}.jpg" alt="">`).join("")}</div></div></div>`]
+      "hexchange": ["hex", hexPic()]
     };
     const card = (p) => { const [cls, inner] = pic[p.slug] || ["photo", `<img src="${esc(p.cover?.src || "")}" alt="">`];
       return `<a class="op-card op-${cls}" href="#${p.slug}"><div class="op-pic">${inner}</div><div class="op-ov"><b>${esc(p.label || p.title)}</b><span>${esc(p.tags || p.kicker).replace(/\n/g, " · ").replace(/^[^·]+(?= ·)/, "<strong>$&</strong>")}</span></div></a>`; }; // first part (what it is) in bold, tools after it lighter
@@ -1099,14 +1102,23 @@
         ${next && next.slug !== p.slug ? `<a class="next-sm mono" href="#${next.slug}">Next project: ${esc(next.title)} →</a>` : ""}
       </section>
     </main>` + footer();
-    return header(p.tab) + `<main class="view project-view${p.coverFirst ? " cover-first" : ""}">
-      <section class="wrap p-head">
+    // heroSide: the app screens cover on the left; title, role/tools/timeline, brief (first section) and jump button on the right (Hexchange, bob 2026-12-27)
+    const side = p.heroSide && (p.sections || [])[0]?.type === "brief" ? p.sections[0] : null;
+    const top = side ? `<section class="wrap p-head hs-head"><a class="crumb mono muted" href="#${p.tab}">← ${esc(S.tabs[p.tab].label)}</a>
+        <div class="hero-side"><div class="op-card op-hex" role="img" aria-label="${esc(p.heroSide.alt || p.title)}"><div class="op-pic">${hexPic()}</div></div>
+          <div class="hsd-txt"><div><h1>${esc(p.title)}</h1>${p.heroSide.line ? `<p class="hsd-line">${esc(p.heroSide.line)}</p>` : ""}</div>
+            <dl class="spec">${spec}</dl>${section(side)}
+            ${p.play ? `<button class="play-cta" type="button" data-jump="try-proto">${esc(p.play.label || "Jump to the prototype ↓")}</button>` : ""}</div></div>
+      </section>
+      <section class="wrap sections">${sectionsHTML(p.sections.slice(1))}</section>` : "";
+    return header(p.tab) + `<main class="view project-view${p.coverFirst && !side ? " cover-first" : ""}">
+      ${side ? top : `<section class="wrap p-head">
         <a class="crumb mono muted" href="#${par ? par.slug : p.tab}">← ${esc(par ? par.title : S.tabs[p.tab].label)}</a>
         <span class="mono muted">${esc(p.kicker)}</span>
         <div class="p-intro"><div class="p-title"><span class="dot p-dot" aria-hidden="true"></span><canvas class="seal big" data-seal="${esc(p.slug)}" aria-hidden="true"></canvas><h1>${esc(p.title)}</h1></div>${p.summaryLabel ? `<span class="summary-label mono muted">${esc(p.summaryLabel)}</span>` : ""}<p class="summary"${p.summaryExtend ? ` data-extend="${+p.summaryExtend}"` : ""}>${txt(p.summary)}</p>${p.hint ? `<span class="p-hint mono muted">${esc(p.hint)}</span>` : ""}${p.play ? `<div class="play-row"><button class="play-cta" type="button" data-jump="try-proto">${esc(p.play.label || "Jump to the prototype ↓")}</button></div>` : ""}</div>
       </section>
       <section class="wrap"><dl class="spec">${spec}</dl>${p.heroVideo ? `<div class="media hero-video" style="aspect-ratio:${esc(p.heroVideo.ratio || "16/9")}"><video src="${esc(p.heroVideo.src)}"${p.heroVideo.poster ? ` poster="${esc(p.heroVideo.poster)}"` : ""} autoplay muted loop playsinline preload="auto" aria-label="${esc(p.heroVideo.alt || p.title + " video")}"></video></div>` : p.hideCover ? "" : p.sideBrief ? `<div class="cover-brief">${media(p.cover, "Cover image")}<div class="cb-txt">${section(p.sideBrief)}</div></div>` : media(p.cover, "Cover image")}</section>
-      <section class="wrap sections">${cfPlay(p, sectionsHTML(p.sections || []))}</section>
+      <section class="wrap sections">${cfPlay(p, sectionsHTML(p.sections || []))}</section>`}
       <section class="wrap proj-end">
         <a class="back-all" href="#${par ? par.slug : p.tab}"><span class="mono muted">Done with this one?</span><span class="t">← Back</span></a>
         ${next && next.slug !== p.slug ? `<a class="next-sm mono" href="#${next.slug}">Next project: ${esc(next.title)} →</a>` : ""}
