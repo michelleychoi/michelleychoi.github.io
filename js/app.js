@@ -488,6 +488,7 @@
         ${COVER_GIRL ? `<canvas class="peek-girl" data-small="1" data-src="assets/girl-draw.png?v=202611231210d" aria-hidden="true"></canvas>` : ""}
       </section>
       <section class="op-grid" aria-label="${esc(S.tabs.digital.label)}">${S.tabs.digital.projects.map((s) => PROJECTS[s]).filter((p) => p && !p.locked).map(card).join("")}</section>
+      <a class="op-next" href="#physical" data-go="1">Scroll down for ${esc(S.tabs.physical.label)}<i aria-hidden="true">↓</i></a>
     </div></div></section>
       ${old(".ph-physical")}
       ${old(".ph-about")}
@@ -536,7 +537,15 @@
     };
     const afterMove = () => { busy = false; const d = pending; pending = 0; if (d && edge(d)) go(i + d); };
     // can the current screen still scroll in this direction? then let it scroll first
-    const edge = (dir) => { const e = els[i]; return dir > 0 ? e.scrollTop + e.clientHeight >= e.scrollHeight - 12 : e.scrollTop <= 12; };
+    const edge = (dir) => { const e = els[i]; return dir > 0 ? e.scrollTop + e.clientHeight >= e.scrollHeight - (ONE_PAGE && i === 0 ? 3 : 12) : e.scrollTop <= 12; };
+
+    // Hard stop at the end of the projects (one-page home, bob 2026-12-27): the scroll that gets you to the bottom always stops
+    // there and a "Scroll down for Art & Making" cue fades in. Only a NEW scroll, started after the cue has been up for HOLD ms, moves on.
+    const HOLD = 700, stopEl = ONE_PAGE ? els[0] : null; let endAt = 0;
+    const atEnd = () => stopEl.scrollTop + stopEl.clientHeight >= stopEl.scrollHeight - 3;
+    const watchEnd = () => { const on = i === 0 && atEnd(); if (on && !endAt) endAt = performance.now(); if (!on) endAt = 0; stopEl.classList.toggle("at-end", on); };
+    const held = (dir) => !!stopEl && i === 0 && dir > 0 && !(endAt && performance.now() - endAt > HOLD);
+    if (stopEl) { stopEl.addEventListener("scroll", watchEnd, { passive: true }); addEventListener("resize", watchEnd); }
 
     // --- Motion: every move between neighbouring screens runs on one requestAnimationFrame loop ---
     // drag.t is where the swipe wants the slide to be (0 = this screen, 1 = the next one); drag.v is what's
@@ -604,7 +613,7 @@
       const d = drag; drag = null; anim = null; if (raf) { cancelAnimationFrame(raf); raf = 0; }
       els.forEach((e) => { e.style.transition = "none"; });
       [d.a, d.b].forEach((e) => { e.style.transform = ""; e.style.opacity = ""; e.style.boxShadow = ""; e.style.visibility = ""; e.style.willChange = ""; });
-      if (commit) { land(d.n); coolUntil = performance.now() + COOL; } else d.b.classList.remove("is-peek", "play");
+      if (commit) { land(d.n); if (stopEl) { endAt = 0; watchEnd(); } coolUntil = performance.now() + COOL; } else d.b.classList.remove("is-peek", "play");
       void root.offsetHeight; // apply the final classes with no transition, then turn transitions back on
       requestAnimationFrame(() => els.forEach((e) => { e.style.transition = ""; }));
       afterMove();
@@ -616,7 +625,7 @@
       busy = true; els[n].scrollTop = 0; fit(n); land(n);
       setTimeout(afterMove, DUR);
     };
-    set(i); fit();
+    set(i); fit(); if (stopEl) watchEnd();
 
     // Wheel / trackpad
     // - the first few px are a dead zone, so a tiny accidental nudge does nothing
@@ -628,7 +637,7 @@
     // - a classic mouse wheel click just moves one screen
     // - if a gesture scrolled the About page's own content, it stops at the edge; the next gesture moves on
     const WHEEL_MIN = 45, QUIET = 170, SPEEDUP_AFTER = 300, SETTLE = 150, DEAD = 14; // DEAD was 6 (bob 2026-12-13: less sensitive)
-    let lastT = 0, swallow = false, moved = false, acc = 0, lastDir = 0, fireT = 0, lo = Infinity, pending = 0, peak = 0, settleT = null;
+    let lastT = 0, stopped = false, swallow = false, moved = false, acc = 0, lastDir = 0, fireT = 0, lo = Infinity, pending = 0, peak = 0, settleT = null;
     els.forEach((el) => el.addEventListener("scroll", () => { if (!busy) moved = true; }, { passive: true }));
     const endGesture = (now) => { swallow = true; acc = 0; fireT = now; lo = Infinity; };
     const fire = (dir) => {
@@ -660,11 +669,12 @@
       }
       // is this the start of a new swipe?
       const sped = swallow && now - fireT > SPEEDUP_AFTER && mag > lo * 2 + 10;
-      if (gap > QUIET || dir !== lastDir || sped) { swallow = false; moved = false; acc = 0; lo = Infinity; }
+      if (gap > QUIET || dir !== lastDir || sped) { swallow = false; moved = false; acc = 0; lo = Infinity; stopped = held(dir) || (stopped && stopEl && i === 0 && dir > 0 && gap < 450); } // stopped: this scroll began before the hard stop was up
       lastDir = dir;
       if (swallow) { e.preventDefault(); if (now - fireT > 120) lo = Math.min(lo, mag); return; }
       if (busy) { e.preventDefault(); acc = 0; return; } // a screen is still arriving: ignore (used to queue one more change, which felt glitchy when swiping fast)
-      if (!edge(dir)) { acc = 0; return; } // let the page's own content scroll
+      if (!edge(dir)) { acc = 0; if (stopEl && i === 0 && dir > 0) stopped = true; return; } // let the page's own content scroll
+      if (stopped && dir > 0 && i === 0) { e.preventDefault(); acc = 0; return; } // hard stop: wait for a new scroll
       e.preventDefault();
       if (e.deltaMode !== 0 || (acc === 0 && gap > QUIET && mag >= 90)) { fire(dir); return; } // mouse wheel click
       if (Math.sign(acc) !== dir) acc = 0;
@@ -672,7 +682,7 @@
       if (Math.abs(acc) < DEAD) return;
       // a gesture that has just scrolled a long page (About, a tall Art & Making) to its edge carries straight on
       // into the slide like any other, but damped, so leftover momentum only peeks and a real push finishes it
-      if (begin(dir)) { drag.damp = moved ? 0.3 : 1; peak = mag; scrub(((Math.abs(acc) - DEAD) * drag.damp) / SCRUB()); acc = 0; settleT = setTimeout(settle, SETTLE); }
+      if (begin(dir)) { drag.damp = moved ? 0.3 : stopEl && i === 0 ? 0.65 : 1; /* leaving the projects takes a longer scroll */ peak = mag; scrub(((Math.abs(acc) - DEAD) * drag.damp) / SCRUB()); acc = 0; settleT = setTimeout(settle, SETTLE); }
     };
 
     // Touch: from the top/bottom edge of a screen's content, the next/previous screen follows the finger.
@@ -681,7 +691,7 @@
     const onStart = (e) => {
       const y = e.touches[0].clientY;
       y0 = ty = y; x0 = e.touches[0].clientX; tt = performance.now(); tv = 0;
-      okDown = edge(1); okUp = edge(-1);
+      okDown = edge(1) && !held(1); okUp = edge(-1);
       if (drag && anim && anim.to === 0) { anim = null; drag.t = drag.v; y0 = y + drag.dir * (drag.v * innerHeight + 10); }
     };
     const onMove = (e) => {
@@ -708,7 +718,7 @@
     };
     const onKey = (e) => {
       if (e.target.closest?.("input, textarea")) return;
-      if (["ArrowDown", "PageDown", " "].includes(e.key) && edge(1)) { e.preventDefault(); go(i + 1); }
+      if (["ArrowDown", "PageDown", " "].includes(e.key) && edge(1)) { e.preventDefault(); if (!held(1) && !(e.repeat && stopEl && i === 0)) go(i + 1); }
       else if (["ArrowUp", "PageUp"].includes(e.key) && edge(-1)) { e.preventDefault(); go(i - 1); }
     };
     const onClick = (e) => {
@@ -723,7 +733,7 @@
     addEventListener("touchcancel", onEnd, { passive: true });
     addEventListener("keydown", onKey);
     root.addEventListener("click", onClick);
-    phasesOff = () => { removeEventListener("wheel", onWheel); removeEventListener("touchstart", onStart); removeEventListener("touchend", onEnd); removeEventListener("touchcancel", onEnd); removeEventListener("touchmove", onMove); removeEventListener("resize", onResize); removeEventListener("keydown", onKey); };
+    phasesOff = () => { removeEventListener("wheel", onWheel); removeEventListener("touchstart", onStart); removeEventListener("touchend", onEnd); removeEventListener("touchcancel", onEnd); removeEventListener("touchmove", onMove); removeEventListener("resize", onResize); if (stopEl) removeEventListener("resize", watchEnd); removeEventListener("keydown", onKey); };
   }
   // the name in the top bar always starts home from the cover
   document.addEventListener("click", (e) => { if (e.target.closest?.('a.brand[data-home="0"]')) homePhase = 0; });
