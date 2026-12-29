@@ -34,7 +34,7 @@ addProject({
       items: [
         { gap: "You have to be in the room", proof: "The pulsing light only works if the other person is there to see it.", title: "Ask to talk, from anywhere", body: "Holding the ring does the same thing as one rotation. Hexchange starts pulsing at home, and Elliot gets a gentle note he can answer when he's ready.", src: "assets/home/hexchange-home-3.jpg" },
         { gap: "No clear ending", proof: "Testers didn't know when they were finished: \"wouldn't it just keep rotating?\"", title: "See how far you've come", body: "Each rotation fills one side of the ring, the same way the lights do. You always know which of the six stages you're in and how many are left.", src: "assets/home/hexchange-3.jpg" },
-        { gap: "Nothing is remembered", proof: "Once the lights go off, whatever you agreed on is gone.", title: "Reflect, then save it", body: "The last side is a real ending. Both people confirm one shared agreement, each writes a private note, and they can set a check-in.", src: "assets/home/hexchange-reflect-3.jpg" }
+        { gap: "Nothing is remembered", proof: "Once the lights go off, whatever you agreed on is gone.", title: "Reflect, then save it", body: "The last side is a real ending. Both people confirm one shared agreement, each writes a private note, and they can set a check-in.", src: "assets/home/hexchange-reflect-4.jpg" }
       ]},
     { group: "The App", type: "flow", heading: "The same talk, without the dead ends.",
       intro: "The hexagon still leads. The app only steps in at the three places where the talk used to get stuck.",
