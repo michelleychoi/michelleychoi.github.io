@@ -2044,3 +2044,4 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 @media (max-width: 760px) { .menu-girl { --mr: 18.5px; --mw: 45px; left: -37px; width: calc(36px + var(--mr)); } .mg-in { left: 14.5px; top: 11px; } }
 @media (max-width: 369px) { .menu-girl { display: none; } } /* no room between the name and the menu */
 @media (prefers-reduced-motion: reduce) { .mg-in, .ph-bar nav:hover .mg-arm { animation: none; } .phases .mg-in { transition: none; } }
+#app[data-page="hexchange-object"] .yt-fac { background: transparent; } /* no dark fringe at the rounded corners of the cover */

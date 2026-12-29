@@ -71,8 +71,8 @@ addProject({
       caption: "One rotation to signal, a pulsing light until the other person answers, then six sides to the final reflection stage" },
 
     { group: "See It in Action", type: "youtube", heading: "Watch my final project video!", title: "Hexchange",
-      // poster: bob wants the 0:11 frame; until then YouTube's own thumbnail shows
-      url: "https://www.youtube.com/watch?v=PfVyPRqqPgU", poster: "", channel: "https://www.youtube.com/@mychoi1881", linkLabel: "More on my YouTube" },
+      // poster: bob's HEXCHANGE cover (2026-12-29); playX puts the play button on the glowing hexagon so it doesn't cover the name
+      url: "https://www.youtube.com/watch?v=PfVyPRqqPgU", poster: "assets/digital/hexchange/cover.jpg", playX: "73.7%", channel: "https://www.youtube.com/@mychoi1881", linkLabel: "More on my YouTube" },
 
     { group: "See It in Action", type: "link", kicker: "Next", to: "hexchange", button: "See the Hexchange app", src: "assets/digital/hexchange/cover-a.jpg", ratio: "16/10",
       body: "Testing the object showed where it stops helping. I designed a companion app around those gaps." }
