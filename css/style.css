@@ -2025,3 +2025,13 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .op-stl .sw{display:flex;gap:.55cqw}.op-stl .w-side .sw img{flex:1;min-width:0;height:2.9cqw;object-fit:cover;border-radius:.55cqw}
 .op-stl .w-side p{margin:0;font-size:1.3cqw;display:flex;gap:.8cqw;align-items:center;padding:.5cqw .7cqw;border-radius:.6cqw}.op-stl .w-side p em{width:1cqw;height:1cqw;border-radius:.25cqw;background:#dcd0c0}.op-stl .w-side p.on{background:#ecebfe;color:#3a36c9;font-weight:600}.op-stl .w-side p.on em{background:var(--ac)}
 .op-stl .plan canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* tiny doodle beside "Michelle Choi" in the top bar (brandGirl in app.js): mirrored and cut at the waist on the baseline, like on the home screen */
+.brand:has(.bg-wrap) { display: inline-flex; align-items: baseline; }
+.bg-wrap { position: relative; display: inline-block; width: 42px; height: 32px; margin: -14px 0 0 2px; overflow: hidden; }
+.brand-girl { position: absolute; left: -10px; top: 0; width: 56px; height: 58px; transform: scaleX(-1); color: var(--ink); --pg-hl: var(--paper); }
+@media (max-width: 760px) { /* no room beside the name on phones: she stands on top of "Choi" instead */
+  .brand:has(.bg-wrap) { position: relative; }
+  .bg-wrap { position: absolute; right: -2px; bottom: calc(100% - 4.5px); width: 32px; height: 24px; margin: 0; }
+  .brand-girl { left: -8px; width: 43px; height: 44.5px; }
+}

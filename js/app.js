@@ -121,6 +121,8 @@
     requestAnimationFrame(loop);
   }
 
+  // tiny doodle after "Michelle Choi" in the top bar on every page but the home screen (bob 2026-12-28); she waves when the name is hovered
+  const brandGirl = `<span class="bg-wrap" aria-hidden="true"><canvas class="brand-girl" data-small="1" data-tiny="1" data-thick="4" data-src="assets/girl-draw.png?v=202611231210d"></canvas></span>`;
   function girlByI(cv) {
     const sp = [...document.querySelectorAll(".cover2 .nm > span, .op-name .nm > span")].pop(); if (!sp) return;
     const wrap = document.createElement("div"); wrap.className = "gi-wrap"; wrap.setAttribute("aria-hidden", "true");
@@ -147,7 +149,7 @@
     img.onload = () => {
       const w = img.naturalWidth, h = img.naturalHeight;
       // data-small (one-page home): drawn big off screen, then scaled down in steps so the lines stay smooth at that size
-      const small = !!cv.dataset.small, k = devicePixelRatio >= 1.5 ? 5 : 9, vw = small ? Math.round(w / k) : w, vh = small ? Math.round(h / k) : h;
+      const small = !!cv.dataset.small, k = cv.dataset.tiny ? 1160 / 58 / Math.min(3, Math.max(2, devicePixelRatio)) : devicePixelRatio >= 1.5 ? 5 : 9, vw = small ? Math.round(w / k) : w, vh = small ? Math.round(h / k) : h;
       cv.width = vw; cv.height = vh;
       const o = document.createElement("canvas"); o.width = w; o.height = h;
       const oc = o.getContext("2d"); oc.drawImage(img, 0, 0);
@@ -185,6 +187,15 @@
       paintLayers(); draw(0);
       matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => setTimeout(() => { paintLayers(); draw(0); }, 30));
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      // top bar doodle: no idle loop, one wave each time the name is hovered
+      if (cv.dataset.tiny) {
+        let on = false;
+        cv.closest("a")?.addEventListener("mouseenter", () => { if (on) return; on = true; const t0 = performance.now();
+          const wave = (now) => { const t = Math.max(0, now - t0) / 1000; if (t >= 1.4 || !cv.isConnected) { draw(0); on = false; return; }
+            draw(-7 * Math.sin((Math.PI * t) / 1.4) * Math.sin((2 * Math.PI * t) / 0.7)); requestAnimationFrame(wave); };
+          requestAnimationFrame(wave); });
+        return;
+      }
       // two small waves (about 1.4s), then a longer pause; eased in and out so it never snaps (toned down 2026-11-23)
       const t0 = performance.now() + 2300; // after the fade-in (CSS girl-swoop, .35s + 1.8s)
       const step = (now) => {
@@ -371,7 +382,7 @@
   // Same bar as the overview screens (brand left, plain mono links right), kept on screen while the page scrolls
   function header(active) {
     const tab = (id, label) => `<a href="#${id}"${active === id ? ' class="on" aria-current="page"' : ""}>${label}</a>`;
-    return `<header class="ph-bar is-page"><a class="brand" href="#" data-home="0">${esc(S.name)}</a>
+    return `<header class="ph-bar is-page"><a class="brand" href="#" data-home="0">${esc(S.name)}${brandGirl}</a>
       <nav class="mono" aria-label="Sections">${tab("digital", esc(S.tabs.digital.label))}${tab("physical", esc(S.tabs.physical.label))}${tab("about", "About")}</nav></header>`;
   }
   const footer = () => `<footer><div class="wrap mono muted">
@@ -459,7 +470,7 @@
       ${featured("digital", 1)}
       ${phase("physical", 2)}
       <section class="phase ph-about" aria-label="About">${aboutBody()}${footer()}</section>
-      <div class="ph-bar"><a class="brand" href="#" data-go="0">${esc(S.name)}</a>
+      <div class="ph-bar"><a class="brand" href="#" data-go="0">${esc(S.name)}${brandGirl}</a>
         <nav class="mono" aria-label="Sections"><a href="#digital" data-go="1">${esc(S.tabs.digital.label)}</a><a href="#physical" data-go="2">${esc(S.tabs.physical.label)}</a><a href="#about" data-go="3">About</a></nav></div>
       <nav class="ph-dots" aria-label="Screens">${["Cover", S.tabs.digital.label, S.tabs.physical.label, "About"].map((l, k) => `<a href="#" data-go="${k}" aria-label="${esc(l)}"><i></i><span class="mono">${esc(l)}</span></a>`).join("")}</nav>
     </main>`;
@@ -496,7 +507,7 @@
     </div></div></section>
       ${old(".ph-physical")}
       ${old(".ph-about")}
-      <div class="ph-bar"><a class="brand" href="#" data-go="0">${esc(S.name)}</a>
+      <div class="ph-bar"><a class="brand" href="#" data-go="0">${esc(S.name)}${brandGirl}</a>
         <nav class="mono" aria-label="Sections">${tabs.map(([k, l], n) => `<a href="#${k}" data-go="${n}"${n === homePhase ? ' class="on"' : ""}>${esc(l)}</a>`).join("")}</nav></div>
       <nav class="ph-dots" aria-label="Screens">${tabs.map(([k, l], n) => `<a href="#${k}" data-go="${n}" aria-label="${esc(l)}"><i></i><span class="mono">${esc(l)}</span></a>`).join("")}</nav>
     </main>`;
@@ -1433,6 +1444,7 @@
       if (op && CURSOR_DOTS && fine) cursorDots(op, ".op-card, .ph-bar, .ph-dots, .phase:not(.ph-one)"); // rainbow dots everywhere on the page except over the project covers (bob 2026-12-27)
       const pg = document.querySelector(".peek-girl[data-src]");
       if (pg) { girlByI(pg); peekGirl(pg); }
+      document.querySelectorAll(".brand-girl").forEach(peekGirl);
       const orb = document.getElementById("orb");
       if (orb) Glyphs.orb(orb);
     }
