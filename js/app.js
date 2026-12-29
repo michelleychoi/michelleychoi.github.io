@@ -70,7 +70,7 @@
   // soft dots on an even grid that fade in only within a small round patch around the mouse; how fast
   // and how deeply they breathe follows the mouse speed, and they settle back out about a second after it stops (bob 2026-12-08)
   // covers: selector of the project covers on the one-page home. Dots spill over a cover's edges and fizzle out
-  // toward its middle, and glow bigger and brighter near an edge so they get noticed (bob 2026-12-29)
+  // toward its middle, same size and brightness as everywhere else (bob 2026-12-29: no boost near the edges)
   // avoid: selector the dots stay away from altogether (menu, side dots, the other screens)
   function cursorDots(home, covers, avoid) {
     const cv = document.createElement("canvas"); cv.className = "cdots"; cv.setAttribute("aria-hidden", "true");
@@ -97,7 +97,7 @@
     };
     size(); addEventListener("resize", size);
     matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => setTimeout(size, 30));
-    let near = 0, mx = -999, my = -999, lx = null, ly = null, energy = 0, beat = 0, last = performance.now();
+    let mx = -999, my = -999, lx = null, ly = null, energy = 0, beat = 0, last = performance.now();
     let cx = null, cy = null;
     const track = (el) => {
       if (avoid && el?.closest?.(avoid)) { mx = my = -999; lx = ly = null; return; }
@@ -115,28 +115,21 @@
       if (!cv.isConnected) { removeEventListener("resize", size); return; }
       const dt = Math.min(0.05, (now - last) / 1000); last = now; energy *= Math.pow(0.3, dt);
       beat += dt * (1.2 + energy * 7); // breathes faster the faster the mouse moves
-      const depth = calm ? 0 : 0.12 + energy * 0.45, R0 = 52 + energy * 58; // a tight round patch (bob: thinner)
-      let want = 0; // how close the mouse is to a cover's edge, from either side: 1 on the edge, 0 from 90px away
-      for (const q of rects) {
-        const ox = Math.max(q.l - mx, mx - q.r), oy = Math.max(q.t - my, my - q.b);
-        const e = ox > 0 || oy > 0 ? Math.hypot(Math.max(0, ox), Math.max(0, oy)) : -Math.max(ox, oy);
-        want = Math.max(want, 1 - e / 90);
-      }
-      near += (want - near) * 0.15; const R = R0 + near * 46;
+      const depth = calm ? 0 : 0.12 + energy * 0.45, R = 52 + energy * 58; // a tight round patch (bob: thinner)
       ctx.clearRect(0, 0, W, H); tctx?.clearRect(0, 0, W, H);
       if (covers && cx !== null && now - rectAt > 300) { rectAt = now; measure(); }
       for (const g of dots) {
         const d = Math.hypot(g.x - mx, g.y - my);
         let target = 0;
-        if (d < R) { const f = 1 - d / R; target = f * f * (3 - 2 * f) * Math.max(0.45 + 0.55 * energy, near); }
+        if (d < R) { const f = 1 - d / R; target = f * f * (3 - 2 * f) * (0.45 + 0.55 * energy); }
         g.a += (target - g.a) * (target > g.a ? 0.22 : 0.05);
         if (g.a < 0.01) continue;
         const on = rects.find((q) => g.x > q.l && g.x < q.r && g.y > q.t && g.y < q.b), c = on ? tctx : ctx;
         let k = 1; // 1 at the cover's edge, 0 once EDGE px in
         if (on) { k = 1 - Math.min(g.x - on.l, on.r - g.x, g.y - on.t, on.b - g.y) / EDGE; if (k <= 0) continue; k = k * (2 - k); }
         const br = 1 + depth * Math.sin(beat + g.ph);
-        c.globalAlpha = Math.min(1, g.a * (MAXA + near * 0.32) * (0.8 + 0.2 * br)) * k; c.fillStyle = cols[g.c];
-        c.beginPath(); c.arc(g.x, g.y, Math.max(0.4, (1.2 + g.a * (2.4 + near * 2)) * g.s * br * (0.45 + 0.55 * k)), 0, 6.2832); c.fill();
+        c.globalAlpha = Math.min(1, g.a * MAXA * (0.8 + 0.2 * br)) * k; c.fillStyle = cols[g.c];
+        c.beginPath(); c.arc(g.x, g.y, Math.max(0.4, (1.2 + g.a * 2.4) * g.s * br), 0, 6.2832); c.fill();
       }
       ctx.globalAlpha = 1; requestAnimationFrame(loop);
     };
