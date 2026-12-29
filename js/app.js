@@ -36,7 +36,7 @@
   const GFI = "assets/digital/gamify/";
   function liveCover(img) {
     if (img.live !== "gfi") return "";
-    const ph = (c, f) => `<div class="gfi-ph ${c}"><img src="${GFI}screen-${f}.png?v=202612211510" alt="" loading="lazy"></div>`;
+    const ph = (c, f) => `<div class="gfi-ph ${c}"><img src="${GFI}screen-${f}-b.png" alt="" loading="lazy"></div>`;
     return `<div class="gfi-cover" role="img" aria-label="${esc(img.alt || "Go For It cover")}">
       <div class="gfi-t"><b>Go For It.</b><i>Gamify the Mundane Challenge</i></div>
       ${ph("l", "countdown")}${ph("m", "task-centered")}${ph("r", "leaderboard")}</div>`;
@@ -484,14 +484,14 @@
   }
 
   // Hexchange app cover (phone on a pale teal ombre): used on the home card and at the top of the Hexchange page. hexCover() animates it.
-  const hexPic = () => `<div class="op-ph"><div class="op-scr"><div class="op-strip">${["hexchange-home", "hexchange", "hexchange-reflect", "hexchange-home"].map((f) => `<img src="assets/home/${f}.jpg?v=2" alt="">`).join("")}</div></div></div>`;
+  const hexPic = () => `<div class="op-ph"><div class="op-scr"><div class="op-strip">${["hexchange-home", "hexchange", "hexchange-reflect", "hexchange-home"].map((f) => `<img src="assets/home/${f}-2.jpg" alt="">`).join("")}</div></div></div>`;
 
   // ---------- one-page home (ONE_PAGE) ----------
   // Covers carry no text of their own: app screens on a soft ombre, or the render. White title fades in on hover, always on where there is no hover.
   function onePage() {
     const parts = S.name.trim().split(" "), last = parts.length > 1 ? parts.pop() : "";
     const pic = {
-      "gamify-the-mundane": ["gfi", ["l", "m", "r"].map((c, k) => `<div class="op-ph ${c}">${c === "m" ? `<div class="op-deck"><img src="assets/home/gfi-2-base.jpg" alt="">${[3, 2, 1].map((n) => `<div class="op-dare" data-n="${n}"><img src="assets/home/gfi-dare-${n}.webp" alt=""><i class="x"></i></div>`).join("")}</div>` : `<img src="assets/home/gfi-${k + 1}.jpg" alt="">`}</div>`).join("")],
+      "gamify-the-mundane": ["gfi", ["l", "m", "r"].map((c, k) => `<div class="op-ph ${c}">${c === "m" ? `<div class="op-deck"><img src="assets/home/gfi-2-base-b.jpg" alt="">${[3, 2, 1].map((n) => `<div class="op-dare" data-n="${n}"><img src="assets/home/gfi-dare-${n}.webp" alt=""><i class="x"></i></div>`).join("")}</div>` : `<img src="assets/home/gfi-${k + 1}b.jpg" alt="">`}</div>`).join("")],
       "hexchange": ["hex", hexPic()],
       "statler-hotel-redesign": ["photo op-stl", STL_PIC]
     };
@@ -1040,6 +1040,14 @@
       // decisions: "on the object" -> "in the app" pairs, one card each (Hexchange app, 2026-12-21)
       case "decisions": return `<div class="s-block dc">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="dc-list">${s.items.map((it, i) => `<div class="dc-it"><span class="mono dc-n">0${i + 1}</span><h3>${esc(it.title)}</h3><div class="dc-pair"><div class="dc-a"><span class="mono dc-k">${esc(s.leftLabel || "On the object")}</span><p>${txt(it.object)}</p></div><span class="dc-arrow" aria-hidden="true">→</span><div class="dc-b"><span class="mono dc-k">${esc(s.rightLabel || "In the app")}</span><p>${txt(it.app)}</p></div></div></div>`).join("")}</div></div>`;
       // youtube: embedded video (privacy-enhanced). url = any YouTube watch/share link; no url = placeholder box + optional channel link (Hexchange, 2026-12-21)
+      // gaps: each gap from testing beside the screen that fixes it, sides alternating (Hexchange app, 2026-12-29)
+      case "gaps": return `<div class="s-block gp"${s.id ? ` id="${esc(s.id)}"` : ""}><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p>${s.items.map((it, i) => `<div class="gp-row"><div class="gp-t"><div class="gp-gap"><span class="gp-k">Gap ${i + 1}</span><h3>${esc(it.gap)}</h3><p>${txt(it.proof)}</p></div><i class="gp-down" aria-hidden="true">↓</i><div class="gp-fix"><span class="gp-k">In the app</span><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div></div><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy"></div></div>`).join("")}</div>`;
+      // flow: the same talk step by step, before and after; stuck: true marks where it breaks, fix: true where the app steps in
+      case "flow": return `<div class="s-block fl"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p>${s.lanes.map((l, n) => `<div class="fl-lane${n ? " fl-new" : ""}"><b class="fl-h">${esc(l.title)}</b><ol>${l.steps.map((t) => `<li class="${t.stuck ? "stuck" : t.fix ? "fix" : ""}"><p>${txt(t.text)}</p>${t.stuck || t.fix ? `<span>${esc(t.stuck || t.fix)}</span>` : ""}</li>`).join("")}</ol></div>`).join("")}</div>`;
+      // mistake: a before and an after screen with what changed between them
+      case "mistake": return `<div class="s-block mk"><div class="mk-t"><h2>${esc(s.heading)}</h2>${s.body.map((p) => `<p>${txt(p)}</p>`).join("")}</div><div class="mk-s">${[s.before, s.after].map((it) => `<figure><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.label)}" loading="lazy"></div><figcaption><b>${esc(it.label)}</b>${esc(it.text)}</figcaption></figure>`).join(`<i class="mk-a" aria-hidden="true">→</i>`)}</div></div>`;
+      // options: versions side by side with a pro and a con each, the winner marked
+      case "options": return `<div class="s-block opt"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="opt-row">${s.items.map((it) => `<div class="opt-it${it.pick ? " pick" : ""}">${s.phones ? `<div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy"></div>` : `<img class="opt-img" src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy">`}<h3>${esc(it.title)}${it.pick ? `<em>My pick</em>` : ""}</h3><p class="pro">${txt(it.pro)}</p><p class="con">${txt(it.con)}</p></div>`).join("")}</div></div>`;
       case "youtube": {
         const m = String(s.url || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
         // facade: thumbnail (s.poster, else YouTube's) + play button; click swaps in the player, autoplaying in place (Hexchange 2026-12-24)

@@ -33,9 +33,9 @@ addProject({
     { group: "The Solution", type: "solution", heading: "A dare game you play with your friends.",
       intro: "Go For It turns meeting new people into a weekly game. Three ideas carry the whole thing:",
       items: [
-        { title: "A surprise dare with a timer", body: "A card arrives when you least expect it. You have 15 minutes to go for it, or pass and lose points.", src: "assets/digital/gamify/screen-task-centered.png?v=202612211510" },
-        { title: "A leaderboard with friends", body: "Every dare you finish earns points, and your group races to the top each week.", src: "assets/digital/gamify/screen-leaderboard.png?v=202612211510" },
-        { title: "The winner writes the dares", body: "Winner of the Week unlocks the Task Generator and writes everyone's next round.", src: "assets/digital/gamify/screen-generator.png?v=202612211510" }
+        { title: "A surprise dare with a timer", body: "A card arrives when you least expect it. You have 15 minutes to go for it, or pass and lose points.", src: "assets/digital/gamify/screen-task-centered-b.png" },
+        { title: "A leaderboard with friends", body: "Every dare you finish earns points, and your group races to the top each week.", src: "assets/digital/gamify/screen-leaderboard-b.png" },
+        { title: "The winner writes the dares", body: "Winner of the Week unlocks the Task Generator and writes everyone's next round.", src: "assets/digital/gamify/screen-generator-b.png" }
       ]},
     // Early sketch on the left, pitch board on the right (sideFirst)
     { group: "Early Exploration", type: "split", sideFirst: true, heading: "It started as a dare between friends.", intro: "My first lo-fi flow, annotated with notes and open questions from the pitch, next to an early sketch.",
@@ -110,7 +110,7 @@ addProject({
           ],
           after: "A ++**leaderboard with friends**++ stuck: it's social, it resets every week so anyone can win, and the Winner of the Week writing the next dares makes first place worth fighting for." }
       ],
-      shot: "assets/digital/gamify/screen-leaderboard.png?v=202612211510" },
+      shot: "assets/digital/gamify/screen-leaderboard-b.png" },
     // Clickable prototype (proto/gamify.html). To use a Figma link instead, swap this for:
     // { type: "figma", heading: "Interactive Prototype", url: "https://www.figma.com/..." },
     // live: tag on the phone; tapNote: handwritten hint; shift: page background fades to light lilac here

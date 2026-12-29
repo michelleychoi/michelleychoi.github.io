@@ -29,39 +29,46 @@ addProject({
       src: "assets/digital/hexchange/cover-michelle.jpg", ratio: "2204/1268", to: "hexchange-object", button: "Read the product case study",
       body: "Hexchange is a hexagonal object I designed and built with an Arduino. Its six sides stand for six stages of a conversation.",
       points: ["One rotation signals that you want to talk.", "The light pulses until the other person answers with a rotation.", "Together you rotate through the six sides until you reach the final reflection stage."] },
-    { group: "The Physical Product", type: "safety", heading: "Where the object stops helping.",
-      intro: "Testing the final product showed three gaps that a light in the room can't fix on its own. They became the brief for the app.",
+    { group: "The App", type: "gaps", id: "try-proto", heading: "Three gaps, three screens.",
+      intro: "Testing the final product showed three things a light in the room can't fix on its own. Each one became a screen in the app.",
       items: [
-        { title: "No clear ending", body: "Testers didn't know when they were finished: \"wouldn't it just keep rotating?\"" },
-        { title: "You have to be in the room", body: "The pulsing light only works if the other person is there to see it." },
-        { title: "Nothing is remembered", body: "Once the lights go off, whatever you agreed on is gone." }
+        { gap: "You have to be in the room", proof: "The pulsing light only works if the other person is there to see it.", title: "Ask to talk, from anywhere", body: "Holding the ring does the same thing as one rotation. Hexchange starts pulsing at home, and Elliot gets a gentle note he can answer when he's ready.", src: "assets/home/hexchange-home-2.jpg" },
+        { gap: "No clear ending", proof: "Testers didn't know when they were finished: \"wouldn't it just keep rotating?\"", title: "See how far you've come", body: "Each rotation fills one side of the ring, the same way the lights do. You always know which of the six stages you're in and how many are left.", src: "assets/home/hexchange-2.jpg" },
+        { gap: "Nothing is remembered", proof: "Once the lights go off, whatever you agreed on is gone.", title: "Reflect, then save it", body: "The last side is a real ending. Both people confirm one shared agreement, each writes a private note, and they can set a check-in.", src: "assets/home/hexchange-reflect-2.jpg" }
+      ]},
+    { group: "The App", type: "flow", heading: "The same talk, without the dead ends.",
+      intro: "The hexagon still leads. The app only steps in at the three places where the talk used to get stuck.",
+      lanes: [
+        { title: "Only the hexagon", steps: [{ text: "Sophie rotates it to say she wants to talk." }, { text: "The light pulses.", stuck: "Elliot isn't home" }, { text: "Elliot rotates it back." }, { text: "They rotate through six sides.", stuck: "Are we done?" }, { text: "The lights go off.", stuck: "Nothing is saved" }] },
+        { title: "The hexagon and the app", steps: [{ text: "Sophie rotates it, or holds the ring in the app." }, { text: "The light pulses.", fix: "Elliot gets a note too" }, { text: "Elliot answers when he's ready." }, { text: "They rotate through six sides.", fix: "The ring shows what's left" }, { text: "They reflect together.", fix: "One agreement, saved" }] }
       ]},
 
-    { group: "From Object to App", type: "decisions", heading: "Every app decision starts with the object.",
-      intro: "I didn't want the app to replace the hexagon. So for each feature, I started from something the object already does, or something testing taught me about it.",
+    { group: "From Object to App", type: "decisions", heading: "The object makes the decisions.",
+      intro: "I didn't want the app to replace the hexagon, so I started from what the object already does.",
       items: [
-        { title: "The hexagon is the controller", object: "Rotation is the only input. Grabbing and turning it scored about 4 out of 5 for engagement.", app: "There's no \"next\" button. The app only moves forward when you rotate the hexagon, so your hands stay on the object." },
-        { title: "No pressure to answer", object: "The light pulses and waits until the other person rotates back, whenever they're ready.", app: "Asking to talk sends a gentle note, not a demand. It waits too, with no read receipts or countdown." },
-        { title: "No scripts", object: "Testers found written prompts fairly unhelpful, so the final hexagon dropped them.", app: "My first screens had a prompt card. I took it out: each stage only shows its name, whose turn it is, and what to do with the hexagon." },
-        { title: "Six lights, one ring", object: "An LED light scale changes as you move through the six sides.", app: "A six-part hexagon ring fills in the same order, so a glance at the phone matches what's on the table." },
-        { title: "A real ending", object: "The sixth side is reflection, but testers still weren't sure when they were done.", app: "Reflection becomes a clear last screen: both people confirm one shared agreement, write a private note, and can set a check-in." },
-        { title: "Calmer as you go", object: "A tester loved the idea of colors \"getting more calming as you rotate.\" The handles are soft and rounded.", app: "Each finished stage gets a lighter shade of cobalt, and the ring has rounded corners like the handles." }
+        { title: "The hexagon is the controller", object: "Rotation is the only input. Grabbing and turning it scored about 4 out of 5 for engagement.", app: "There's no \"next\" button. The app only moves forward when you rotate the hexagon." },
+        { title: "No pressure to answer", object: "The light pulses and waits until the other person rotates back.", app: "Asking to talk sends a gentle note. It waits too, with no read receipts or countdown." },
+        { title: "Calmer as you go", object: "A tester loved the idea of colors \"getting more calming as you rotate.\"", app: "Each finished stage gets a lighter shade of cobalt." }
       ]},
+    { group: "From Object to App", type: "mistake", heading: "I brought back something testers didn't want.",
+      body: ["Testers found the written prompts on my earlier prototype fairly unhelpful, so the final hexagon dropped them. Then I put a prompt card right in the middle of my first app screens.", "I took it out. Now the card only says what comes next and what to do with the hexagon, and **the words are up to the two people talking.**"],
+      before: { label: "Before", text: "A prompt tells you what to say", src: "assets/digital/hexchange/dir-paper.jpg" },
+      after: { label: "After", text: "The card tells you what to do next", src: "assets/home/hexchange-2.jpg" } },
 
-    { group: "The App", type: "solution", id: "try-proto", heading: "Start, rotate, reflect.",
-      intro: "Three screens carry the whole conversation, each one mirroring a moment on the hexagon.",
+    { group: "Designing the Look", type: "options", phones: true, heading: "Three directions.",
+      intro: "I mocked up the same early screen in three styles, back when it still had the prompt card.",
       items: [
-        { title: "Ask to talk", body: "The same signal as one rotation. Hexchange starts pulsing at home, and Elliot gets a gentle note, so he can answer when he's ready.", src: "assets/home/hexchange-home.jpg" },
-        { title: "Rotate together", body: "Each rotation moves both phones to the next side. The ring fills in like the lights, so the phone can stay face down.", src: "assets/home/hexchange.jpg?v=2" },
-        { title: "Reflect, then save it", body: "The last side is reflection. Both people confirm one shared agreement, and each writes a private note.", src: "assets/home/hexchange-reflect.jpg" }
+        { title: "Paper & Cobalt", pick: true, src: "assets/digital/hexchange/dir-paper.jpg", pro: "Matches the Hexchange brand, so the app and object feel like one product", con: "The quietest of the three" },
+        { title: "Afterglow", src: "assets/digital/hexchange/dir-afterglow.jpg", pro: "Glows like the real lights", con: "Dark and intense for a talk that's already tense" },
+        { title: "Clay & Shade", src: "assets/digital/hexchange/dir-clay.jpg", pro: "Soft, raised shapes like the handles", con: "Low contrast, so buttons and cards blend in" }
       ]},
-
-    { group: "Designing the Look", type: "image", heading: "Three directions.", src: "assets/digital/hexchange/directions-v2.jpg", ratio: "1352/928", maxWidth: "820px",
-      intro: "I mocked up three visual directions on the same screen. **Paper & Cobalt** won because it matches the Hexchange brand, so the app and the object feel like one product. These early versions still had a written prompt, which I later removed.",
-      caption: "Paper & Cobalt, Afterglow (dark, glowing), and Clay & Shade (soft, raised forms)" },
-    { group: "Designing the Look", type: "image", heading: "Getting the ring right.", src: "assets/digital/hexchange/ring-iterations.jpg", ratio: "1760/580",
-      intro: "The ring is the heart of the app, so it took a few rounds. Separate lines left awkward corners where the stages met. Gaps between stages felt broken, like the conversation had stopped. The final ring is **one continuous line** with rounded corners, where each finished stage is its own shade, deep to light.",
-      caption: "Three versions of the stage ring on the live screen" },
+    { group: "Designing the Look", type: "options", heading: "Getting the ring right.",
+      intro: "The ring is the heart of the app, so it took a few rounds.",
+      items: [
+        { title: "Separate lines", src: "assets/digital/hexchange/ring-1.jpg", pro: "Simple, and each side is easy to count", con: "Awkward corners where the stages meet" },
+        { title: "Gaps between stages", src: "assets/digital/hexchange/ring-2.jpg", pro: "Each stage gets its own shade", con: "Feels broken, like the conversation stopped" },
+        { title: "One continuous line", pick: true, src: "assets/digital/hexchange/ring-3.jpg", pro: "Flows from one stage to the next, deep to light", con: "Stages are less separate, so the pills below name them" }
+      ]},
 
     { group: "Reflection", type: "learnings", heading: "What I learned:",
       items: [
