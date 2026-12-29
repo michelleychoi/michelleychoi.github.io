@@ -25,8 +25,8 @@ addProject({
       { label: "Pain point", para: true, value: "Hexchange works when both people are in the room. But hard conversations rarely start that way: one person is ready, the other is somewhere else, and nobody knows when the talk is actually over." }
     ]},
 
-    { group: "The Physical Product", type: "link", feature: true, heading: "What is Hexchange?", alt: "A hand holding the glowing Hexchange hexagon",
-      src: "assets/digital/hexchange/cover.jpg", ratio: "2204/1268", to: "hexchange-object", button: "Read the product case study",
+    { group: "The Physical Product", type: "link", feature: true, heading: "What is Hexchange?", alt: "Three Hexchanges being turned, each lit a different color, with arrows showing the rotation",
+      src: "assets/digital/hexchange/three-turns.jpg", ratio: "1316/691", to: "hexchange-object", button: "Read the product case study",
       body: "Hexchange is a hexagonal object I designed and built with an Arduino. Its six sides stand for six stages of a conversation.",
       points: ["One rotation signals that you want to talk.", "The light pulses until the other person answers with a rotation.", "Together you rotate through the six sides until you reach the final reflection stage."] },
     { group: "The Physical Product", type: "safety", heading: "Where the object stops helping.",
