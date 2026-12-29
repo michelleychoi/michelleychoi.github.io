@@ -13,7 +13,7 @@ addProject({
   role: "Designer",
   tools: "Arduino, Grove, Rhino, 3D printing",
   summary: "Hexchange is an interactive conversation tool for two people. Rotating its hexagonal form signals that you want to talk and moves you both through six conversation stages, while an LED light scale responds as you go.",
-  cover: { src: "assets/digital/hexchange/cover-real.jpg", ratio: "2204/1268", alt: "Hexchange: a hand holding the glowing hexagon, with the line Turn the tension into connection" },
+  cover: { src: "assets/digital/hexchange/cover-real-2.jpg", ratio: "2204/1268", alt: "Hexchange: a hand holding the glowing hexagon, with the line Turn the tension into connection" },
 
   sections: [
     { type: "brief", items: [
@@ -72,7 +72,7 @@ addProject({
 
     { group: "See It in Action", type: "youtube", heading: "Watch my final project video!", title: "Hexchange",
       // poster: bob's HEXCHANGE cover (2026-12-29); playX puts the play button on the glowing hexagon so it doesn't cover the name
-      url: "https://www.youtube.com/watch?v=PfVyPRqqPgU", poster: "assets/digital/hexchange/cover-real.jpg", playX: "74.2%", channel: "https://www.youtube.com/@mychoi1881", linkLabel: "More on my YouTube" },
+      url: "https://www.youtube.com/watch?v=PfVyPRqqPgU", poster: "assets/digital/hexchange/cover-real-2.jpg", playX: "76.2%", channel: "https://www.youtube.com/@mychoi1881", linkLabel: "More on my YouTube" },
 
     { group: "See It in Action", type: "link", kicker: "Next", to: "hexchange", button: "See the Hexchange app", src: "assets/digital/hexchange/cover-a.jpg", ratio: "16/10",
       body: "Testing the object showed where it stops helping. I designed a companion app around those gaps." }
