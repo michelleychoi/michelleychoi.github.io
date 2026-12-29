@@ -2026,12 +2026,19 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .op-stl .w-side p{margin:0;font-size:1.3cqw;display:flex;gap:.8cqw;align-items:center;padding:.5cqw .7cqw;border-radius:.6cqw}.op-stl .w-side p em{width:1cqw;height:1cqw;border-radius:.25cqw;background:#dcd0c0}.op-stl .w-side p.on{background:#ecebfe;color:#3a36c9;font-weight:600}.op-stl .w-side p.on em{background:var(--ac)}
 .op-stl .plan canvas{position:absolute;inset:0;width:100%;height:100%}
 
-/* tiny doodle beside "Michelle Choi" in the top bar (brandGirl in app.js): mirrored and cut at the waist on the baseline, like on the home screen */
-.brand:has(.bg-wrap) { display: inline-flex; align-items: baseline; }
-.bg-wrap { position: relative; display: inline-block; width: 42px; height: 32px; margin: -14px 0 0 2px; overflow: hidden; }
-.brand-girl { position: absolute; left: -10px; top: 0; width: 56px; height: 58px; transform: scaleX(-1); color: var(--ink); --pg-hl: var(--paper); }
-@media (max-width: 760px) { /* no room beside the name on phones: she stands on top of "Choi" instead */
-  .brand:has(.bg-wrap) { position: relative; }
-  .bg-wrap { position: absolute; right: -2px; bottom: calc(100% - 4.5px); width: 32px; height: 24px; margin: 0; }
-  .brand-girl { left: -8px; width: 43px; height: 44.5px; }
-}
+/* menuGirl (app.js): the doodle behind the left end of the menu. The mask cuts out the menu's rounded end, so she reads as standing behind it. */
+.menu-girl { --mr: 20px; --mw: 52.3px; position: absolute; left: -41px; top: -17px; bottom: 3px; width: calc(40px + var(--mr)); overflow: hidden; pointer-events: none;
+  -webkit-mask: radial-gradient(circle var(--mr) at 100% calc(17px + var(--mr) - 1px), transparent 97%, #000 100%); mask: radial-gradient(circle var(--mr) at 100% calc(17px + var(--mr) - 1px), transparent 97%, #000 100%); }
+.mg-in, .mg-in i { position: absolute; display: block; }
+.mg-in { left: 15px; top: 9px; width: var(--mw); aspect-ratio: 443 / 453; animation: mg-out .9s cubic-bezier(.22,1,.36,1) .7s both; }
+.mg-in i { inset: 0; background: var(--ink); -webkit-mask: url(../assets/home/menu-girl-body.webp) 0 0 / 100% 100% no-repeat; mask: url(../assets/home/menu-girl-body.webp) 0 0 / 100% 100% no-repeat; }
+.mg-in .mg-arm { -webkit-mask-image: url(../assets/home/menu-girl-arm.webp); mask-image: url(../assets/home/menu-girl-arm.webp); transform-origin: 29% 63.6%; }
+.ph-bar nav:hover .mg-arm { animation: mg-wave 1.4s ease-in-out; }
+@keyframes mg-out { from { translate: 46px 0; } }
+@keyframes mg-wave { 0%, 100% { rotate: 0deg; } 20%, 60% { rotate: 14deg; } 40%, 80% { rotate: -8deg; } }
+/* on the swipe-through home she stays hidden on the first screen (the big one is there) and slides out on Art & Making and About */
+.phases .mg-in { animation: none; transition: translate .8s cubic-bezier(.22,1,.36,1) .35s; }
+.phases[data-phase="0"] .mg-in { translate: 46px 0; transition-delay: 0s; }
+@media (max-width: 760px) { .menu-girl { --mr: 18.5px; --mw: 45px; left: -37px; width: calc(36px + var(--mr)); } .mg-in { left: 14.5px; top: 11px; } }
+@media (max-width: 369px) { .menu-girl { display: none; } } /* no room between the name and the menu */
+@media (prefers-reduced-motion: reduce) { .mg-in, .ph-bar nav:hover .mg-arm { animation: none; } .phases .mg-in { transition: none; } }
