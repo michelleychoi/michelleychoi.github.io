@@ -2045,3 +2045,17 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 @media (max-width: 369px) { .menu-girl { display: none; } } /* no room between the name and the menu */
 @media (prefers-reduced-motion: reduce) { .mg-in, .ph-bar nav:hover .mg-arm { animation: none; } .phases .mg-in { transition: none; } }
 #app[data-page="hexchange-object"] .yt-fac { background: transparent; } /* no dark fringe at the rounded corners of the cover */
+
+/* link card, feature version: the physical Hexchange, meant to make people want to know what it is first (bob 2026-12-29) */
+.lkf-card { overflow: hidden; border-radius: 18px; background: linear-gradient(120deg, #e4f2f5 0%, #c9e3ea 100%); box-shadow: 0 26px 50px -30px rgba(30,70,90,.55); }
+.lkf-img { display: block; overflow: hidden; aspect-ratio: 2/1; }
+#app .lkf-img img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0 !important; transition: scale .7s cubic-bezier(.22,1,.36,1); }
+.lkf-card:has(a:hover) .lkf-img img { scale: 1.025; }
+.lkf-txt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(22px, 3.4vw, 40px); color: #14323c; }
+#app .lkf-l h2 { margin: 0 0 10px; font-size: clamp(1.6rem, 2.7vw, 2.2rem); line-height: 1.1; letter-spacing: -.02em; color: #14323c; }
+.lkf-l p { margin: 0 0 20px; line-height: 1.55; }
+.lkf .lk-btn { background: #14323c; } .lkf .lk-btn:hover { background: #1f4a58; }
+.lkf ol { list-style: none; margin: 0; padding: 0; counter-reset: k; }
+.lkf li { counter-increment: k; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 13px 0; line-height: 1.45; } .lkf li + li { border-top: 1px solid rgba(20,50,60,.14); }
+.lkf li::before { content: counter(k); font-weight: 600; color: var(--hx, #2f7d92); }
+@media (max-width: 760px) { .lkf-img { aspect-ratio: 2204/1268; } .lkf-txt { grid-template-columns: minmax(0, 1fr); } }
