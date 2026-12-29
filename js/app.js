@@ -1406,24 +1406,32 @@
   window.addEventListener("resize", () => fitIntro());
 
   function reveal() {
-    const items = document.querySelectorAll(".grp > *, .pin-board");
+    // Hexchange app (2026-12-29): these sections come in piece by piece instead of as one block. Each gap is its own
+    // swipe (text from one side, phone from the other); side by side it is one row, stacked the two parts arrive separately.
+    const stacked = matchMedia("(max-width: 760px)").matches;
+    const PIECES = ".gp > h2, .gp > .s-intro, .fl > h2, .fl > .s-intro, .fl-lane, .mk-t, .mk-s, .opt > h2, .opt > .s-intro, .opt-it, " + (stacked ? ".gp-row > *" : ".gp-row");
+    const items = [...document.querySelectorAll(".grp > *, .pin-board")].flatMap((el) => { const inner = el.querySelectorAll(PIECES); return inner.length ? [...inner] : [el]; });
     if (!items.length) return;
     if (!("IntersectionObserver" in window)) return;
     const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.documentElement.classList.add("reveal-on");
     items.forEach((el) => el.classList.add("rv"));
     // everything that enters in the same moment slides in one after another, top to bottom
-    const io = new IntersectionObserver((es) => {
+    const seen = (es) => {
       if (JUMPING) return;
       es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        .forEach((e, i) => { e.target.style.transitionDelay = (i * (rm ? 80 : 140)) + "ms"; e.target.classList.add("in"); io.unobserve(e.target); });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    items.forEach((el) => io.observe(el));
-    jumpHooks.push(() => items.forEach((el) => { if (!el.classList.contains("in")) { io.unobserve(el); io.observe(el); } }));
+        .forEach((e, i) => { e.target.style.transitionDelay = (i * (rm ? 80 : 140)) + "ms"; e.target.classList.add("in"); ioFor(e.target).unobserve(e.target); });
+    };
+    const io = new IntersectionObserver(seen, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    // a gap waits until a good part of it is on screen, so the swipe is seen
+    const ioGap = new IntersectionObserver(seen, { threshold: stacked ? 0.35 : 0.5 });
+    const ioFor = (el) => el.closest(".gp-row") ? ioGap : io;
+    items.forEach((el) => ioFor(el).observe(el));
+    jumpHooks.push(() => items.forEach((el) => { if (!el.classList.contains("in")) { ioFor(el).unobserve(el); ioFor(el).observe(el); } }));
     // fast scrolls can jump right past a section: show anything already above the screen
     // only on the way DOWN, and not during a jump, so sections skipped by the jump still slide in when scrolled back up
     let lastY = scrollY;
-    const passed = () => { const down = scrollY > lastY; lastY = scrollY; if (JUMPING || !down) return; items.forEach((el) => { if (!el.classList.contains("in") && el.getBoundingClientRect().bottom < 0) { el.style.transitionDelay = "0ms"; el.classList.add("in"); io.unobserve(el); } }); };
+    const passed = () => { const down = scrollY > lastY; lastY = scrollY; if (JUMPING || !down) return; items.forEach((el) => { if (!el.classList.contains("in") && el.getBoundingClientRect().bottom < 0) { el.style.transitionDelay = "0ms"; el.classList.add("in"); ioFor(el).unobserve(el); } }); };
     addEventListener("scroll", passed, { passive: true });
   }
 
