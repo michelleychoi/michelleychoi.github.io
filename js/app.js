@@ -90,7 +90,7 @@
       cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       if (top) { top.width = cv.width; top.height = cv.height; tctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
       const cs = getComputedStyle(document.documentElement);
-      cols = ["--s-pink", "--s-yellow", "--s-purple", "--s-blue"].map((v) => cs.getPropertyValue(v).trim() || "#888");
+      cols = ["--d-1", "--d-2", "--d-3", "--d-4"].map((v) => cs.getPropertyValue(v).trim() || "#888");
       dots = [];
       for (let y = 0; y < H; y += CELL) for (let x = 0; x < W; x += CELL)
         dots.push({ x: x + CELL / 2, y: y + CELL / 2, a: 0, c: Math.floor(Math.random() * 4), ph: Math.random() * 6.28, s: 1 }); // even grid (bob liked the grid)
@@ -174,7 +174,7 @@
         return (x.match(/\d+/g) || [0, 0, 0]).slice(0, 3).map(Number); };
       const paintLayers = () => {
         const cs = getComputedStyle(cv), ink = rgb(cs.color), hl = rgb(cs.getPropertyValue("--pg-hl") || "#fff");
-        const rainbow = ["--s-pink", "--s-yellow", "--s-purple", "--s-blue"].map((v) => rgb(cs.getPropertyValue(v) || "#888"));
+        const rainbow = ["--d-1", "--d-2", "--d-3", "--d-4"].map((v) => rgb(cs.getPropertyValue(v) || "#888"));
         const bd = body.getContext("2d").createImageData(w, h), ad = arm.getContext("2d").createImageData(w, h);
         for (let j = 0; j < src.length; j += 4) {
           const a = src[j + 3]; if (!a) continue;
