@@ -36,8 +36,8 @@ addProject({
         "Underwhelming, hard-to-notice grand staircase",
         "Grouped open seating arrangement"
       ],
-        src: "assets/digital/statler/plan-before-base.jpg?v=202611302230", ratio: "1414/980", draw: { layer: "assets/digital/statler/plan-before-arrows.png?v=202611302230", dist: "assets/digital/statler/plan-before-dist.png?v=202611302230" }, caption: "The original layout and how guests moved through it",
-        back: { src: "assets/digital/statler/floorplan-before.jpg?v=202611230810", ratio: "1414/980", alt: "The original layout with my handwritten notes" },
+        src: "assets/digital/statler/plan-before-base-cream.jpg", ratio: "1414/980", draw: { layer: "assets/digital/statler/plan-before-arrows.png?v=202611302230", dist: "assets/digital/statler/plan-before-dist.png?v=202611302230" }, caption: "The original layout and how guests moved through it",
+        back: { src: "assets/digital/statler/floorplan-before-cream.jpg", ratio: "1414/980", alt: "The original layout with my handwritten notes" },
         flipLabel: "Original floorplan. Press to flip to my annotated notes.", flipHint: "↻ Click the plan to see my notes", flipBackHint: "↻ Click to flip back" }
     ]},
     { group: "The Original Space", type: "gallery", heading: "The Lounge Today", columns: 2, justify: true, images: [
@@ -81,7 +81,7 @@ addProject({
           "**Wall replaced with wooden slat partition** to open up entrance and draw first timers inward",
           "**Separate staff route**"
         ],
-        src: "assets/digital/statler/plan-final-base.jpg?v=202611302230", ratio: "2952/1596", draw: { layer: "assets/digital/statler/plan-final-arrows.png?v=202611302230", dist: "assets/digital/statler/plan-final-dist.png?v=202611302230" }, caption: "Circulation from the entrance, past the café and stairs, to the bar" }
+        src: "assets/digital/statler/plan-final-base-cream.jpg", ratio: "2232/1313", draw: { layer: "assets/digital/statler/plan-final-arrows-cream.png", dist: "assets/digital/statler/plan-final-dist-cream.png" }, caption: "Circulation from the entrance, past the café and stairs, to the bar" }
     ]},
     // progression table: stages across the top, area names down the left (bob, 2026-11-30)
     { group: "The Final Design", type: "progress", heading: "From Today to Final",
