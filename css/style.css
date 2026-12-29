@@ -1885,6 +1885,7 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 /* ---------- one-page home (ONE_PAGE in app.js, bob 2026-12-27): small cover, then big / big / small project covers ---------- */
 .op-page { position: relative; min-height: 100vh; min-height: 100svh; }
 .op-page > .cdots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.op-page > .cdots.over { z-index: 2; } /* the dots that spill over the edges of a cover */
 /* the menu shows on every screen; on the first one the brand hides (the big name is right there) */
 .one-page .phases .ph-bar { opacity: 1; transform: none; pointer-events: none; }
 .one-page .phases .ph-bar nav, .one-page .phases .ph-bar .brand { pointer-events: auto; }

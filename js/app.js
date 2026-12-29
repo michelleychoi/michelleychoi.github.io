@@ -69,15 +69,26 @@
   // baseline and on her left side. Sizes are in the name's font size so she scales with it; re-placed on resize.
   // soft dots on an even grid that fade in only within a small round patch around the mouse; how fast
   // and how deeply they breathe follows the mouse speed, and they settle back out about a second after it stops (bob 2026-12-08)
-  // avoid: selector the dots stay away from (the project covers on the one-page home)
-  function cursorDots(home, avoid) {
+  // covers: selector of the project covers on the one-page home. Dots spill over a cover's edges and fizzle out
+  // toward its middle, and glow bigger and brighter near an edge so they get noticed (bob 2026-12-29)
+  // avoid: selector the dots stay away from altogether (menu, side dots, the other screens)
+  function cursorDots(home, covers, avoid) {
     const cv = document.createElement("canvas"); cv.className = "cdots"; cv.setAttribute("aria-hidden", "true");
     home.insertBefore(cv, home.firstChild);
+    // dots over a cover need their own layer on top; the rest stay behind the text
+    const top = covers ? cv.cloneNode() : null, EDGE = 84; // EDGE: how far in from a cover's edge the dots reach, px
+    if (top) { top.classList.add("over"); home.appendChild(top); }
+    const tctx = top?.getContext("2d"); let rects = [], rectAt = 0;
+    const measure = () => {
+      const h = home.getBoundingClientRect();
+      rects = [...home.querySelectorAll(covers)].map((el) => { const b = el.getBoundingClientRect(); return { l: b.left - h.left, t: b.top - h.top, r: b.right - h.left, b: b.bottom - h.top }; });
+    };
     const ctx = cv.getContext("2d"), CELL = 28, MAXA = 0.68; // was .55; a touch more saturated (bob 2026-12-13)
     let W = 0, H = 0, DPR = 1, dots = [], cols = [];
     const size = () => {
       const r = home.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(2, devicePixelRatio || 1);
       cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      if (top) { top.width = cv.width; top.height = cv.height; tctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
       const cs = getComputedStyle(document.documentElement);
       cols = ["--s-pink", "--s-yellow", "--s-purple", "--s-blue"].map((v) => cs.getPropertyValue(v).trim() || "#888");
       dots = [];
@@ -86,7 +97,7 @@
     };
     size(); addEventListener("resize", size);
     matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => setTimeout(size, 30));
-    let mx = -999, my = -999, lx = null, ly = null, energy = 0, beat = 0, last = performance.now();
+    let near = 0, mx = -999, my = -999, lx = null, ly = null, energy = 0, beat = 0, last = performance.now();
     let cx = null, cy = null;
     const track = (el) => {
       if (avoid && el?.closest?.(avoid)) { mx = my = -999; lx = ly = null; return; }
@@ -97,24 +108,35 @@
     home.addEventListener("pointermove", (e) => { cx = e.clientX; cy = e.clientY; track(e.target); });
     // on a scrolling page the dots keep following the mouse while the page moves under it
     const onScroll = () => { if (!cv.isConnected) removeEventListener("scroll", onScroll, true); else if (cx !== null) track(document.elementFromPoint(cx, cy)); };
-    if (avoid) addEventListener("scroll", onScroll, { passive: true, capture: true }); // capture: the screen scrolls, not the window
+    if (covers) addEventListener("scroll", onScroll, { passive: true, capture: true }); // capture: the screen scrolls, not the window
     home.addEventListener("pointerleave", () => { cx = cy = lx = ly = null; mx = my = -999; });
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const loop = (now) => {
       if (!cv.isConnected) { removeEventListener("resize", size); return; }
       const dt = Math.min(0.05, (now - last) / 1000); last = now; energy *= Math.pow(0.3, dt);
       beat += dt * (1.2 + energy * 7); // breathes faster the faster the mouse moves
-      const depth = calm ? 0 : 0.12 + energy * 0.45, R = 52 + energy * 58; // a tight round patch (bob: thinner)
-      ctx.clearRect(0, 0, W, H);
+      const depth = calm ? 0 : 0.12 + energy * 0.45, R0 = 52 + energy * 58; // a tight round patch (bob: thinner)
+      let want = 0; // how close the mouse is to a cover's edge, from either side: 1 on the edge, 0 from 90px away
+      for (const q of rects) {
+        const ox = Math.max(q.l - mx, mx - q.r), oy = Math.max(q.t - my, my - q.b);
+        const e = ox > 0 || oy > 0 ? Math.hypot(Math.max(0, ox), Math.max(0, oy)) : -Math.max(ox, oy);
+        want = Math.max(want, 1 - e / 90);
+      }
+      near += (want - near) * 0.15; const R = R0 + near * 46;
+      ctx.clearRect(0, 0, W, H); tctx?.clearRect(0, 0, W, H);
+      if (covers && cx !== null && now - rectAt > 300) { rectAt = now; measure(); }
       for (const g of dots) {
         const d = Math.hypot(g.x - mx, g.y - my);
         let target = 0;
-        if (d < R) { const f = 1 - d / R; target = f * f * (3 - 2 * f) * (0.45 + 0.55 * energy); }
+        if (d < R) { const f = 1 - d / R; target = f * f * (3 - 2 * f) * Math.max(0.45 + 0.55 * energy, near); }
         g.a += (target - g.a) * (target > g.a ? 0.22 : 0.05);
         if (g.a < 0.01) continue;
+        const on = rects.find((q) => g.x > q.l && g.x < q.r && g.y > q.t && g.y < q.b), c = on ? tctx : ctx;
+        let k = 1; // 1 at the cover's edge, 0 once EDGE px in
+        if (on) { k = 1 - Math.min(g.x - on.l, on.r - g.x, g.y - on.t, on.b - g.y) / EDGE; if (k <= 0) continue; k = k * (2 - k); }
         const br = 1 + depth * Math.sin(beat + g.ph);
-        ctx.globalAlpha = Math.min(1, g.a * MAXA * (0.8 + 0.2 * br)); ctx.fillStyle = cols[g.c];
-        ctx.beginPath(); ctx.arc(g.x, g.y, Math.max(0.4, (1.2 + g.a * 2.4) * g.s * br), 0, 6.2832); ctx.fill();
+        c.globalAlpha = Math.min(1, g.a * (MAXA + near * 0.32) * (0.8 + 0.2 * br)) * k; c.fillStyle = cols[g.c];
+        c.beginPath(); c.arc(g.x, g.y, Math.max(0.4, (1.2 + g.a * (2.4 + near * 2)) * g.s * br * (0.45 + 0.55 * k)), 0, 6.2832); c.fill();
       }
       ctx.globalAlpha = 1; requestAnimationFrame(loop);
     };
@@ -1433,7 +1455,7 @@
       if (CURSOR_DOTS && fine && home0) { home0.classList.add("cdots-on"); cursorDots(home0); }
       else if (st && Glyphs.streams) Glyphs.streams(st, { count: 3 }); // 3 columns of dots, not 4 (bob 2026-11-24)
       const op = document.querySelector(".op-page");
-      if (op && CURSOR_DOTS && fine) cursorDots(op, ".op-card, .ph-bar, .ph-dots, .phase:not(.ph-one)"); // rainbow dots everywhere on the page except over the project covers (bob 2026-12-27)
+      if (op && CURSOR_DOTS && fine) cursorDots(op, ".op-card", ".ph-bar, .ph-dots, .phase:not(.ph-one)"); // rainbow dots everywhere on the page; on the project covers only near the edges (bob 2026-12-29)
       const pg = document.querySelector(".peek-girl[data-src]");
       if (pg) { girlByI(pg); peekGirl(pg); }
       const orb = document.getElementById("orb");
