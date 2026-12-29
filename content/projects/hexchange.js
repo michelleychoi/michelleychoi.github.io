@@ -32,9 +32,9 @@ addProject({
     { group: "The App", type: "gaps", id: "try-proto", heading: "Three gaps, three screens.",
       intro: "Testing the final product showed three things a light in the room can't fix on its own. Each one became a screen in the app.",
       items: [
-        { gap: "You have to be in the room", proof: "The pulsing light only works if the other person is there to see it.", title: "Ask to talk, from anywhere", body: "Holding the ring does the same thing as one rotation. Hexchange starts pulsing at home, and Elliot gets a gentle note he can answer when he's ready.", src: "assets/home/hexchange-home-2.jpg" },
-        { gap: "No clear ending", proof: "Testers didn't know when they were finished: \"wouldn't it just keep rotating?\"", title: "See how far you've come", body: "Each rotation fills one side of the ring, the same way the lights do. You always know which of the six stages you're in and how many are left.", src: "assets/home/hexchange-2.jpg" },
-        { gap: "Nothing is remembered", proof: "Once the lights go off, whatever you agreed on is gone.", title: "Reflect, then save it", body: "The last side is a real ending. Both people confirm one shared agreement, each writes a private note, and they can set a check-in.", src: "assets/home/hexchange-reflect-2.jpg" }
+        { gap: "You have to be in the room", proof: "The pulsing light only works if the other person is there to see it.", title: "Ask to talk, from anywhere", body: "Holding the ring does the same thing as one rotation. Hexchange starts pulsing at home, and Elliot gets a gentle note he can answer when he's ready.", src: "assets/home/hexchange-home-3.jpg" },
+        { gap: "No clear ending", proof: "Testers didn't know when they were finished: \"wouldn't it just keep rotating?\"", title: "See how far you've come", body: "Each rotation fills one side of the ring, the same way the lights do. You always know which of the six stages you're in and how many are left.", src: "assets/home/hexchange-3.jpg" },
+        { gap: "Nothing is remembered", proof: "Once the lights go off, whatever you agreed on is gone.", title: "Reflect, then save it", body: "The last side is a real ending. Both people confirm one shared agreement, each writes a private note, and they can set a check-in.", src: "assets/home/hexchange-reflect-3.jpg" }
       ]},
     { group: "The App", type: "flow", heading: "The same talk, without the dead ends.",
       intro: "The hexagon still leads. The app only steps in at the three places where the talk used to get stuck.",
@@ -53,7 +53,7 @@ addProject({
     { group: "From Object to App", type: "mistake", heading: "I brought back something testers didn't want.",
       body: ["Testers found the written prompts on my earlier prototype fairly unhelpful, so the final hexagon dropped them. Then I put a prompt card right in the middle of my first app screens.", "I took it out. Now the card only says what comes next and what to do with the hexagon, and **the words are up to the two people talking.**"],
       before: { label: "Before", text: "A prompt tells you what to say", src: "assets/digital/hexchange/dir-paper.jpg" },
-      after: { label: "After", text: "The card tells you what to do next", src: "assets/home/hexchange-2.jpg" } },
+      after: { label: "After", text: "The card tells you what to do next", src: "assets/home/hexchange-3.jpg" } },
 
     { group: "Designing the Look", type: "options", phones: true, heading: "Three directions.",
       intro: "I mocked up the same early screen in three styles, back when it still had the prompt card.",

@@ -484,7 +484,7 @@
   }
 
   // Hexchange app cover (phone on a pale teal ombre): used on the home card and at the top of the Hexchange page. hexCover() animates it.
-  const hexPic = () => `<div class="op-ph"><div class="op-scr"><div class="op-strip">${["hexchange-home", "hexchange", "hexchange-reflect", "hexchange-home"].map((f) => `<img src="assets/home/${f}-2.jpg" alt="">`).join("")}</div></div></div>`;
+  const hexPic = () => `<div class="op-ph"><div class="op-scr"><div class="op-strip">${["hexchange-home", "hexchange", "hexchange-reflect", "hexchange-home"].map((f) => `<img src="assets/home/${f}-3.jpg" alt="">`).join("")}</div></div></div>`;
 
   // ---------- one-page home (ONE_PAGE) ----------
   // Covers carry no text of their own: app screens on a soft ombre, or the render. White title fades in on hover, always on where there is no hover.
