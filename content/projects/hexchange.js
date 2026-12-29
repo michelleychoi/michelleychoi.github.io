@@ -16,7 +16,7 @@ addProject({
   blurb: "An app that helps two people start, and finish, a hard conversation.",
   summary: "Hexchange is a hexagon two people rotate to take turns in a hard conversation. Testing it showed where a physical object stops helping, so I designed a companion app around those gaps, letting every app decision follow something the object already does.",
   play: { label: "Jump to the screens ↓" },
-  cover: { src: "assets/digital/hexchange/cover.jpg", ratio: "2204/1268", alt: "Hexchange: a hand holding the glowing hexagon, with the line Turn the tension into connection" },
+  cover: { src: "assets/digital/hexchange/cover-real.jpg", ratio: "2204/1268", alt: "Hexchange: a hand holding the glowing hexagon, with the line Turn the tension into connection" },
 
   sections: [
     { type: "brief", items: [
@@ -25,8 +25,8 @@ addProject({
       { label: "Pain point", para: true, value: "Hexchange works when both people are in the room. But hard conversations rarely start that way: one person is ready, the other is somewhere else, and nobody knows when the talk is actually over." }
     ]},
 
-    { group: "The Physical Product", type: "link", feature: true, heading: "What is Hexchange?", alt: "Three Hexchanges being turned, each lit a different color, with arrows showing the rotation",
-      src: "assets/digital/hexchange/three-turns.jpg", ratio: "1316/691", to: "hexchange-object", button: "Read the product case study",
+    { group: "The Physical Product", type: "link", feature: true, heading: "What is Hexchange?", alt: "My hand turning the real Hexchange, lit blue",
+      src: "assets/digital/hexchange/cover-real.jpg", ratio: "2204/1268", to: "hexchange-object", button: "Read the product case study",
       body: "Hexchange is a hexagonal object I designed and built with an Arduino. Its six sides stand for six stages of a conversation.",
       points: ["One rotation signals that you want to talk.", "The light pulses until the other person answers with a rotation.", "Together you rotate through the six sides until you reach the final reflection stage."] },
     { group: "The Physical Product", type: "safety", heading: "Where the object stops helping.",
