@@ -370,7 +370,8 @@
   // ---------- chrome ----------
   // Same bar as the overview screens (brand left, plain mono links right), kept on screen while the page scrolls
   // the doodle peeks out from behind the left end of the menu on every page but the home screen, and waves when the menu is hovered (bob 2026-12-28)
-  const menuGirl = `<span class="menu-girl" aria-hidden="true"><span class="mg-in"><i class="mg-body"></i><i class="mg-arm"></i></span></span>`;
+  const MENU_GIRL = false; // off for now, bob may bring her back (2026-12-29)
+  const menuGirl = !MENU_GIRL ? "" : `<span class="menu-girl" aria-hidden="true"><span class="mg-in"><i class="mg-body"></i><i class="mg-arm"></i></span></span>`;
   function header(active) {
     const tab = (id, label) => `<a href="#${id}"${active === id ? ' class="on" aria-current="page"' : ""}>${label}</a>`;
     return `<header class="ph-bar is-page"><a class="brand" href="#" data-home="0">${esc(S.name)}</a>
