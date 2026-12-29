@@ -259,7 +259,7 @@
       if (en.intersectionRatio >= 0.55) { if (!cv._on && !cv._t) cv._t = setTimeout(() => { cv._t = 0; play(cv); }, DRAW_WAIT); }
       else if (en.intersectionRatio < 0.1) { clearTimeout(cv._t); cv._t = 0; reset(cv); }
     }), { threshold: [0, 0.1, 0.55] });
-    cvs.forEach((cv) => { prep(cv); io.observe(cv); });
+    cvs.forEach((cv) => { cv._play = () => play(cv); prep(cv); io.observe(cv); });
   }
   // scroll-play videos (Statler flythrough, 2026-11-30): start from the beginning each time they scroll into view, pause when they leave
   // Go For It swipe note: draw the arrow + slide the text in once the note is well inside the viewport
@@ -474,7 +474,8 @@
     const parts = S.name.trim().split(" "), last = parts.length > 1 ? parts.pop() : "";
     const pic = {
       "gamify-the-mundane": ["gfi", ["l", "m", "r"].map((c, k) => `<div class="op-ph ${c}">${c === "m" ? `<div class="op-deck"><img src="assets/home/gfi-2-base.jpg" alt="">${[3, 2, 1].map((n) => `<div class="op-dare" data-n="${n}"><img src="assets/home/gfi-dare-${n}.webp" alt=""><i class="x"></i></div>`).join("")}</div>` : `<img src="assets/home/gfi-${k + 1}.jpg" alt="">`}</div>`).join("")],
-      "hexchange": ["hex", hexPic()]
+      "hexchange": ["hex", hexPic()],
+      "statler-hotel-redesign": ["photo op-stl", STL_PIC]
     };
     const card = (p) => { const [cls, inner] = pic[p.slug] || ["photo", `<img src="${esc(p.cover?.src || "")}" alt="">`];
       return `<a class="op-card op-${cls}" href="#${p.slug}"><div class="op-pic">${inner}</div><div class="op-ov"><b>${esc(p.label || p.title)}</b><span>${esc(p.tags || p.kicker).replace(/\n/g, " · ").replace(/^[^·]+(?= ·)/, "<strong>$&</strong>")}</span></div></a>`; }; // first part (what it is) in bold, tools after it lighter
@@ -542,6 +543,14 @@
       const io = new IntersectionObserver((es) => { if (!es[0].isIntersecting) return; io.disconnect(); setTimeout(() => { play(); setTimeout(rest, 900 + 2 * (DARE_TAP + DARE_FLY) + DARE_READ * 1.8); }, 1500); }, { threshold: 0.6 });
       io.observe(card);
     }
+  }
+
+  // Statler home cover: the final floor plan in a made-up design app (bob, 2026-12-28)
+  const STL_PIC = "<div class=\"sc A\"><div class=\"win\"><div class=\"w-bar\"><i></i><i></i><i></i><span class=\"w-t\">Regent Lounge</span><span class=\"tab on\">Floor plan</span><span class=\"tab\">3D view</span></div><div class=\"w-body\"><div class=\"w-tools\"><b class=\"on\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3l12 9-6 1-3 6z\" fill=\"currentColor\"/></svg></b><b class=\"\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20L20 4\"/><circle cx=\"4\" cy=\"20\" r=\"1.6\"/><circle cx=\"20\" cy=\"4\" r=\"1.6\"/></svg></b><b class=\"\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"6\" width=\"16\" height=\"12\"/></svg></b><b class=\"\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 14l7 4 7-4M12 14V3M8.5 6.5L12 3l3.5 3.5\"/></svg></b><b class=\"\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9h18v6H3zM7 9v3M11 9v3M15 9v3M19 9v3\"/></svg></b><b class=\"\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12l8-8 7 7-8 8zM19 14c1.500 2 2 3 2 4a2 2 0 01-4 0c0-1 .5-2 2-4\"/></svg></b><b class=\"\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"12\" rx=\"9\" ry=\"4\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4\" ry=\"9\"/></svg></b></div><div class=\"cv\"><div class=\"plan\"><img src=\"assets/home/stl-plan.webp\" alt=\"\"><canvas class=\"draw-cv\" data-layer=\"assets/home/stl-arrows.png\" data-dist=\"assets/home/stl-dist.png\" aria-hidden=\"true\"></canvas><span class=\"lab\" style=\"left:24.60%;top:31.45%;\">Café</span><span class=\"lab\" style=\"left:19.22%;top:68.92%;\">Stairs</span><span class=\"lab\" style=\"left:87.76%;top:64.20%;\">Bar</span><div class=\"sel\" style=\"left:30.69%;top:40.33%;width:14.93%;height:25.53%\"><u style=\"left:0%;top:0%\"></u><u style=\"left:0%;top:100%\"></u><u style=\"left:100%;top:0%\"></u><u style=\"left:100%;top:100%\"></u></div></div><svg class=\"cur\" viewBox=\"0 0 24 24\"><path d=\"M5 2l14 11.500-6.300.7L9.300 20z\" fill=\"#1d1a17\" stroke=\"#fff\" stroke-width=\"1.600\" stroke-linejoin=\"round\"/></svg></div><div class=\"w-side\"><h6>3D view</h6><img class=\"pv\" src=\"assets/digital/statler/cover-lounge-crop-v3.jpg\" alt=\"\"><h6>Materials</h6><div class=\"sw\"><img src=\"assets/digital/statler/mat-tile-3-amber.jpg\" alt=\"\"><img src=\"assets/digital/statler/mat-tile-2-cream.jpg\" alt=\"\"><img src=\"assets/digital/statler/mat-tile-5-leather.jpg\" alt=\"\"><img src=\"assets/digital/statler/mat-tile-4.jpg\" alt=\"\"><img src=\"assets/digital/statler/mat-tile-9-leather.jpg\" alt=\"\"></div><h6>Layers</h6><p class=\"on\"><em></em>Lounge</p><p><em></em>Café</p><p><em></em>Bar</p></div></div></div></div>";
+  // Statler cover: bob's own walking-path arrows draw across the plan in view (drawAuto) and again on hover
+  function stlCover() {
+    const card = document.querySelector(".op-stl"), cv = card && card.querySelector(".draw-cv"); if (!cv) return;
+    card.addEventListener("mouseenter", () => { if (cv._play) cv._play(); });
   }
 
   let phasesOff = null;
@@ -1274,6 +1283,7 @@
     phases();
     hexCover();
     dareCover();
+    stlCover();
     liveCovers();
     coverShift();
     fitIntro();
