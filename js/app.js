@@ -485,7 +485,9 @@
   }
 
   // Hexchange app cover (phone on a pale teal ombre): used on the home card and at the top of the Hexchange page. hexCover() animates it.
-  const hexPic = () => `<div class="op-ph"><div class="op-scr"><div class="op-strip">${["hexchange-home-7", "hexchange-4", "hexchange-reflect-7", "hexchange-home-7"].map((f) => `<img src="assets/home/${f}.jpg" alt="">`).join("")}</div></div></div>`;
+  // The ring around "Hold", drawn exactly over the one in the home screen picture so it can fill up (hexCover()).
+  const HOLD_RING = `<svg class="op-hold" viewBox="0 0 236 236" aria-hidden="true"><path pathLength="600" d="M22.96,118 Q22.96,111.14 26.92,104.28 L60.58,45.98 Q68.5,32.26 84.34,32.26 L151.66,32.26 Q167.5,32.26 175.42,45.98 L209.08,104.28 Q217,118 209.08,131.72 L175.42,190.02 Q167.5,203.74 151.66,203.74 L84.34,203.74 Q68.5,203.74 60.58,190.02 L26.92,131.72 Q22.96,124.86 22.96,118"/></svg>`;
+  const hexPic = () => `<div class="op-ph"><div class="op-scr"><div class="op-strip">${["hexchange-home-7", "hexchange-4", "hexchange-reflect-7", "hexchange-home-7"].map((f) => `<img src="assets/home/${f}.jpg" alt="">`).join("")}${HOLD_RING}</div></div></div>`;
 
   // ---------- one-page home (ONE_PAGE) ----------
   // Covers carry no text of their own: app screens on a soft ombre, or the render. White title fades in on hover, always on where there is no hover.
@@ -522,16 +524,18 @@
   }
   // Hexchange cover: hovering walks through the app (home > Speak > Reflect, looping); at rest it sits on home, the Hold screen (bob 2026-12-30, was Speak).
   // Where there is no mouse it plays through once when the cover scrolls into view. (bob 2026-12-27)
-  const HEX_STEP = 2800, HEX_FIRST = 900; // bob wanted it slower (was 1700); the first slide comes sooner so hovering answers right away
+  const HEX_STEP = 2800, HEX_FIRST = 1350; // bob wanted it slower (was 1700); HEX_FIRST = the hold ring filling fast (.85s in CSS) before the first slide (bob 2026-12-30)
   function hexCover() {
     const card = document.querySelector(".op-hex"), strip = card && card.querySelector(".op-strip"); if (!strip) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let k = 0, t = null, snap = null; // k = screen shown: 0 home, 1 speak, 2 reflect, 3 home again (jumps back to 0 unseen)
     const show = (n, still) => { k = n; strip.style.transition = still ? "none" : ""; strip.style.transform = `translateX(${-25 * n}%)`; if (still) void strip.offsetWidth; };
-    const next = () => { if (!card.isConnected) return stop(); t = setTimeout(next, HEX_STEP); show(k + 1); if (k === 3) snap = setTimeout(() => show(0, true), 1300); };
+    const ring = strip.querySelector(".op-hold path");
+    const fill = (on, still) => { ring.style.transition = still ? "none" : ""; ring.classList.toggle("full", on); if (still) void ring.getBoundingClientRect(); };
+    const next = () => { if (!card.isConnected) return stop(); t = setTimeout(next, HEX_STEP); show(k + 1); if (k === 1) snap = setTimeout(() => fill(false, true), 1300); if (k === 3) snap = setTimeout(() => { show(0, true); fill(true); }, 1300); };
     const stop = () => { clearTimeout(t); clearTimeout(snap); t = null; };
-    const rest = () => { stop(); if (k === 1) show(0); if (k === 2) show(3); }; // 3 is home too, so from Reflect it just slides on
-    const play = () => { if (t) return; if (k === 3) show(0, true); t = setTimeout(next, HEX_FIRST); };
+    const rest = () => { stop(); fill(false); if (k === 1) show(0); if (k === 2) show(3); }; // 3 is home too, so from Reflect it just slides on
+    const play = () => { if (t) return; if (k === 3) show(0, true); fill(true); t = setTimeout(next, HEX_FIRST); };
     if (matchMedia("(hover: hover)").matches) {
       card.addEventListener("mouseenter", play); card.addEventListener("mouseleave", rest);
       card.addEventListener("focus", () => { if (card.matches(":focus-visible")) play(); }); card.addEventListener("blur", rest);

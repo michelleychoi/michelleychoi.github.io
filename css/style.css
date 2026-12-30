@@ -1924,6 +1924,10 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .op-scr { width: 100%; height: 100%; overflow: hidden; border-radius: 10.05cqw; }
 .op-strip { display: flex; width: 400%; height: 100%; transition: transform 1.2s cubic-bezier(.45,0,.2,1); }
 .op-strip img { width: 25%; flex: none; }
+.op-strip { position: relative; }
+.op-hold { position: absolute; left: 4.936%; top: 29.656%; width: 15.128%; aspect-ratio: 1; overflow: visible; }
+.op-hold path { fill: none; stroke: #8ea6f0; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100 700; transition: stroke-dasharray .35s ease; }
+.op-hold path.full { stroke-dasharray: 602 700; transition: stroke-dasharray .85s cubic-bezier(.45,.05,.35,1) .15s; }
 .op-ov { position: absolute; z-index: 4; inset: auto 0 0 0; padding: 96px 26px 22px; color: #fff; font-family: Inter, var(--body), sans-serif; background: linear-gradient(to top, rgba(20,16,40,.78), rgba(20,16,40,.5) 45%, rgba(20,16,40,0)); opacity: 0; transition: opacity .35s; }
 .op-ov b, .op-ov span { display: block; translate: 0 10px; transition: translate .5s cubic-bezier(.22,1,.36,1); }
 .op-ov b { font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
