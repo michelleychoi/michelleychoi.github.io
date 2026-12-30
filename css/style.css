@@ -2131,5 +2131,4 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
   .ph-physical .pcard .pc-img { aspect-ratio: 9 / 8; width: 100%; max-height: max(300px, calc(100svh - 270px)); }
 }
 @media (max-width: 760px) { .ph-physical .pcard .pc-img { aspect-ratio: 6 / 5; } }
-.ph-physical .pcard:nth-child(2) .pc-img img { object-position: 42% 50%; }
 .ph-physical .pcard:nth-child(1) .ov { background: linear-gradient(to top, rgba(16,14,36,.8) 0%, rgba(16,14,36,.5) 50%, rgba(16,14,36,0) 100%); } /* the squarer sketch crop has pale marks right behind the label */

@@ -7,6 +7,6 @@ addProject({
   kicker: "Models & builds",
   year: "2026",
   summary: "Things I've built by hand: structural tests, model homes, light studies and whatever else ends up on my desk.",
-  cover: { src: "assets/physical/geometric-home/side-view.jpg", ratio: "16/10", alt: "Model home and stick bridge" },
+  cover: { src: "assets/physical/geometric-home/folder-cover-centered.jpg", ratio: "16/10", alt: "Model home and stick bridge" },
   items: ["geometric-home", "bridge", "lightform"]
 });
