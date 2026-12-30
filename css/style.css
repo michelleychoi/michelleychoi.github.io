@@ -2123,3 +2123,13 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .reveal-on .cnx > .sol-ph.rv:not(.in) { transform: translateX(110px); }
 @media (max-width: 760px) { .cnx, .st3-row { grid-template-columns: minmax(0, 1fr); } .st3-row { gap: 44px; } #app[data-page="hexchange"] .st3-it .sol-ph { width: 78%; } }
 @media (prefers-reduced-motion: reduce) { .reveal-on .cnx > .sol-ph.rv:not(.in) { transform: translateX(28px); } }
+/* Art & Making: taller, wider covers so the pictures get more room (bob 2026-12-30). They fill the screen height, never much taller than wide,
+   because a squarer crop would cut the sides off the model house. */
+.ph-physical .ph-in { max-width: 1440px; }
+@media (min-width: 761px) {
+  .ph-physical .pgrid { --cw: 100%; }
+  .ph-physical .pcard .pc-img { aspect-ratio: 9 / 8; width: 100%; max-height: max(300px, calc(100svh - 270px)); }
+}
+@media (max-width: 760px) { .ph-physical .pcard .pc-img { aspect-ratio: 6 / 5; } }
+.ph-physical .pcard:nth-child(2) .pc-img img { object-position: 42% 50%; }
+.ph-physical .pcard:nth-child(1) .ov { background: linear-gradient(to top, rgba(16,14,36,.8) 0%, rgba(16,14,36,.5) 50%, rgba(16,14,36,0) 100%); } /* the squarer sketch crop has pale marks right behind the label */
