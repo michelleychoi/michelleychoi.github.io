@@ -32,9 +32,9 @@ addProject({
     { group: "The App", type: "gaps", id: "try-proto", heading: "Three gaps, three screens.",
       intro: "Testing the final product showed three things a light in the room can't fix on its own. Each one became a screen in the app.",
       items: [
-        { gap: "You have to be in the room", proof: "The pulsing light only works if the other person is there to see it.", title: "Ask to talk, from anywhere", body: "Holding replaces the first rotation, so you only ask once. Hexchange starts pulsing at home, and Elliot gets a gentle note he can answer when he's ready.", src: "assets/digital/hexchange/hold-to-talk-poster-3.jpg", video: "assets/digital/hexchange/hold-to-talk-6.mp4", alt: "Holding the center of the hexagon fills its six sides one by one, then the screen says Waiting for Elliot while the ring pulses" },
-        { gap: "No clear ending", proof: "Testers didn't know when they were finished: \"wouldn't it just keep rotating?\"", title: "See how far you've come", body: "Each rotation fills one side of the ring, the same way the lights do. You always know which of the six stages you're in and how many are left.", src: "assets/home/hexchange-3.jpg" },
-        { gap: "Nothing is remembered", proof: "Once the lights go off, whatever you agreed on is gone.", title: "Reflect, then save it", body: "The last side is a real ending. Both people confirm one shared agreement, each writes a private note, and they can set a check-in.", src: "assets/home/hexchange-reflect-6.jpg" }
+        { gap: "You have to be in the room", proof: "The pulsing light only works if the other person is there to see it.", title: "Ask to talk, from anywhere", body: "Holding replaces the first rotation, so you only ask once. Hexchange starts pulsing at home, and Elliot gets a gentle note he can answer when he's ready.", src: "assets/digital/hexchange/hold-to-talk-poster-3.jpg", video: "assets/digital/hexchange/hold-to-talk-7.mp4", alt: "Holding the center of the hexagon fills its six sides one by one, then the screen says Waiting for Elliot while the ring pulses" },
+        { gap: "No clear ending", proof: "Testers didn't know when they were finished: \"wouldn't it just keep rotating?\"", title: "See how far you've come", body: "Each rotation fills one side of the ring, the same way the lights do. You always know which of the six stages you're in and how many are left.", src: "assets/home/hexchange-4.jpg" },
+        { gap: "Nothing is remembered", proof: "Once the lights go off, whatever you agreed on is gone.", title: "Reflect, then save it", body: "The last side is a real ending. Both people confirm one shared agreement, each writes a private note, and they can set a check-in.", src: "assets/home/hexchange-reflect-7.jpg" }
       ]},
     { group: "The App", type: "flow", heading: "The same talk, without the dead ends.",
       intro: "The hexagon still leads. The app only steps in at the three places where the talk used to get stuck.",
@@ -53,7 +53,7 @@ addProject({
     { group: "From Object to App", type: "mistake", heading: "I brought back something testers didn't want.",
       body: ["Testers found the written prompts on my earlier prototype fairly unhelpful, so the final hexagon dropped them. Then I put a prompt card right in the middle of my first app screens.", "I took it out. Now the card only says what comes next and what to do with the hexagon, and **the words are up to the two people talking.**"],
       before: { label: "Before", text: "A prompt tells you what to say", src: "assets/digital/hexchange/dir-paper.jpg" },
-      after: { label: "After", text: "The card tells you what to do next", src: "assets/home/hexchange-3.jpg" } },
+      after: { label: "After", text: "The card tells you what to do next", src: "assets/home/hexchange-4.jpg" } },
 
     { group: "Connecting the Two", type: "connect", heading: "One tap to connect.",
       intro: "The first time you open the app near a Hexchange, it finds the object for you. No codes and no settings menu.",
@@ -67,7 +67,7 @@ addProject({
     { group: "Connecting the Two", type: "steps3", heading: "Ask from anywhere, talk at the Hexchange.",
       intro: "The app stands in for the first rotation when someone isn't home. The talk itself still happens around the hexagon.",
       items: [
-        { title: "Ask", body: "Rotate the Hexchange, or hold the ring if you're not next to it. You only do one.", src: "assets/digital/hexchange/screen-ask.jpg", alt: "Sophie's home screen, waiting for Elliot" },
+        { title: "Ask", body: "Rotate the Hexchange, or hold the ring if you're not next to it. You only do one.", src: "assets/digital/hexchange/screen-ask-2.jpg", alt: "Sophie's home screen, waiting for Elliot" },
         { title: "Answer", body: "Elliot rotates it if he's home, or taps that he's ready.", src: "assets/digital/hexchange/screen-answer.jpg", alt: "Elliot's screen: Sophie wants to talk, with an I'm ready button" },
         { title: "Meet", body: "Once you're both there, one rotation starts the talk. From then on, only the hexagon moves it forward.", src: "assets/digital/hexchange/screen-meet.jpg", alt: "Meet at the Hexchange: Sophie is there, Elliot is not here yet" }
       ]},
