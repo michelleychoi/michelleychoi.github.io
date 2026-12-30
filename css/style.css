@@ -2110,3 +2110,16 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .reveal-on .gp-row > .sol-ph.rv:not(.in) { transform: translateX(90px); } .reveal-on .gp-row > .gp-t.rv:not(.in) { transform: translateX(-90px); }
 #app[data-page="hexchange"] { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .reveal-on .gp-row { --sw: 28px !important; } .reveal-on .gp-row.rv > * { transition: opacity .6s ease, transform .6s ease; } .reveal-on .gp-row > .rv:not(.in) { transform: translateX(-28px) !important; } }
+/* Hexchange "Connecting the Two" (2026-12-29) */
+.cnx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px clamp(28px, 6vw, 84px); align-items: center; }
+#app[data-page="hexchange"] .cnx-t h2 { font-size: 1.25rem; font-weight: 600; margin: 0 0 14px; } .cnx-t .s-intro { margin: 0; }
+.cnx ul { list-style: none; margin: 26px 0 0; padding: 0; } .cnx li { padding: 14px 0; border-top: 1px solid var(--line); color: var(--muted); line-height: 1.5; } .cnx li b { display: block; color: var(--ink); font-weight: 600; }
+#app[data-page="hexchange"] .cnx .sol-ph { width: min(282px, 84%); margin: 0 auto; }
+.cnx-note { grid-column: 1 / -1; margin: 0; max-width: 620px; font-size: .88rem; line-height: 1.5; color: var(--muted); }
+.st3-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3.4vw, 44px); margin-top: 34px; }
+#app[data-page="hexchange"] .st3-it .sol-ph { width: 100%; max-width: 262px; margin: 0 auto 30px; }
+.st3-it h3, .st3-it p { max-width: 262px; margin: 0 auto; } .st3-it h3 { display: flex; gap: 9px; align-items: center; font-size: 1.05rem; font-weight: 600; margin-bottom: 5px; } .st3-it p { color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.st3-it i { font-style: normal; flex: none; width: 25px; height: 25px; border-radius: 50%; background: #dfeff3; color: #2f7d92; font-size: .82rem; display: grid; place-items: center; }
+.reveal-on .cnx > .sol-ph.rv:not(.in) { transform: translateX(110px); }
+@media (max-width: 760px) { .cnx, .st3-row { grid-template-columns: minmax(0, 1fr); } .st3-row { gap: 44px; } #app[data-page="hexchange"] .st3-it .sol-ph { width: 78%; } }
+@media (prefers-reduced-motion: reduce) { .reveal-on .cnx > .sol-ph.rv:not(.in) { transform: translateX(28px); } }

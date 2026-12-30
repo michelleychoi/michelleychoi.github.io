@@ -484,7 +484,7 @@
   }
 
   // Hexchange app cover (phone on a pale teal ombre): used on the home card and at the top of the Hexchange page. hexCover() animates it.
-  const hexPic = () => `<div class="op-ph"><div class="op-scr"><div class="op-strip">${["hexchange-home-5", "hexchange-3", "hexchange-reflect-5", "hexchange-home-5"].map((f) => `<img src="assets/home/${f}.jpg" alt="">`).join("")}</div></div></div>`;
+  const hexPic = () => `<div class="op-ph"><div class="op-scr"><div class="op-strip">${["hexchange-home-6", "hexchange-3", "hexchange-reflect-6", "hexchange-home-6"].map((f) => `<img src="assets/home/${f}.jpg" alt="">`).join("")}</div></div></div>`;
 
   // ---------- one-page home (ONE_PAGE) ----------
   // Covers carry no text of their own: app screens on a soft ombre, or the render. White title fades in on hover, always on where there is no hover.
@@ -1046,6 +1046,9 @@
       case "flow": return `<div class="s-block fl"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p>${s.lanes.map((l, n) => `<div class="fl-lane${n ? " fl-new" : ""}"><b class="fl-h">${esc(l.title)}</b><ol>${l.steps.map((t) => `<li class="${t.stuck ? "stuck" : t.fix ? "fix" : ""}"><p>${txt(t.text)}</p>${t.stuck || t.fix ? `<span>${esc(t.stuck || t.fix)}</span>` : ""}</li>`).join("")}</ol></div>`).join("")}</div>`;
       // mistake: a before and an after screen with what changed between them
       case "mistake": return `<div class="s-block mk"><div class="mk-t"><h2>${esc(s.heading)}</h2>${s.body.map((p) => `<p>${txt(p)}</p>`).join("")}</div><div class="mk-s">${[s.before, s.after].map((it) => `<figure><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.label)}" loading="lazy"></div><figcaption><b>${esc(it.label)}</b>${esc(it.text)}</figcaption></figure>`).join(`<i class="mk-a" aria-hidden="true">→</i>`)}</div></div>`;
+      // connect: words beside one phone, with a small note underneath; steps3: three numbered phones in a row (Hexchange 2026-12-29)
+      case "connect": return `<div class="s-block cnx"><div class="cnx-t"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><ul>${s.points.map((p) => `<li><b>${esc(p.lead)}</b>${txt(p.text)}</li>`).join("")}</ul></div><div class="sol-ph"><img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="lazy"></div>${s.note ? `<p class="cnx-note">${txt(s.note)}</p>` : ""}</div>`;
+      case "steps3": return `<div class="s-block st3"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="st3-row">${s.items.map((it, i) => `<div class="st3-it"><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.alt || it.title)}" loading="lazy"></div><h3><i>${i + 1}</i>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
       // options: versions side by side with a pro and a con each, the winner marked
       case "options": return `<div class="s-block opt"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="opt-row">${s.items.map((it) => `<div class="opt-it${it.pick ? " pick" : ""}">${s.phones ? `<div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy"></div>` : `<img class="opt-img" src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy">`}<h3>${esc(it.title)}${it.pick ? `<em>My pick</em>` : ""}</h3><p class="pro">${txt(it.pro)}</p><p class="con">${txt(it.con)}</p></div>`).join("")}</div></div>`;
       case "youtube": {
@@ -1409,7 +1412,7 @@
     // Hexchange app (2026-12-29): these sections come in piece by piece instead of as one block. Each gap is its own
     // swipe (text from one side, phone from the other); side by side it is one row, stacked the two parts arrive separately.
     const stacked = matchMedia("(max-width: 760px)").matches;
-    const PIECES = ".gp > h2, .gp > .s-intro, .fl > h2, .fl > .s-intro, .fl-lane, .mk-t, .mk-s, .opt > h2, .opt > .s-intro, .opt-it, " + (stacked ? ".gp-row > *" : ".gp-row");
+    const PIECES = ".gp > h2, .gp > .s-intro, .fl > h2, .fl > .s-intro, .fl-lane, .mk-t, .mk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, " + (stacked ? ".gp-row > *" : ".gp-row");
     const items = [...document.querySelectorAll(".grp > *, .pin-board")].flatMap((el) => { const inner = el.querySelectorAll(PIECES); return inner.length ? [...inner] : [el]; });
     if (!items.length) return;
     if (!("IntersectionObserver" in window)) return;
