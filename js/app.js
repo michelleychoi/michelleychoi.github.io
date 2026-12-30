@@ -116,6 +116,7 @@
       const dt = Math.min(0.05, (now - last) / 1000); last = now; energy *= Math.pow(0.3, dt);
       beat += dt * (1.2 + energy * 7); // breathes faster the faster the mouse moves
       const depth = calm ? 0 : 0.12 + energy * 0.45, R = 52 + energy * 58; // a tight round patch (bob: thinner)
+      const rest = 1 - energy; // 1 when the mouse sits still: dots there are drawn a bit bigger, ~40% (bob 2026-12-30: were too tiny)
       ctx.clearRect(0, 0, W, H); tctx?.clearRect(0, 0, W, H);
       if (covers && cx !== null && now - rectAt > 300) { rectAt = now; measure(); }
       for (const g of dots) {
@@ -129,7 +130,7 @@
         if (on) { k = 1 - Math.min(g.x - on.l, on.r - g.x, g.y - on.t, on.b - g.y) / EDGE; if (k <= 0) continue; k = k * (2 - k); }
         const br = 1 + depth * Math.sin(beat + g.ph);
         c.globalAlpha = Math.min(1, g.a * MAXA * (0.8 + 0.2 * br)) * k; c.fillStyle = cols[g.c];
-        c.beginPath(); c.arc(g.x, g.y, Math.max(0.4, (1.2 + g.a * 2.4) * g.s * br), 0, 6.2832); c.fill();
+        c.beginPath(); c.arc(g.x, g.y, Math.max(0.4, (1.2 + g.a * 2.4 + rest * (0.4 + g.a * 1.2)) * g.s * br), 0, 6.2832); c.fill();
       }
       ctx.globalAlpha = 1; requestAnimationFrame(loop);
     };
