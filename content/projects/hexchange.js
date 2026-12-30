@@ -32,7 +32,7 @@ addProject({
     { group: "The App", type: "gaps", id: "try-proto", heading: "Three gaps, three screens.",
       intro: "Testing the final product showed three things a light in the room can't fix on its own. Each one became a screen in the app.",
       items: [
-        { gap: "You have to be in the room", proof: "The pulsing light only works if the other person is there to see it.", title: "Ask to talk, from anywhere", body: "Holding the ring does the same thing as one rotation. Hexchange starts pulsing at home, and Elliot gets a gentle note he can answer when he's ready.", src: "assets/digital/hexchange/hold-to-talk-poster-2.jpg", video: "assets/digital/hexchange/hold-to-talk-5.mp4", alt: "Holding the center of the hexagon fills its six sides one by one, then the screen says Waiting for Elliot while the ring pulses" },
+        { gap: "You have to be in the room", proof: "The pulsing light only works if the other person is there to see it.", title: "Ask to talk, from anywhere", body: "Holding replaces the first rotation, so you only ask once. Hexchange starts pulsing at home, and Elliot gets a gentle note he can answer when he's ready.", src: "assets/digital/hexchange/hold-to-talk-poster-2.jpg", video: "assets/digital/hexchange/hold-to-talk-5.mp4", alt: "Holding the center of the hexagon fills its six sides one by one, then the screen says Waiting for Elliot while the ring pulses" },
         { gap: "No clear ending", proof: "Testers didn't know when they were finished: \"wouldn't it just keep rotating?\"", title: "See how far you've come", body: "Each rotation fills one side of the ring, the same way the lights do. You always know which of the six stages you're in and how many are left.", src: "assets/home/hexchange-3.jpg" },
         { gap: "Nothing is remembered", proof: "Once the lights go off, whatever you agreed on is gone.", title: "Reflect, then save it", body: "The last side is a real ending. Both people confirm one shared agreement, each writes a private note, and they can set a check-in.", src: "assets/home/hexchange-reflect-5.jpg" }
       ]},
@@ -46,7 +46,7 @@ addProject({
     { group: "From Object to App", type: "decisions", heading: "The object makes the decisions.",
       intro: "I didn't want the app to replace the hexagon, so I started from what the object already does.",
       items: [
-        { title: "The hexagon is the controller", object: "Rotation is the only input. Grabbing and turning it scored about 4 out of 5 for engagement.", app: "There's no \"next\" button. The app only moves forward when you rotate the hexagon." },
+        { title: "The hexagon is the controller", object: "Rotation is the only input. Grabbing and turning it scored about 4 out of 5 for engagement.", app: "You can ask to talk from your phone, but once the talk starts, only the hexagon moves it forward." },
         { title: "No pressure to answer", object: "The light pulses and waits until the other person rotates back.", app: "Asking to talk sends a gentle note. It waits too, with no read receipts or countdown." },
         { title: "Calmer as you go", object: "A tester loved the idea of colors \"getting more calming as you rotate.\"", app: "Each finished stage gets a lighter shade of cobalt." }
       ]},
