@@ -1922,7 +1922,7 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .op-gfi .op-ph.r { left: 78cqw; }
 .op-hex .op-ph { width: 64cqw; top: 13cqw; left: 50cqw; padding: .55cqw; border-radius: 10.6cqw; }
 .op-scr { width: 100%; height: 100%; overflow: hidden; border-radius: 10.05cqw; }
-.op-strip { display: flex; width: 400%; height: 100%; transform: translateX(-25%); transition: transform 1.2s cubic-bezier(.45,0,.2,1); }
+.op-strip { display: flex; width: 400%; height: 100%; transition: transform 1.2s cubic-bezier(.45,0,.2,1); }
 .op-strip img { width: 25%; flex: none; }
 .op-ov { position: absolute; z-index: 4; inset: auto 0 0 0; padding: 96px 26px 22px; color: #fff; font-family: Inter, var(--body), sans-serif; background: linear-gradient(to top, rgba(20,16,40,.78), rgba(20,16,40,.5) 45%, rgba(20,16,40,0)); opacity: 0; transition: opacity .35s; }
 .op-ov b, .op-ov span { display: block; translate: 0 10px; transition: translate .5s cubic-bezier(.22,1,.36,1); }
