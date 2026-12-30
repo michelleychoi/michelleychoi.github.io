@@ -2125,9 +2125,9 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 @media (prefers-reduced-motion: reduce) { .reveal-on .cnx > .sol-ph.rv:not(.in) { transform: translateX(28px); } }
 /* Art & Making: taller, wider covers so the pictures get more room (bob 2026-12-30). They fill the screen height, never much taller than wide,
    because a squarer crop would cut the sides off the model house. */
-.ph-physical .ph-in { max-width: 1440px; }
+.ph-physical .ph-in { width: min(1096px, 100% - 40px); max-width: none; padding-left: 0; padding-right: 0; } /* same side margins as the first screen (.op-main), bob 2026-12-30 */
 @media (min-width: 761px) {
-  .ph-physical .pgrid { --cw: 100%; }
+  .ph-physical .pgrid { --cw: 100%; column-gap: 22px; }
   .ph-physical .pcard .pc-img { aspect-ratio: 9 / 8; width: 100%; max-height: max(300px, calc(100svh - 270px)); }
 }
 @media (max-width: 760px) { .ph-physical .pcard .pc-img { aspect-ratio: 6 / 5; } }
