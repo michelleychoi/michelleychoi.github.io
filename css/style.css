@@ -2077,13 +2077,6 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 @media (max-width: 760px) { #app:is([data-page="hexchange"], [data-page="gamify-the-mundane"]) .sol-ph { width: 200px; } }
 
 /* Hexchange case study, 2026-12-29: gaps, flow, mistake, options */
-/* zigzag, less text (bob 2026-12-31): one big title per screen; rows overlap so phones and text interlock; the heading sits beside the first phone */
-.gp-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 84px); align-items: center; }
-.gp-row:first-of-type { align-items: start; } .gp-head { margin-bottom: 64px; } #app[data-page="hexchange"] .gp-head h2 { margin: 0 0 16px; font-size: 1.25rem; font-weight: 600; letter-spacing: -.005em; } .gp-head .s-intro { text-wrap: pretty; }
-.gp-row:nth-of-type(even) .gp-t { order: 2; }
-#app[data-page="hexchange"] .gp-row .sol-ph { width: min(290px, 84%); margin: 0 auto; }
-.gp-k { display: block; font-size: 1rem; color: var(--muted); margin-bottom: 12px; }
-.gp-t h3 { margin: 0 0 12px; font-size: clamp(1.7rem, 2.7vw, 2.2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; } .gp-t > p { margin: 0; font-size: 1.05rem; line-height: 1.55; max-width: 32ch; color: var(--muted); }
 .fl-lane { border-radius: 18px; padding: 20px 22px 24px; background: color-mix(in srgb, var(--panel) 70%, var(--paper)); } .fl-lane + .fl-lane { margin-top: 14px; } .fl-new { background: #e4f2f5; color: #14323c; }
 .fl-h { display: block; font-weight: 600; margin-bottom: 18px; }
 .fl ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; counter-reset: f; }
@@ -2100,21 +2093,12 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .opt-it h3 { margin: 0 0 12px; font-size: 1.05rem; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; } .opt-it h3 em { font-style: normal; font-size: .76rem; font-weight: 600; color: #fff; background: var(--hx, #2f7d92); padding: 3px 9px; border-radius: 99px; }
 .opt-it p { position: relative; margin: 0 0 8px; padding-left: 24px; font-size: .92rem; line-height: 1.45; } .opt-it p::before { position: absolute; left: 0; font-weight: 700; } .opt-it .pro::before { content: "+"; color: #2f7d92; font-size: 1.15em; line-height: 1.2; } .opt-it .con::before { content: "\2212"; color: #b04a32; font-size: 1.15em; line-height: 1.2; }
 @media (max-width: 760px) {
-  .gp-row, .mk, .opt-row { grid-template-columns: minmax(0, 1fr); } .gp-row:nth-of-type(even) .gp-t { order: 0; } .gp-row + .gp-row { margin-top: 64px; } .gp-head { margin-bottom: 40px; }
   .fl ol { grid-template-columns: minmax(0, 1fr); gap: 0; } .fl li { padding: 3px 0 18px 42px; } .fl li:not(:last-child)::after { left: 13px; right: auto; top: 30px; bottom: 3px; width: 1.5px; height: auto; }
   .mk-s { gap: 12px; } .mk-a { margin-top: 130px; } .mk-s figure { width: 42%; } #app[data-page="hexchange"] .opt-it .sol-ph { width: 64%; }
 }
-#app[data-page="hexchange"] :is(.gp, .mk-t) > h2 { font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 600; margin: 0 0 16px; }
+#app[data-page="hexchange"] .mk-t > h2 { font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 600; margin: 0 0 16px; }
 #app[data-page="hexchange"] .sol-ph video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 14.4% / 6.65% !important; } /* hold to talk loop */
-/* Hexchange gaps (2026-12-29): each one swipes in on its own, text from its side and phone from the other */
-.reveal-on .gp-row.rv { opacity: 1; transform: none; }
-.reveal-on .gp-row { --sw: 150px; } .reveal-on .gp-row:nth-of-type(even) { --sw: -150px; }
-.reveal-on .gp-row.rv > * { opacity: 0; transform: translateX(calc(-1 * var(--sw))); transition: opacity .8s ease, transform 1.15s cubic-bezier(.16,1,.3,1); }
-.reveal-on .gp-row.rv > .sol-ph { transform: translateX(var(--sw)); transition-delay: .14s; }
-.reveal-on .gp-row.rv.in > * { opacity: 1; transform: none; }
-.reveal-on .gp-row > .sol-ph.rv:not(.in) { transform: translateX(90px); } .reveal-on .gp-row > .gp-t.rv:not(.in) { transform: translateX(-90px); }
 #app[data-page="hexchange"] { overflow-x: clip; }
-@media (prefers-reduced-motion: reduce) { .reveal-on .gp-row { --sw: 28px !important; } .reveal-on .gp-row.rv > * { transition: opacity .6s ease, transform .6s ease; } .reveal-on .gp-row > .rv:not(.in) { transform: translateX(-28px) !important; } }
 /* Hexchange "Connecting the Two" (2026-12-29) */
 .cnx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px clamp(28px, 6vw, 84px); align-items: center; }
 #app[data-page="hexchange"] .cnx-t h2 { font-size: 1.25rem; font-weight: 600; margin: 0 0 14px; } .cnx-t .s-intro { margin: 0; }
@@ -2159,8 +2143,6 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 @media (prefers-reduced-motion: reduce) { .alt-shots img { opacity: 1; translate: none; } }
 /* Hexchange app page: every card, panel and cover has the same corners (bob 2026-12-31; were 9, 16 and 18px). Phones keep their own. */
 #app[data-page="hexchange"] :is(.hero-side .op-hex, .spec, .brief.bare, .lkf-card, .fl-lane, .dc-it, .opt-it, .lrn > div) { border-radius: 18px; }
-@media (min-width: 761px) { .gp-row + .gp-row { margin-top: -190px; } .gp-row { pointer-events: none; } .gp-row > * { pointer-events: auto; } }
-@media (max-width: 760px) { #app[data-page="hexchange"] .gp-head h2 { font-size: 1.05rem; } }
 
 /* Three ways to ask (bob 2026-12-31): tap, turn, hold, one working demo inside each phone; askDemo() in app.js */
 .ask-row { display: grid; grid-template-columns: repeat(3, minmax(0, 236px)); justify-content: space-between; gap: 28px; margin-top: 38px; }
@@ -2184,3 +2166,34 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .ask-obj i { position: absolute; left: 24%; top: 24%; width: 52%; height: 52%; background: radial-gradient(circle closest-side, rgba(80,120,245,.62), rgba(80,120,245,.34) 45%, rgba(80,120,245,0)); opacity: .16; transition: opacity .4s; } .wait .ask-obj i { animation: ask-glow 1.8s ease-in-out infinite; } @keyframes ask-glow { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
 .ask-arc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .3s; } .ask-arc path { fill: none; stroke: #4b6ad3; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .down ~ .ask-arc, .wait .ask-arc { opacity: 0; } [data-ask="turn"] .ask-scr p { top: calc(254 * var(--u)); }
 @media (prefers-reduced-motion: reduce) { .wait .ask-obj i { animation: none; opacity: 1; } }
+
+/* Three gaps, one phone (bob 2026-12-31): the section holds still while scrolling opens each gap and slides the phone; gapPin() in app.js */
+.gpc { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(40px, 9vw, 120px); align-items: start; }
+#app[data-page="hexchange"] .gpc .sol-ph { width: 100%; margin: 0; } .gpc-scr { position: absolute; inset: 0; overflow: hidden; border-radius: 14.4% / 6.65%; } .gpc-strip { display: flex; width: 300%; height: 100%; transition: transform .9s cubic-bezier(.45,0,.2,1); } #app[data-page="hexchange"] .gpc .gpc-strip :is(img, video) { width: 33.3334%; height: 100%; flex: none; object-fit: cover; border-radius: 0 !important; display: block; }
+#app[data-page="hexchange"] .gpc-t h2 { margin: 0 0 16px; font-size: 1.25rem; font-weight: 600; letter-spacing: -.005em; } .gpc-t .s-intro { text-wrap: pretty; }
+.gpc-list { list-style: none; margin: 30px 0 0; padding: 0; } .gpc-list li { border-top: 1px solid var(--line); } .gpc-list li:last-child { border-bottom: 1px solid var(--line); }
+.gpc-h { position: relative; display: block; width: 100%; margin: 0; padding: 18px 44px 18px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .gpc-h:focus-visible { outline: 2px solid #2e4fc2; outline-offset: 2px; border-radius: 6px; }
+.gpc-h span { display: block; font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; } .gpc-h b { display: block; font-size: 1.15rem; line-height: 1.25; font-weight: 500; }
+.gpc-h::before, .gpc-h::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 1.6px; border-radius: 2px; background: var(--muted); transition: rotate .4s cubic-bezier(.22,1,.36,1), background .3s; } .gpc-h::after { rotate: 90deg; } .on .gpc-h::after { rotate: 0deg; } .gpc-h:hover::before, .gpc-h:hover::after, .on .gpc-h::before, .on .gpc-h::after { background: #2e4fc2; }
+.gpc-d { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .6s cubic-bezier(.22,1,.36,1), margin-top .6s cubic-bezier(.22,1,.36,1), visibility 0s .6s; } .on .gpc-d { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; } .gpc-d > div { overflow: hidden; min-height: 0; }
+.gpc-d p { margin: 0; font-size: .95rem; line-height: 1.55; color: var(--muted); } .gpc-d { margin-top: 0; } .on .gpc-d { margin-top: -10px; }
+.gpc-d i { display: block; font-style: normal; font-size: 1.2rem; line-height: 1; padding: 13px 0 13px 22px; color: var(--hx, #2f7d92); opacity: 0; translate: 0 -14px; } .gpc-f { margin-bottom: 24px; padding: 20px 24px 22px; border-radius: 18px; background: #e4f2f5; opacity: 0; translate: 0 -26px; } .gpc-f > span { display: block; font-size: .82rem; font-weight: 600; color: var(--hx, #2f7d92); margin-bottom: 5px; } .gpc-f h3 { margin: 0 0 6px; font-size: 1.4rem; line-height: 1.25; letter-spacing: -.015em; font-weight: 600; color: #14323c; } #app[data-page="hexchange"] .gpc-f p { color: #35525c; font-weight: 400; }
+.on .gpc-d i { opacity: 1; translate: 0 0; transition: opacity .35s ease .15s, translate .5s cubic-bezier(.22,1,.36,1) .15s; } .on .gpc-f { opacity: 1; translate: 0 0; transition: opacity .45s ease .28s, translate .7s cubic-bezier(.22,1,.36,1) .28s; }
+@media (max-width: 760px) { .gpc { grid-template-columns: minmax(0, 1fr); gap: 34px; } #app[data-page="hexchange"] .gpc .sol-ph { width: 220px; margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { .gpc-strip, .gpc-d, .gpc-d i, .gpc-f, .gpc-h::after { transition: none !important; } }
+/* scroll version: the section holds still while scrolling opens gap 1, 2, 3 */
+.gpc-shot { display: none; }
+.gpc-pin.live { height: calc(var(--h) + 150vh); } .gpc-pin.live > .gpc { position: sticky; top: var(--top); }
+@media (max-width: 760px) {
+  .gpc-pin .gpc > .sol-ph { display: none; } .gpc-pin .gpc-list { min-height: 0 !important; } .gpc-pin .gpc-h { padding-right: 0; pointer-events: none; } .gpc-pin .gpc-h::before, .gpc-pin .gpc-h::after { display: none; }
+  .gpc-pin .gpc-shot { display: block; margin-bottom: 40px; } .gpc-pin .gpc-shot .sol-ph :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
+#app[data-page="hexchange"] .gpc-t h2 { font-size: clamp(1.9rem, 3vw, 2.35rem); line-height: 1.12; letter-spacing: -.028em; font-weight: 650; color: #2e4fc2; margin: 0 0 14px; }
+/* laptops: a tighter version, so the whole section fits on screen while it holds still */
+@media (min-width: 761px) and (max-height: 860px) {
+  .gpc { grid-template-columns: minmax(0, 1fr) clamp(214px, calc((100vh - 128px) * .46), 280px); }
+  #app[data-page="hexchange"] .gpc-t h2 { font-size: 1.9rem; margin-bottom: 8px; } .gpc-t .s-intro { font-size: .95rem; line-height: 1.5; margin-bottom: 0; } .gpc-list { margin-top: 16px; }
+  .gpc-h { padding-top: 11px; padding-bottom: 12px; } .gpc-h span { margin-bottom: 1px; } .gpc-h b { font-size: 1.08rem; } .on .gpc-d { margin-top: -7px; } .gpc-d p { font-size: .9rem; line-height: 1.48; } .gpc-d i { padding: 7px 0 7px 18px; font-size: 1.05rem; } .gpc-f { padding: 13px 20px 15px; margin-bottom: 14px; } .gpc-f h3 { font-size: 1.2rem; margin-bottom: 3px; } .gpc-f > span { margin-bottom: 2px; }
+}
+.reveal-on .gpc-t.rv:not(.in) { transform: translateX(-90px); } .reveal-on .gpc > .sol-ph.rv:not(.in) { transform: translateX(90px); }
+@media (prefers-reduced-motion: reduce) { .reveal-on .gpc > .rv:not(.in) { transform: none; } }

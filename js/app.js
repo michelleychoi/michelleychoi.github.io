@@ -530,6 +530,30 @@
     turn: `<div class="ask-scr"><button class="ask-btn ask-obj" type="button" aria-label="Turn the Hexchange to ask Elliot to talk"><span><img src="assets/home/hexchange-white.webp" alt="" draggable="false"><i></i></span></button><svg class="ask-arc" viewBox="0 0 342 306" aria-hidden="true"><path d="M252 46 A112 112 0 0 1 285 108"/><path d="M273 99 L286 110 L294 95"/></svg><p aria-live="polite"></p></div>`,
     hold: `<div class="ask-scr"><button class="ask-btn" type="button" aria-label="Hold to ask Elliot to talk"><svg viewBox="0 0 236 236" aria-hidden="true"><path d="M22.96,118 Q22.96,111.14 26.92,104.28 L60.58,45.98 Q68.5,32.26 84.34,32.26 L151.66,32.26 Q167.5,32.26 175.42,45.98 L209.08,104.28 Q217,118 209.08,131.72 L175.42,190.02 Q167.5,203.74 151.66,203.74 L84.34,203.74 Q68.5,203.74 60.58,190.02 L26.92,131.72 Q22.96,124.86 22.96,118"/><path pathLength="600" stroke-dasharray="100 700" d="M22.96,118 Q22.96,111.14 26.92,104.28 L60.58,45.98 Q68.5,32.26 84.34,32.26 L151.66,32.26 Q167.5,32.26 175.42,45.98 L209.08,104.28 Q217,118 209.08,131.72 L175.42,190.02 Q167.5,203.74 151.66,203.74 L84.34,203.74 Q68.5,203.74 60.58,190.02 L26.92,131.72 Q22.96,124.86 22.96,118"/></svg><span class="ask-in"><b></b><span></span></span></button><p aria-live="polite"></p></div>`
   };
+  // Scrolling opens the gaps one by one while the section holds still. Clicking a gap jumps to it.
+  // Phones: every gap is open with its own screen. Windows too short for the section: plain click version.
+  function gapPin(pin) {
+    const root = pin.querySelector(".gpc"), strip = root.querySelector(".gpc-strip"), li = [...root.querySelectorAll(".gpc-list li")], list = root.querySelector(".gpc-list");
+    const small = matchMedia("(max-width: 760px)"), main = strip.querySelector("video"); let k = -1, live = false, seen = false;
+    const play = () => { if (seen && k === 0 && !small.matches) { main.currentTime = 0; main.play().catch(() => {}); } else main.pause(); };
+    const show = (n) => { if (n === k) return; k = n; strip.style.transform = `translateX(${-100 / li.length * n}%)`; mark(); play(); };
+    const mark = () => li.forEach((e, i) => { const on = small.matches || i === k; e.classList.toggle("on", on); e.querySelector(".gpc-h").setAttribute("aria-expanded", on); });
+    const run = () => pin.offsetHeight - root.offsetHeight, start = () => pin.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(pin).getPropertyValue("--top"));
+    const scroll = () => { if (live) show(Math.max(0, Math.min(li.length - 1, Math.floor((scrollY - start()) / run() * li.length)))); };
+    const fit = () => {
+      const tall = Math.max(...li.map((e) => e.querySelector(".gpc-d > div").scrollHeight));
+      if (!small.matches) list.style.minHeight = li.reduce((s, e) => s + e.querySelector(".gpc-h").offsetHeight + 1, 1) + tall + "px";
+      const h = root.offsetHeight, nav = 72; live = !small.matches && innerHeight >= h + nav + 16;
+      pin.style.setProperty("--h", h + "px"); pin.style.setProperty("--top", Math.round(nav + (innerHeight - nav - h) / 2) + "px"); pin.classList.toggle("live", live); mark(); scroll();
+    };
+    li.forEach((e, i) => e.querySelector(".gpc-h").addEventListener("click", () => { if (live) scrollTo({ top: start() + run() * (i + .5) / li.length, behavior: "smooth" }); else show(i); }));
+    new IntersectionObserver((es) => { const on = es[es.length - 1].isIntersecting; if (on !== seen) { seen = on; play(); } }, { threshold: .4 }).observe(root.querySelector(":scope > .sol-ph"));
+    const own = pin.querySelector(".gpc-shot video"); if (own) new IntersectionObserver((es) => es[0].isIntersecting ? own.play().catch(() => {}) : own.pause(), { threshold: .4 }).observe(own);
+    show(0); fit(); 
+    const off = new AbortController(), on = (f) => () => pin.isConnected ? f() : off.abort(); // stops listening once you leave the page
+    addEventListener("scroll", on(scroll), { passive: true, signal: off.signal }); addEventListener("resize", on(fit), { signal: off.signal }); if (document.fonts) document.fonts.ready.then(fit);
+  }
+
   // Three ways to ask, one per phone: a plain button (tap), the object itself (turn), the ring that fills (hold).
   function askDemo(it) {
     const kind = it.dataset.ask, btn = it.querySelector(".ask-btn"), note = it.querySelector(".ask-scr p"), GOT = "The light at home is pulsing, and Elliot got a gentle note.";
@@ -1094,7 +1118,10 @@
       case "decisions": return `<div class="s-block dc">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="dc-list">${s.items.map((it, i) => `<div class="dc-it"><span class="mono dc-n">0${i + 1}</span><h3>${esc(it.title)}</h3><div class="dc-pair"><div class="dc-a"><span class="mono dc-k">${esc(s.leftLabel || "On the object")}</span><p>${txt(it.object)}</p></div><span class="dc-arrow" aria-hidden="true">→</span><div class="dc-b"><span class="mono dc-k">${esc(s.rightLabel || "In the app")}</span><p>${txt(it.app)}</p></div></div></div>`).join("")}</div></div>`;
       // youtube: embedded video (privacy-enhanced). url = any YouTube watch/share link; no url = placeholder box + optional channel link (Hexchange, 2026-12-21)
       // gaps: each gap from testing beside the screen that fixes it, sides alternating (Hexchange app, 2026-12-29)
-      case "gaps": return `<div class="s-block gp"${s.id ? ` id="${esc(s.id)}"` : ""}>${s.items.map((it, i) => `<div class="gp-row"><div class="gp-t">${i ? "" : `<div class="gp-head"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p></div>`}<span class="gp-k">Gap ${i + 1}: ${esc(it.gap)}</span><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div><div class="sol-ph">${it.video ? `<video src="${esc(it.video)}" poster="${esc(it.src)}" data-scrollplay muted loop playsinline preload="auto" aria-label="${esc(it.alt || it.title)}"></video>` : `<img src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy">`}</div></div>`).join("")}</div>`;
+      case "gaps": { // scrolling opens the gaps one by one beside one phone, see gapPin() (bob 2026-12-31)
+        const pic = (it, main) => it.video ? `<video src="${esc(it.video)}" poster="${esc(it.src)}" muted loop playsinline preload="auto" aria-label="${esc(it.alt || it.title)}"></video>` : `<img src="${esc(it.src)}" alt="${esc(it.title)}"${main ? "" : ` loading="lazy"`}>`;
+        return `<div class="s-block gpc-pin"${s.id ? ` id="${esc(s.id)}"` : ""}><div class="gpc"><div class="gpc-t"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><ol class="gpc-list">${s.items.map((it, i) => `<li><button class="gpc-h" type="button"><span>Gap ${i + 1}</span><b>${esc(it.gap)}</b></button><div class="gpc-d"><div><p class="pf">${txt(it.proof)}</p><i aria-hidden="true">↓</i><div class="gpc-f"><span>In the app</span><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div><div class="gpc-shot"><div class="sol-ph"><div class="gpc-scr">${pic(it)}</div></div></div></div></div></li>`).join("")}</ol></div><div class="sol-ph"><div class="gpc-scr"><div class="gpc-strip">${s.items.map((it) => pic(it, true)).join("")}</div></div></div></div></div>`;
+      }
       // flow: the same talk step by step, before and after; stuck: true marks where it breaks, fix: true where the app steps in
       case "flow": return `<div class="s-block fl"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p>${s.lanes.map((l, n) => `<div class="fl-lane${n ? " fl-new" : ""}"><b class="fl-h">${esc(l.title)}</b><ol>${l.steps.map((t) => `<li class="${t.stuck ? "stuck" : t.fix ? "fix" : ""}"><p>${txt(t.text)}</p>${t.stuck || t.fix ? `<span>${esc(t.stuck || t.fix)}</span>` : ""}</li>`).join("")}</ol></div>`).join("")}</div>`;
       // mistake: a before and an after screen with what changed between them
@@ -1368,7 +1395,7 @@
     wire();
     navPills();
     phases();
-    hexCover(); document.querySelectorAll(".ask-it").forEach(askDemo);
+    hexCover(); document.querySelectorAll(".ask-it").forEach(askDemo); document.querySelectorAll(".gpc-pin").forEach(gapPin);
     dareCover();
     stlCover();
     liveCovers();
@@ -1396,7 +1423,7 @@
       const b = e.target.closest?.("[data-jump]"); if (!b) return;
       const el = document.getElementById(b.dataset.jump); if (!el) return;
       e.preventDefault();
-      const bar = (document.querySelector(".bar")?.offsetHeight || 0) || (el.classList.contains("gp") ? 96 : 0); // .gp: keep the heading clear of the menu
+      const bar = (document.querySelector(".bar")?.offsetHeight || 0) || (el.classList.contains("gpc-pin") ? 96 : 0); // the gaps: keep the heading clear of the menu
       const top = Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - bar - 16));
       startJump(top);
       scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -1463,10 +1490,10 @@
   window.addEventListener("resize", () => fitIntro());
 
   function reveal() {
-    // Hexchange app (2026-12-29): these sections come in piece by piece instead of as one block. Each gap is its own
-    // swipe (text from one side, phone from the other); side by side it is one row, stacked the two parts arrive separately.
+    // Hexchange app (2026-12-29): these sections come in piece by piece instead of as one block. The gaps
+    // swipe in as text and phone side by side, or one gap at a time on phones.
     const stacked = matchMedia("(max-width: 760px)").matches;
-    const PIECES = ".ask > h2, .ask > .s-intro, .ask-it, .fl > h2, .fl > .s-intro, .fl-lane, .mk-t, .mk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, " + (stacked ? ".gp-row > *" : ".gp-row");
+    const PIECES = ".ask > h2, .ask > .s-intro, .ask-it, .fl > h2, .fl > .s-intro, .fl-lane, .mk-t, .mk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, " + (stacked ? ".gpc-t > h2, .gpc-t > .s-intro, .gpc-list > li" : ".gpc-t, .gpc > .sol-ph");
     const items = [...document.querySelectorAll(".grp > *, .pin-board")].flatMap((el) => { const inner = el.querySelectorAll(PIECES); return inner.length ? [...inner] : [el]; });
     if (!items.length) return;
     if (!("IntersectionObserver" in window)) return;
@@ -1480,9 +1507,9 @@
         .forEach((e, i) => { e.target.style.transitionDelay = (i * (rm ? 80 : 140)) + "ms"; e.target.classList.add("in"); ioFor(e.target).unobserve(e.target); });
     };
     const io = new IntersectionObserver(seen, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    // a gap waits until a good part of it is on screen, so the swipe is seen
-    const ioGap = new IntersectionObserver(seen, { threshold: stacked ? 0.35 : 0.5 });
-    const ioFor = (el) => el.closest(".gp-row") ? ioGap : io;
+    // the gaps wait until a good part of them is on screen, so the swipe is seen
+    const ioGap = new IntersectionObserver(seen, { threshold: 0.35 });
+    const ioFor = (el) => el.closest(".gpc") ? ioGap : io;
     items.forEach((el) => ioFor(el).observe(el));
     jumpHooks.push(() => items.forEach((el) => { if (!el.classList.contains("in")) { ioFor(el).unobserve(el); ioFor(el).observe(el); } }));
     // fast scrolls can jump right past a section: show anything already above the screen
