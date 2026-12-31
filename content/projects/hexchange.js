@@ -73,12 +73,12 @@ addProject({
 
     { group: "Designing the Details", type: "asked", heading: "Designing how it feels to be asked.",
       intro: "Sophie had to work up the nerve to ask. Elliot has to open it without feeling cornered.",
-      alt: "Elliot's lock screen note: Sophie wants to talk, there's no rush. Then two answers: I'm ready, or Not right now",
-      note: { app: "Hexchange", when: "now", title: "Sophie wants to talk", text: "There's no rush. Answer when you're ready." }, yes: "I'm ready", no: "Not right now",
+      alt: "Elliot's lock screen note: Sophie wants to talk, there's no rush, with two buttons on it: Not right now, and I'm ready",
+      note: { app: "Hexchange", when: "now", title: "Sophie wants to talk", text: "There's no rush. Answer when you're ready.", live: "Living room Hexchange is pulsing" }, yes: "I'm ready", no: "Not right now",
       items: [
         { title: "It says who, not why", body: "The reason stays out of the note, so a fight never starts on a lock screen." },
         { title: "Nothing is counting down", body: "No read receipt and no timer. Sophie sees that the note was sent, and that's all." },
-        { title: "\"Not right now\" is an answer", body: "It sits right under \"I'm ready.\" He can say he needs time without ignoring her." }
+        { title: "\"Not right now\" is an answer", body: "It's right on the note, as big as \"I'm ready.\" He can ask for time without ignoring her." }
       ]},
 
     { group: "Designing the Details", type: "ring", heading: "Designing the ring.", alt: "A six-sided ring that starts at the darkest blue on the left and adds a lighter side with each rotation",
