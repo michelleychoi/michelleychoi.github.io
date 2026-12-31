@@ -2157,3 +2157,5 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .swn.go .alt-shots img:nth-child(2) { transition-delay: .1s; } .swn.go .alt-shots img:nth-child(3) { transition-delay: .2s; } .swn.go .alt-shots img:nth-child(4) { transition-delay: .3s; }
 @media (max-width: 760px) { .swn.alt-sh { padding-left: 0; } .alt-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-left: var(--alt-xm, 122px); } }
 @media (prefers-reduced-motion: reduce) { .alt-shots img { opacity: 1; translate: none; } }
+/* Hexchange app page: every card, panel and cover has the same corners (bob 2026-12-31; were 9, 16 and 18px). Phones keep their own. */
+#app[data-page="hexchange"] :is(.hero-side .op-hex, .spec, .brief.bare, .lkf-card, .gp-fix, .fl-lane, .dc-it, .opt-it, .lrn > div) { border-radius: 18px; }
