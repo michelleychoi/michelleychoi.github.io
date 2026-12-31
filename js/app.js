@@ -1047,7 +1047,7 @@
       case "decisions": return `<div class="s-block dc">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="dc-list">${s.items.map((it, i) => `<div class="dc-it"><span class="mono dc-n">0${i + 1}</span><h3>${esc(it.title)}</h3><div class="dc-pair"><div class="dc-a"><span class="mono dc-k">${esc(s.leftLabel || "On the object")}</span><p>${txt(it.object)}</p></div><span class="dc-arrow" aria-hidden="true">→</span><div class="dc-b"><span class="mono dc-k">${esc(s.rightLabel || "In the app")}</span><p>${txt(it.app)}</p></div></div></div>`).join("")}</div></div>`;
       // youtube: embedded video (privacy-enhanced). url = any YouTube watch/share link; no url = placeholder box + optional channel link (Hexchange, 2026-12-21)
       // gaps: each gap from testing beside the screen that fixes it, sides alternating (Hexchange app, 2026-12-29)
-      case "gaps": return `<div class="s-block gp"${s.id ? ` id="${esc(s.id)}"` : ""}><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p>${s.items.map((it, i) => `<div class="gp-row"><div class="gp-t"><div class="gp-gap"><span class="gp-k">Gap ${i + 1}</span><h3>${esc(it.gap)}</h3><p>${txt(it.proof)}</p></div><i class="gp-down" aria-hidden="true">↓</i><div class="gp-fix"><span class="gp-k">In the app</span><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div></div><div class="sol-ph">${it.video ? `<video src="${esc(it.video)}" poster="${esc(it.src)}" data-scrollplay muted loop playsinline preload="auto" aria-label="${esc(it.alt || it.title)}"></video>` : `<img src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy">`}</div></div>`).join("")}</div>`;
+      case "gaps": return `<div class="s-block gp"${s.id ? ` id="${esc(s.id)}"` : ""}>${s.items.map((it, i) => `<div class="gp-row"><div class="gp-t">${i ? "" : `<div class="gp-head"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p></div>`}<span class="gp-k">Gap ${i + 1}: ${esc(it.gap)}</span><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div><div class="sol-ph">${it.video ? `<video src="${esc(it.video)}" poster="${esc(it.src)}" data-scrollplay muted loop playsinline preload="auto" aria-label="${esc(it.alt || it.title)}"></video>` : `<img src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy">`}</div></div>`).join("")}</div>`;
       // flow: the same talk step by step, before and after; stuck: true marks where it breaks, fix: true where the app steps in
       case "flow": return `<div class="s-block fl"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p>${s.lanes.map((l, n) => `<div class="fl-lane${n ? " fl-new" : ""}"><b class="fl-h">${esc(l.title)}</b><ol>${l.steps.map((t) => `<li class="${t.stuck ? "stuck" : t.fix ? "fix" : ""}"><p>${txt(t.text)}</p>${t.stuck || t.fix ? `<span>${esc(t.stuck || t.fix)}</span>` : ""}</li>`).join("")}</ol></div>`).join("")}</div>`;
       // mistake: a before and an after screen with what changed between them
@@ -1348,7 +1348,7 @@
       const b = e.target.closest?.("[data-jump]"); if (!b) return;
       const el = document.getElementById(b.dataset.jump); if (!el) return;
       e.preventDefault();
-      const bar = document.querySelector(".bar")?.offsetHeight || 0;
+      const bar = (document.querySelector(".bar")?.offsetHeight || 0) || (el.classList.contains("gp") ? 96 : 0); // .gp: keep the heading clear of the menu
       const top = Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - bar - 16));
       startJump(top);
       scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -1418,7 +1418,7 @@
     // Hexchange app (2026-12-29): these sections come in piece by piece instead of as one block. Each gap is its own
     // swipe (text from one side, phone from the other); side by side it is one row, stacked the two parts arrive separately.
     const stacked = matchMedia("(max-width: 760px)").matches;
-    const PIECES = ".gp > h2, .gp > .s-intro, .fl > h2, .fl > .s-intro, .fl-lane, .mk-t, .mk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, " + (stacked ? ".gp-row > *" : ".gp-row");
+    const PIECES = ".fl > h2, .fl > .s-intro, .fl-lane, .mk-t, .mk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, " + (stacked ? ".gp-row > *" : ".gp-row");
     const items = [...document.querySelectorAll(".grp > *, .pin-board")].flatMap((el) => { const inner = el.querySelectorAll(PIECES); return inner.length ? [...inner] : [el]; });
     if (!items.length) return;
     if (!("IntersectionObserver" in window)) return;

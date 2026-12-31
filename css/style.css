@@ -2077,13 +2077,13 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 @media (max-width: 760px) { #app:is([data-page="hexchange"], [data-page="gamify-the-mundane"]) .sol-ph { width: 200px; } }
 
 /* Hexchange case study, 2026-12-29: gaps, flow, mistake, options */
-.gp-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 84px); align-items: center; padding: 34px 0; }
+/* zigzag, less text (bob 2026-12-31): one big title per screen; rows overlap so phones and text interlock; the heading sits beside the first phone */
+.gp-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 84px); align-items: center; }
+.gp-row:first-of-type { align-items: start; } .gp-head { margin-bottom: 64px; } #app[data-page="hexchange"] .gp-head h2 { margin: 0 0 16px; font-size: 1.25rem; font-weight: 600; letter-spacing: -.005em; } .gp-head .s-intro { text-wrap: pretty; }
 .gp-row:nth-of-type(even) .gp-t { order: 2; }
-#app[data-page="hexchange"] .gp-row .sol-ph { width: min(282px, 84%); margin: 0 auto; }
-.gp-k { display: block; font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-.gp-t h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.25; } .gp-t p { margin: 0; line-height: 1.55; color: var(--muted); }
-.gp-fix { background: #e4f2f5; border-radius: 18px; padding: 22px 24px 24px; color: #14323c; } .gp-fix .gp-k { color: var(--hx); } .gp-fix h3 { font-size: 1.4rem; letter-spacing: -.015em; color: #14323c; } .gp-fix p { color: #35525c; }
-.gp-gap { padding: 0 24px; } .gp-down { display: block; font-style: normal; color: var(--hx); font-size: 1.3rem; padding: 12px 24px; }
+#app[data-page="hexchange"] .gp-row .sol-ph { width: min(290px, 84%); margin: 0 auto; }
+.gp-k { display: block; font-size: 1rem; color: var(--muted); margin-bottom: 12px; }
+.gp-t h3 { margin: 0 0 12px; font-size: clamp(1.7rem, 2.7vw, 2.2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; } .gp-t > p { margin: 0; font-size: 1.05rem; line-height: 1.55; max-width: 32ch; color: var(--muted); }
 .fl-lane { border-radius: 18px; padding: 20px 22px 24px; background: color-mix(in srgb, var(--panel) 70%, var(--paper)); } .fl-lane + .fl-lane { margin-top: 14px; } .fl-new { background: #e4f2f5; color: #14323c; }
 .fl-h { display: block; font-weight: 600; margin-bottom: 18px; }
 .fl ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; counter-reset: f; }
@@ -2100,7 +2100,7 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .opt-it h3 { margin: 0 0 12px; font-size: 1.05rem; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; } .opt-it h3 em { font-style: normal; font-size: .76rem; font-weight: 600; color: #fff; background: var(--hx, #2f7d92); padding: 3px 9px; border-radius: 99px; }
 .opt-it p { position: relative; margin: 0 0 8px; padding-left: 24px; font-size: .92rem; line-height: 1.45; } .opt-it p::before { position: absolute; left: 0; font-weight: 700; } .opt-it .pro::before { content: "+"; color: #2f7d92; font-size: 1.15em; line-height: 1.2; } .opt-it .con::before { content: "\2212"; color: #b04a32; font-size: 1.15em; line-height: 1.2; }
 @media (max-width: 760px) {
-  .gp-row, .mk, .opt-row { grid-template-columns: minmax(0, 1fr); } .gp-row:nth-of-type(even) .gp-t { order: 0; } .gp-row { padding: 22px 0; } .gp-gap { padding: 0 6px; } .gp-down { padding: 10px 6px; }
+  .gp-row, .mk, .opt-row { grid-template-columns: minmax(0, 1fr); } .gp-row:nth-of-type(even) .gp-t { order: 0; } .gp-row + .gp-row { margin-top: 64px; } .gp-head { margin-bottom: 40px; }
   .fl ol { grid-template-columns: minmax(0, 1fr); gap: 0; } .fl li { padding: 3px 0 18px 42px; } .fl li:not(:last-child)::after { left: 13px; right: auto; top: 30px; bottom: 3px; width: 1.5px; height: auto; }
   .mk-s { gap: 12px; } .mk-a { margin-top: 130px; } .mk-s figure { width: 42%; } #app[data-page="hexchange"] .opt-it .sol-ph { width: 64%; }
 }
@@ -2158,4 +2158,6 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 @media (max-width: 760px) { .swn.alt-sh { padding-left: 0; } .alt-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-left: var(--alt-xm, 122px); } }
 @media (prefers-reduced-motion: reduce) { .alt-shots img { opacity: 1; translate: none; } }
 /* Hexchange app page: every card, panel and cover has the same corners (bob 2026-12-31; were 9, 16 and 18px). Phones keep their own. */
-#app[data-page="hexchange"] :is(.hero-side .op-hex, .spec, .brief.bare, .lkf-card, .gp-fix, .fl-lane, .dc-it, .opt-it, .lrn > div) { border-radius: 18px; }
+#app[data-page="hexchange"] :is(.hero-side .op-hex, .spec, .brief.bare, .lkf-card, .fl-lane, .dc-it, .opt-it, .lrn > div) { border-radius: 18px; }
+@media (min-width: 761px) { .gp-row + .gp-row { margin-top: -190px; } .gp-row { pointer-events: none; } .gp-row > * { pointer-events: auto; } }
+@media (max-width: 760px) { #app[data-page="hexchange"] .gp-head h2 { font-size: 1.05rem; } }
