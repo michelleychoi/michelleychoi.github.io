@@ -62,7 +62,7 @@ addProject({
       intro: "The app stands in for the first rotation when someone isn't home. The talk itself still happens around the hexagon.",
       left: { title: "Sophie asks", body: "She rotates the Hexchange, or holds the ring if she's not next to it.", src: "assets/digital/hexchange/screen-ask-2.jpg", alt: "Sophie's home screen, waiting for Elliot" },
       object: { title: "They meet here", body: "Once they're both there, one rotation starts the talk. From then on, only the hexagon moves it forward.", src: "assets/home/hexchange-white.webp", alt: "The white Hexchange, glowing softly in the middle" },
-      right: { title: "Elliot answers", body: "He rotates it if he's home, or taps that he's ready.", src: "assets/digital/hexchange/screen-answer.jpg", alt: "Elliot's screen: Sophie wants to talk, with an I'm ready button" } },
+      right: { title: "Elliot answers", body: "He rotates it if he's home, or taps that he's ready.", src: "assets/digital/hexchange/screen-answer-2.jpg", alt: "Elliot's screen: Sophie wants to talk, with an I'm ready button" } },
     { group: "Connecting the Two", type: "ask", big: true, wide: true, flip: true, heading: "Three ways to ask.", screen: "assets/home/hexchange-home-7.jpg",
       intro: "Asking for a hard talk is the biggest step for Hexchange and the app in general. I mocked up a few different initiation sequences but ended up sticking with holding to talk, inspired actually by my own home's garage opening app.",
       items: [
@@ -73,12 +73,12 @@ addProject({
 
     { group: "Designing the Details", type: "asked", heading: "Designing how it feels to be asked.",
       intro: "Sophie had to work up the nerve to ask. Elliot has to open it without feeling cornered.",
-      alt: "Elliot's lock screen note: Sophie wants to talk, there's no rush, with two buttons on it: Not right now, and I'm ready",
-      note: { app: "Hexchange", when: "now", title: "Sophie wants to talk", text: "There's no rush. Answer when you're ready.", live: "Living room Hexchange is pulsing" }, yes: "I'm ready", no: "Not right now",
+      alt: "Elliot's lock screen note: Sophie wants to talk, there's no rush, with two buttons on it: I need more time, and I'm ready",
+      note: { app: "Hexchange", when: "now", title: "Sophie wants to talk", text: "There's no rush. Answer when you're ready.", live: "Living room Hexchange is pulsing" }, yes: "I'm ready", no: "I need more time",
       items: [
         { title: "It says who, not why", body: "The reason stays out of the note, so a fight never starts on a lock screen." },
         { title: "Nothing is counting down", body: "No read receipt and no timer. Sophie sees that the note was sent, and that's all." },
-        { title: "\"Not right now\" is an answer", body: "It's right on the note, as big as \"I'm ready.\" He can ask for time without ignoring her." }
+        { title: "\"I need more time\" is an answer", body: "It's right on the note, as big as \"I'm ready.\" He can say so without ignoring her." }
       ]},
 
     { group: "Designing the Details", type: "ring", heading: "Designing the ring.", alt: "A six-sided ring that starts at the darkest blue on the left and adds a lighter side with each rotation",
