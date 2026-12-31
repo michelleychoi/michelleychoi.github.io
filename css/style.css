@@ -2268,7 +2268,7 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 @media (max-width: 760px) { .aq-row { grid-template-columns: minmax(0, 1fr); } .hd-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } }
 @media (prefers-reduced-motion: reduce) { .hd-it path, .aq-live::before { animation: none !important; } }
 /* Three ways to ask: the final screen is the biggest; flip = it stands on the left, text + the two wireframes on the right */
-@media (min-width: 761px) { .ask-big.wide { grid-template-columns: minmax(0, 520px) minmax(0, 330px); justify-content: space-between; gap: clamp(32px, 6vw, 90px); }
+@media (min-width: 761px) { .ask-big.wide { grid-template-columns: minmax(0, 490px) minmax(0, 330px); justify-content: space-between; gap: clamp(32px, 6vw, 90px); }
   #app[data-page="hexchange"] .wide > .ask-it .sol-ph { max-width: 330px; } .wide > .ask-it .ask-cap { max-width: 330px; }
-  .wide .ask-small { grid-template-columns: repeat(2, minmax(0, 236px)); gap: clamp(20px, 4vw, 48px); margin-top: 34px; } #app[data-page="hexchange"] .wide .ask-small .sol-ph { max-width: 236px; } #app[data-page="hexchange"] .wide .s-intro { max-width: none; }
-  .ask-big.flip { grid-template-columns: minmax(0, 330px) minmax(0, 520px); } .flip > .ask-side { grid-column: 2; grid-row: 1; } .flip > .ask-it { grid-column: 1; grid-row: 1; } }
+  .wide .ask-small { grid-template-columns: repeat(2, minmax(0, 202px)); justify-content: space-between; gap: clamp(20px, 4vw, 48px); margin-top: 34px; } #app[data-page="hexchange"] .wide .ask-small .sol-ph { max-width: 202px; } #app[data-page="hexchange"] .wide .s-intro { max-width: none; }
+  .ask-big.flip { grid-template-columns: minmax(0, 330px) minmax(0, 490px); } .flip > .ask-side { grid-column: 2; grid-row: 1; } .flip > .ask-it { grid-column: 1; grid-row: 1; } }

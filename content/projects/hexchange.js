@@ -53,7 +53,7 @@ addProject({
     { group: "Connecting the Two", type: "ask", big: true, wide: true, heading: "Three ways to connect.",
       intro: "Before the first talk, the app has to find your Hexchange. I wanted that to take as little work as possible.",
       items: [
-        { wire: "steps", title: "Three steps", body: "Find it, turn it, share it. It explains everything, but it's a lot to do before your first talk." },
+        { wire: "steps", title: "Three steps", body: "Find it, turn it, share it. It explains everything, but it's a lot to do before your\u00a0first\u00a0talk." },
         { wire: "turn", title: "Turn it once", body: "The same move that starts a talk. But turning should mean \"I want to talk,\" not \"set up my device.\"" },
         { title: "One tap", pick: true, src: "assets/digital/hexchange/screen-connect.jpg", alt: "A card on the home screen says Living room Hexchange, found nearby, with a Connect button", body: "The app finds it for you, and the light on the real one pulses so you know it's yours. No codes or settings." }
       ],
