@@ -30,7 +30,6 @@ addProject({
       body: "Hexchange is a hexagonal object I designed and built with an Arduino. Its six sides stand for six stages of a conversation.",
       points: ["One rotation signals that you want to talk.", "The light pulses until the other person answers with a rotation.", "Together you rotate through the six sides until you reach the final reflection stage."] },
     { group: "The App", type: "gaps", id: "try-proto", heading: "Three gaps, three screens.",
-      intro: "Testing the final product showed three things a light in the room can't fix on its own. Each one became a screen in the app.",
       items: [
         { gap: "You have to be in the room", proof: "The pulsing light only works if the other person is there to see it.", title: "Ask to talk, from anywhere", body: "Holding replaces the first rotation, so you only ask once. Hexchange starts pulsing at home, and Elliot gets a gentle note he can answer when he's ready.", src: "assets/digital/hexchange/hold-to-talk-poster-3.jpg", video: "assets/digital/hexchange/hold-to-talk-7.mp4", alt: "Holding the center of the hexagon fills its six sides one by one, then the screen says Waiting for Elliot while the ring pulses" },
         { gap: "No clear ending", proof: "Testers didn't know when they were finished: \"wouldn't it just keep rotating?\"", title: "See how far you've come", body: "Each rotation fills one side of the ring, the same way the lights do. You always know which of the six stages you're in and how many are left.", src: "assets/home/hexchange-4.jpg" },

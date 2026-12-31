@@ -2197,3 +2197,5 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 }
 .reveal-on .gpc-t.rv:not(.in) { transform: translateX(-90px); } .reveal-on .gpc > .sol-ph.rv:not(.in) { transform: translateX(90px); }
 @media (prefers-reduced-motion: reduce) { .reveal-on .gpc > .rv:not(.in) { transform: none; } }
+/* no intro line: just space, title sits a little lower */ #app[data-page="hexchange"] .gpc-t h2 { margin: 16px 0 0; } .gpc-t > .gpc-list { margin-top: 48px; } @media (min-width: 761px) and (max-height: 860px) { #app[data-page="hexchange"] .gpc-t h2 { margin: 12px 0 0; } .gpc-t > .gpc-list { margin-top: 34px; } } @media (max-width: 760px) { .gpc-t > .gpc-list { margin-top: 32px; } }
+.gpc-h span { color: #2e4fc2; }
