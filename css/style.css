@@ -2217,3 +2217,58 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .lofi .ask-scr { background: none; border-radius: 0; } .lofi .ask-scr p { color: #757575 !important; } .lofi .ask-t { color: #0a0a0a; font-weight: 700; } .lofi .ask-av { background: #c9c9c9; color: transparent; } .lofi .ask-pill, .lofi.wait .ask-pill { background: #b5b5b5; box-shadow: inset 0 0 0 calc(3 * var(--u)) #999; color: #1c1c1c; font-weight: 700; border-radius: 99px; }
 .lofi .ask-arc path { stroke: #0a0a0a; stroke-width: 7; } .lofi .ask-obj svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; } .lofi .ask-obj path { fill: #f9f9f9; stroke: #444; stroke-width: 7; stroke-linejoin: round; } .lofi .ask-obj circle { fill: #444; } .lofi.wait .ask-obj path { fill: #cfcfcf; }
 .ask-note { margin-top: 40px !important; }
+
+/* Every Hexchange section gets its own layout, so they stop reading as "three phones in a row" (bob 2026-12-31) */
+.ask-big { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: clamp(44px, 8vw, 104px); align-items: start; }
+#app[data-page="hexchange"] .ask-big > .ask-it .sol-ph { max-width: 290px; } .ask-big > .ask-it .ask-cap { max-width: 290px; }
+.grp-item .ask-side > h2 { margin: 0 0 16px; font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 600; letter-spacing: -.005em; }
+.ask-small { display: grid; grid-template-columns: repeat(2, minmax(0, 190px)); gap: clamp(28px, 5vw, 64px); margin-top: 40px; } #app[data-page="hexchange"] .ask-small .sol-ph { max-width: 190px; margin-left: 0; margin-bottom: 22px; } .ask-small .ask-cap { margin-left: 0; }
+.mt-row { display: grid; grid-template-columns: 206px minmax(0, 1fr) 206px; gap: 0; margin-top: 38px; }
+.mt-it { display: grid; grid-template-rows: auto 1fr; } #app[data-page="hexchange"] .mt-it .sol-ph { width: 100%; margin: 0 0 26px; }
+.mt-hex { display: flex; align-items: center; justify-content: center; align-self: center; } .mt-o { position: relative; flex: 0 1 326px; min-width: 0; }
+.mt-dots { flex: 1; display: flex; align-items: center; justify-content: center; gap: 11px; } .mt-dots:last-child { flex-direction: row-reverse; } .mt-dots b { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #8ea6f0; animation: mt-dot 2.4s ease-in-out infinite; } .mt-dots b:nth-child(2) { width: 11px; height: 11px; animation-delay: .25s; } .mt-dots b:nth-child(3) { width: 16px; height: 16px; animation-delay: .5s; } @keyframes mt-dot { 0%, 60%, 100% { opacity: 1; } 30% { opacity: .35; } }
+#app[data-page="hexchange"] .mt-hex img { display: block; position: relative; width: 100%; height: auto; border-radius: 0 !important; filter: drop-shadow(0 16px 22px rgba(30,45,110,.2)); }
+.mt-hex i { position: absolute; z-index: 1; left: 50%; top: 50%; width: 190px; height: 190px; translate: -50% -50%; background: radial-gradient(circle closest-side, rgba(80,120,245,.6), rgba(80,120,245,.3) 45%, rgba(80,120,245,0)); animation: ask-glow 3s ease-in-out infinite; }
+.mt-obj { grid-template-rows: 1fr auto; } .mt-obj .mt-cap { max-width: 330px; margin: 0 auto; text-align: center; }
+.mt-cap h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.25; font-weight: 600; } .mt-cap p { margin: 0; font-size: .95rem; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.lk-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px); margin-top: 34px; }
+.lk-im { overflow: hidden; border-radius: 18px; aspect-ratio: 534 / 372; } .lk-im svg { display: block; width: 100%; height: 100%; } .lk-im text { font-family: Inter, sans-serif; font-size: 18.5px; } .lk-im .s { font-weight: 600; letter-spacing: 1.6px; } .lk-im .n { font-size: 80px; font-weight: 500; letter-spacing: -1.5px; } .lk-im .glow { filter: drop-shadow(0 0 9px rgba(255,150,50,.75)); }
+#app[data-page="hexchange"] .lk .lk-t { background: none; box-shadow: none; padding: 22px 0 0; border-radius: 0; color: inherit; }
+.lk-it.pick { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 48px); align-items: center; } .lk-it.pick .lk-t { padding: 0 !important; } .lk-it.pick h3 { font-size: 1.35rem; } .lk .opt-it h3 em { background: #2e4fc2; }
+@media (max-width: 760px) { .ask-big, .mt-row, .lk-row, .lk-it.pick { grid-template-columns: minmax(0, 1fr); } .ask-big > .ask-it { order: 0; } .ask-small { gap: 22px; } .mt-row { gap: 48px; } .mt-row .mt-it:not(.mt-obj) { width: 224px; margin: 0 auto; } .mt-obj { order: 1; } .mt-dots { display: none; } .mt-hex { margin-bottom: 26px; } .lk-it.pick { gap: 22px; } }
+@media (prefers-reduced-motion: reduce) { .mt-hex i, .mt-dots b { animation: none; } }
+/* short intros run the full width so they stay on one line (bob 2026-12-31) */ #app[data-page="hexchange"] :is(.fl, .dc, .mt) > .s-intro { max-width: none; }
+
+/* one phone in the middle, each decision pointing at its part of the screen */
+.nt-row { display: grid; grid-template-columns: minmax(0, 1fr) 270px minmax(0, 1fr); margin-top: 40px; position: relative; } .nt-ph { grid-column: 2; grid-row: 1; } #app[data-page="hexchange"] .nt-ph .sol-ph { width: 100%; margin: 0; }
+#app[data-page="hexchange"] .nt-ph .sol-ph img.nt-old { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; } #app[data-page="hexchange"] .nt.old .nt-ph .sol-ph img.nt-old { opacity: 1; }
+.nt-btn { display: block; margin: 28px auto 0; padding: 10px 18px; border: 0; border-radius: 99px; background: #e7ebfb; color: #2e4fc2; font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; } .nt-btn:hover { background: #dbe2fa; } .nt-btn:focus-visible { outline: 2px solid #2e4fc2; outline-offset: 2px; }
+.nt-it { grid-row: 1; position: relative; align-self: start; margin-top: calc(var(--y) * 5.84px - 13px); padding-right: 86px; } .nt-it.l { grid-column: 1; } .nt-it.r { grid-column: 3; padding: 0 0 0 86px; }
+.nt-it::before { content: ""; position: absolute; top: 12px; right: 4px; width: 62px; height: 2px; background: #8ea6f0; } .nt-it::after { content: ""; position: absolute; top: 8px; right: -4px; width: 10px; height: 10px; border-radius: 50%; background: #2e4fc2; z-index: 8; } .nt-it.r::before { right: auto; left: 4px; } .nt-it.r::after { right: auto; left: -4px; }
+.nt-it h3 { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.3; font-weight: 600; text-wrap: balance; } .nt-it p { margin: 0; font-size: .95rem; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+#app[data-page="hexchange"] .nt > .s-intro { max-width: none; }
+@media (max-width: 760px) { .nt-row { display: flex; flex-direction: column; gap: 26px; } .nt-ph { width: 236px; margin: 0 auto 14px; } .nt-it, .nt-it.r { margin: 0; padding: 0; } .nt-it::before, .nt-it::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nt-old { transition: none !important; } }
+/* the version that won: its name sits in the blue pill (bob 2026-12-31) */ .won { display: inline-block; background: #2e4fc2; color: #fff; padding: 5px 14px 6px; border-radius: 99px; font-weight: 600; } .ask-cap .won { font-size: 1.05rem; margin-top: -4px; }
+.mt-obj .mt-cap h3 { color: #2e4fc2; }
+.mt-cap { text-align: center; } .mt-cap p { text-wrap: wrap; }
+.ask-cap { text-align: center; } .ask-cap h3 { justify-content: center; } .ask-cap p { text-wrap: wrap; }
+/* Designing how it feels to be asked: the note and the two answers up close */
+#app[data-page="hexchange"] :is(.aq, .hd) > .s-intro { max-width: none; }
+.aq-ui { display: grid; justify-items: center; margin-top: 34px; padding: clamp(36px, 5.4vw, 64px) clamp(16px, 5vw, 56px); border-radius: 18px; background: linear-gradient(160deg, #eef1fd, #d9e1fa); font-family: Inter, sans-serif; color: #14193a; }
+.aq-note { box-sizing: border-box; width: 100%; max-width: 500px; padding: 22px 24px 24px; border-radius: 30px; background: #fff; box-shadow: 0 18px 44px rgba(40,60,140,.16); }
+.aq-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #2e4fc2; } .aq-ic svg { width: 25px; } .aq-ic path { fill: none; stroke: #fff; stroke-width: 26; }
+.aq-ui p { margin: 0; font-size: 1.04rem; line-height: 1.45; color: #5d607a; } .aq-ui .aq-app { display: flex; align-items: center; gap: 11px; font-size: .95rem; margin-bottom: 15px; } .aq-app span:last-child { margin-left: auto; font-size: .86rem; } .aq-note b { display: block; font-size: 1.42rem; line-height: 1.25; letter-spacing: -.02em; font-weight: 600; margin-bottom: 4px; }
+.aq-ui .aq-live { margin-top: 12px; font-size: .92rem; font-weight: 500; color: #2e4fc2; } .aq-live::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 50%; background: #8ea6f0; animation: ask-pulse 2.4s ease-in-out infinite; }
+.aq-ans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; text-align: center; font-weight: 600; font-size: 1.02rem; } .aq-ans span { padding: 15px 8px; border-radius: 16px; white-space: nowrap; } .aq-ans .y { background: #4b6ad3; color: #fff; } .aq-ans .n { background: #e8edfc; color: #2e4fc2; }
+.aq-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 4vw, 48px); margin-top: 34px; } :is(.aq-row, .hd-it) h3 { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.3; font-weight: 600; } .aq-row p, .hd-it > p { margin: 0; font-size: .95rem; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+/* Designing the hold: the ring in four states */
+.hd-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3.4vw, 40px); margin-top: 34px; text-align: center; } .hd-ring { position: relative; margin: 0 auto 14px; max-width: 220px; } .hd-ring svg { display: block; width: 100%; } .hd-ring path { fill: none; stroke: #dfe3ee; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; } .hd-ring path + path { stroke: #8ea6f0; } .hd-it.back path + path { stroke: #c9d4f7; stroke-dasharray: 2 5 !important; stroke-width: 9; }
+.hd-ring p { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; font-size: .78rem; color: #5d607a; } .hd-ring b { display: block; font-size: 1.7rem; line-height: 1.15; letter-spacing: -.03em; font-weight: 600; color: #2e4fc2; } .hd-it.sent path + path { animation: ask-pulse 2.4s ease-in-out infinite; }
+@media (max-width: 760px) { .aq-row { grid-template-columns: minmax(0, 1fr); } .aq-ans { grid-template-columns: 1.45fr 1fr; gap: 10px; font-size: .96rem; } .aq-ui .aq-live { font-size: .84rem; } .hd-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } }
+@media (prefers-reduced-motion: reduce) { .hd-it path, .aq-live::before { animation: none !important; } }
+/* Three ways to ask: the final screen is the biggest; flip = it stands on the left, text + the two wireframes on the right */
+@media (min-width: 761px) { .ask-big.wide { grid-template-columns: minmax(0, 490px) minmax(0, 330px); justify-content: space-between; gap: clamp(32px, 6vw, 90px); }
+  #app[data-page="hexchange"] .wide > .ask-it .sol-ph { max-width: 330px; } .wide > .ask-it .ask-cap { max-width: 330px; }
+  .wide .ask-small { grid-template-columns: repeat(2, minmax(0, 202px)); justify-content: space-between; gap: clamp(20px, 4vw, 48px); margin-top: 34px; } #app[data-page="hexchange"] .wide .ask-small .sol-ph { max-width: 202px; } #app[data-page="hexchange"] .wide .s-intro { max-width: none; }
+  .ask-big.flip { grid-template-columns: minmax(0, 330px) minmax(0, 490px); } .flip > .ask-side { grid-column: 2; grid-row: 1; } .flip > .ask-it { grid-column: 1; grid-row: 1; } }

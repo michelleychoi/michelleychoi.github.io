@@ -576,6 +576,12 @@
     addEventListener("scroll", on(scroll), { passive: true, signal: off.signal }); addEventListener("resize", on(fit), { signal: off.signal }); if (document.fonts) document.fonts.ready.then(fit);
   }
 
+  // The ring of one early style, redrawn from dir-*.jpg so it stays sharp. c = background, first sides, current side, empty sides, text, small text
+  function lookRing({ c, glow }) {
+    const g = glow ? ' class="glow"' : "";
+    return `<svg viewBox="0 196 534 372" aria-hidden="true"><g fill="none" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"><path d="M427 386 347 526H186L108 386" stroke="${c[3]}"/><path d="M108 386 186 247H347" stroke="${c[1]}"${g}/><path d="M347 247 427 386" stroke="${c[2]}"${g}/></g><g text-anchor="middle"><text x="267" y="335" class="s" fill="${c[5]}">YOUR TURN</text><text x="268" y="414" class="n" fill="${c[4]}">02:14</text><text x="267" y="457" class="e" fill="${c[5]}">Elliot is listening</text></g></svg>`;
+  }
+
   // Three ways to ask, one per phone: a plain button (tap), the object itself (turn), the ring that fills (hold).
   function askDemo(it) {
     const kind = it.dataset.ask, btn = it.querySelector(".ask-btn"), note = it.querySelector(".ask-scr p"), GOT = "The light at home is pulsing, and Elliot got a gentle note.";
@@ -1155,7 +1161,27 @@
       // connect: words beside one phone, with a small note underneath; steps3: three numbered phones in a row (Hexchange 2026-12-29)
       case "connect": return `<div class="s-block cnx"><div class="cnx-t"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><ul>${s.points.map((p) => `<li><b>${esc(p.lead)}</b>${txt(p.text)}</li>`).join("")}</ul></div><div class="sol-ph"><img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="lazy"></div>${s.note ? `<p class="cnx-note">${txt(s.note)}</p>` : ""}</div>`;
       // ask: options side by side; demo = you can try it, wire = an early gray wireframe instead of a real screen, src = a finished screen
-      case "ask": return `<div class="s-block ask"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="ask-row">${s.items.map((it) => `<div class="ask-it${it.wire ? " lofi" : ""}"${it.demo ? ` data-ask="${esc(it.demo)}"` : ""}><div class="sol-ph">${it.wire ? WF[it.wire]() : `<img src="${esc(it.src || s.screen)}" alt="${esc(it.alt || "")}" loading="lazy">`}${it.demo ? ASK_UI[it.wire && ASK_UI[it.demo + "Lofi"] ? it.demo + "Lofi" : it.demo] : ""}</div><div class="ask-cap"><h3>${esc(it.title)}${it.pick ? "<em>My pick</em>" : ""}</h3><p>${txt(it.body)}</p></div></div>`).join("")}</div>${s.note ? `<p class="cnx-note ask-note">${txt(s.note)}</p>` : ""}</div>`;
+      case "ask": {
+        const cell = (it) => `<div class="ask-it${it.wire ? " lofi" : ""}${it.pick ? " top" : ""}"${it.demo ? ` data-ask="${esc(it.demo)}"` : ""}><div class="sol-ph">${it.wire ? WF[it.wire]() : `<img src="${esc(it.src || s.screen)}" alt="${esc(it.alt || "")}" loading="lazy">`}${it.demo ? ASK_UI[it.wire && ASK_UI[it.demo + "Lofi"] ? it.demo + "Lofi" : it.demo] : ""}</div><div class="ask-cap"><h3>${it.pick ? `<span class="won">${esc(it.title)}</span>` : esc(it.title)}</h3><p>${txt(it.body)}</p></div></div>`;
+        const note = s.note ? `<p class="cnx-note ask-note">${txt(s.note)}</p>` : "";
+        // big: the pick is one large phone, the other options sit small beside it
+        if (s.big) return `<div class="s-block ask ask-big${s.wide ? " wide" : ""}${s.flip ? " flip" : ""}"><div class="ask-side"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="ask-small">${s.items.filter((it) => !it.pick).map(cell).join("")}</div>${note}</div>${s.items.filter((it) => it.pick).map(cell).join("")}</div>`;
+        return `<div class="s-block ask"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="ask-row">${s.items.map(cell).join("")}</div>${note}</div>`;
+      }
+      // meet: one person's phone on each side, the real Hexchange between them
+      case "meet": {
+        const dots = `<span class="mt-dots" aria-hidden="true"><b></b><b></b><b></b></span>`; // small by the phone, big by the Hexchange
+        const cap = (it) => `<div class="mt-cap"><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`, phone = (it) => `<div class="mt-it"><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.alt || it.title)}" loading="lazy"></div>${cap(it)}</div>`;
+        return `<div class="s-block mt"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="mt-row">${phone(s.left)}<div class="mt-it mt-obj"><div class="mt-hex">${dots}<div class="mt-o"><i></i><img src="${esc(s.object.src)}" alt="${esc(s.object.alt)}" loading="lazy"></div>${dots}</div>${cap(s.object)}</div>${phone(s.right)}</div></div>`;
+      }
+      // notes: one phone in the middle, each decision pointing at its part of the screen (y = where, % of the phone's height)
+      case "notes": return `<div class="s-block nt"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="nt-row"><div class="nt-ph"><div class="sol-ph"><img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="lazy"><img class="nt-old" src="${esc(s.first)}" alt="" loading="lazy"></div><button type="button" class="nt-btn" aria-pressed="false" data-on="${esc(s.back)}">${esc(s.toggle)}</button></div>${s.items.map((it, i) => `<div class="nt-it ${i % 2 ? "r" : "l"}" style="--y:${it.y}"><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
+      // asked: the note and the two answers as big close-ups, no phones
+      case "asked": return `<div class="s-block aq"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="aq-ui" role="img" aria-label="${esc(s.alt)}"><div class="aq-note"><p class="aq-app"><span class="aq-ic"><svg viewBox="-118 -118 236 236"><path d="${WF_HEX}"/></svg></span><span>${esc(s.note.app)}</span><span>${esc(s.note.when)}</span></p><b>${esc(s.note.title)}</b><p>${esc(s.note.text)}</p><p class="aq-live">${esc(s.note.live)}</p><div class="aq-ans"><span class="n">${esc(s.no)}</span><span class="y">${esc(s.yes)}</span></div></div></div><div class="aq-row">${s.items.map((it) => `<div><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
+      // hold: the ring in four states, no phones
+      case "hold": return `<div class="s-block hd"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="hd-row">${s.items.map((it) => `<div class="hd-it${it.back ? " back" : ""}${it.fill === 1 ? " sent" : ""}"><div class="hd-ring"><svg viewBox="-118 -118 236 236" aria-hidden="true"><path pathLength="100" d="${WF_HEX}"/><path pathLength="100" d="${WF_HEX}" style="stroke-dasharray:${it.fill * 100} 200"/></svg><p><b>${esc(it.big)}</b>${esc(it.small)}</p></div><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
+      // looks: close-ups of each style instead of phones, the winner wide on top
+      case "looks": return `<div class="s-block lk"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="lk-row">${s.items.map((it) => `<div class="lk-it${it.pick ? " pick" : ""}"><div class="lk-im" role="img" aria-label="The ring in the ${esc(it.title)} style" style="background:${esc(it.c[0])}">${lookRing(it)}</div><div class="lk-t opt-it"><h3>${it.pick ? `<span class="won">${esc(it.title)}</span>` : esc(it.title)}</h3><p class="pro">${txt(it.pro)}</p><p class="con">${txt(it.con)}</p></div></div>`).join("")}</div></div>`;
       case "steps3": return `<div class="s-block st3"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="st3-row">${s.items.map((it, i) => `<div class="st3-it"><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.alt || it.title)}" loading="lazy"></div><h3><i>${i + 1}</i>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
       // options: versions side by side with a pro and a con each, the winner marked
       case "options": return `<div class="s-block opt"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="opt-row">${s.items.map((it) => `<div class="opt-it${it.pick ? " pick" : ""}">${s.phones ? `<div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy"></div>` : `<img class="opt-img" src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy">`}<h3>${esc(it.title)}${it.pick ? `<em>My pick</em>` : ""}</h3><p class="pro">${txt(it.pro)}</p><p class="con">${txt(it.con)}</p></div>`).join("")}</div></div>`;
@@ -1423,6 +1449,7 @@
     navPills();
     phases();
     hexCover(); document.querySelectorAll(".ask-it[data-ask]").forEach(askDemo); document.querySelectorAll(".gpc-pin").forEach(gapPin); document.querySelectorAll(".rg").forEach(ringBuild);
+    document.querySelectorAll(".nt-btn").forEach((b) => { const off = b.textContent; b.addEventListener("click", () => { const on = b.closest(".nt").classList.toggle("old"); b.setAttribute("aria-pressed", on); b.textContent = on ? b.dataset.on : off; }); });
     dareCover();
     stlCover();
     liveCovers();
@@ -1520,7 +1547,7 @@
     // Hexchange app (2026-12-29): these sections come in piece by piece instead of as one block. The gaps
     // swipe in as text and phone side by side, or one gap at a time on phones.
     const stacked = matchMedia("(max-width: 760px)").matches;
-    const PIECES = ".ask > h2, .ask > .s-intro, .ask-it, .fl > h2, .fl > .s-intro, .fl-lane, .rg-t, .rg > svg, .stl > li, .brk-t, .brk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, " + (stacked ? ".gpc-t > h2, .gpc-t > .s-intro, .gpc-list > li" : ".gpc-t, .gpc > .sol-ph");
+    const PIECES = ".ask > h2, .ask > .s-intro, .ask-side > h2, .ask-side > .s-intro, .ask-it, .fl > h2, .fl > .s-intro, .fl-lane, .rg-t, .rg > svg, .stl > li, .brk-t, .brk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, .mt > h2, .mt > .s-intro, .mt-it, .lk > h2, .lk > .s-intro, .lk-it, .nt > h2, .nt > .s-intro, .nt-ph, .nt-it, .aq > h2, .aq > .s-intro, .aq-ui, .aq-row > div, .hd > h2, .hd > .s-intro, .hd-it, " + (stacked ? ".gpc-t > h2, .gpc-t > .s-intro, .gpc-list > li" : ".gpc-t, .gpc > .sol-ph");
     const items = [...document.querySelectorAll(".grp > *, .pin-board")].flatMap((el) => { const inner = el.querySelectorAll(PIECES); return inner.length ? [...inner] : [el]; });
     if (!items.length) return;
     if (!("IntersectionObserver" in window)) return;
