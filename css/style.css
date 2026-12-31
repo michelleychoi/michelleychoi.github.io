@@ -2254,3 +2254,7 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .mt-cap { text-align: center; } .mt-cap p { text-wrap: wrap; }
 .ask-cap { text-align: center; } .ask-cap h3 { justify-content: center; } .ask-cap p { text-wrap: wrap; }
 #app[data-page="hexchange"] .ask:not(.ask-big) > .s-intro { max-width: 840px; text-wrap: wrap; }
+/* Three ways to ask: the final one is the biggest, the two wireframes sit close together, all three stand on one line (bob 2026-12-31) */
+@media (min-width: 761px) { .ask-row { column-gap: clamp(20px, 4vw, 46px); justify-content: start; align-items: end; } .ask-row > .top { justify-self: end; width: 296px; } .ask-row { grid-template-columns: 236px 236px minmax(296px, 1fr); }
+  #app[data-page="hexchange"] .ask-row > .top .sol-ph { max-width: 296px; } .ask-row > .top .ask-cap { max-width: 296px; } .ask-row .ask-cap { min-height: 148px; } }
+@media (min-width: 761px) and (max-width: 880px) { .ask-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); } .ask-row > .top { width: 100%; } }
