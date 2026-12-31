@@ -71,7 +71,7 @@ addProject({
         { demo: "hold", title: "Hold", pick: true, body: "A line that fills around six sides. It's slow enough that you have to mean it, and letting go cancels it." }
       ]},
 
-    { group: "Designing the Details", type: "asked", heading: "Designing how it feels to be asked.",
+    { group: "The Details", type: "asked", heading: "The first notification.",
       intro: "We've all been there. We hate confrontation, and a little notification is easier than bringing it up face to face.",
       alt: "Elliot's lock screen note: Sophie wants to talk, there's no rush, with two buttons on it: I need more time, and I'm ready",
       note: { app: "Hexchange", when: "now", title: "Sophie wants to talk", text: "There's no rush. Answer when you're ready.", live: "Living room Hexchange is pulsing" }, yes: "I'm ready", no: "I need more time",
@@ -81,7 +81,7 @@ addProject({
         { title: "\"I need more time\" is an answer", body: "It's right on the note, as big as \"I'm ready.\" He can say so without ignoring her." }
       ]},
 
-    { group: "Designing the Details", type: "ring", heading: "Designing the ring.", alt: "A six-sided ring that starts at the darkest blue on the left and adds a lighter side with each rotation",
+    { group: "The Details", type: "ring", heading: "Designing the ring.", alt: "A six-sided ring that starts at the darkest blue on the left and adds a lighter side with each rotation",
       body: ["The ring in the app works like the Hexchange itself: six sides, one for each stage.", "**The darkest blue marks where you start.** Every rotation fills in the next side, one shade lighter, so you can see how far you've come and the color gets calmer as you go."],
       stages: [
         { name: "Invite", color: "#2341ad", text: "One person asks to talk." },
@@ -97,7 +97,7 @@ addProject({
         before: { label: "Tells you what to say", src: "assets/digital/hexchange/dir-paper.jpg", y: .509 },
         after: { label: "Shows you what's next", src: "assets/home/hexchange-4.jpg", y: .559 } } },
 
-    { group: "Designing the Details", type: "notes", heading: "Designing the last screen.",
+    { group: "The Details", type: "notes", heading: "The last screen.",
       intro: "A hard talk needs a real ending. I had to decide what's worth keeping, and what isn't.",
       src: "assets/home/hexchange-reflect-7.jpg", alt: "The last screen: what you both agreed, a private note, a check-in on Thursday and a Save exchange button",
       first: "assets/home/hexchange-reflect-3.jpg", toggle: "See my first draft", back: "Back to the final",
