@@ -63,7 +63,7 @@ addProject({
       left: { title: "Sophie asks", body: "She rotates the Hexchange, or holds the ring if she's not next to it.", src: "assets/digital/hexchange/screen-ask-2.jpg", alt: "Sophie's home screen, waiting for Elliot" },
       object: { title: "They meet here", body: "Once they're both there, one rotation starts the talk. From then on, only the hexagon moves it forward.", src: "assets/home/hexchange-white.webp", alt: "The white Hexchange, glowing softly in the middle" },
       right: { title: "Elliot answers", body: "He rotates it if he's home, or taps that he's ready.", src: "assets/digital/hexchange/screen-answer.jpg", alt: "Elliot's screen: Sophie wants to talk, with an I'm ready button" } },
-    { group: "Connecting the Two", type: "ask", heading: "Three ways to ask.", screen: "assets/home/hexchange-home-7.jpg",
+    { group: "Connecting the Two", type: "ask", big: true, wide: true, flip: true, heading: "Three ways to ask.", screen: "assets/home/hexchange-home-7.jpg",
       intro: "Asking for a hard talk is the biggest step for Hexchange and the app in general. I mocked up a few different initiation sequences but ended up sticking with holding to talk, inspired actually by my own home's garage opening app.",
       items: [
         { demo: "tap", wire: "home", title: "Tap", body: "A normal button. It's the fastest, but it's easy to send by accident, and you can't take it back." },
@@ -71,15 +71,17 @@ addProject({
         { demo: "hold", title: "Hold", pick: true, body: "A line that fills around six sides. It's slow enough that you have to mean it, and letting go cancels it." }
       ]},
 
-    { group: "Designing the Look", type: "looks", heading: "Three directions.",
-      intro: "I mocked up the same early screen in three styles.",
+    { group: "Designing the Details", type: "asked", heading: "Designing how it feels to be asked.",
+      intro: "Sophie had to work up the nerve to ask. Elliot has to open it without feeling cornered.",
+      alt: "Elliot's lock screen note: Sophie wants to talk, there's no rush. Then two answers: I'm ready, or Not right now",
+      note: { app: "Hexchange", when: "now", title: "Sophie wants to talk", text: "There's no rush. Answer when you're ready." }, yes: "I'm ready", no: "Not right now",
       items: [
-        { title: "Paper & Cobalt", pick: true, c: ["#f2eee3", "#2b50c2", "#8aa8e8", "#ddd6c3", "#0e121d", "#69655a"], pro: "Matches the Hexchange brand, so the app and object feel like one product", con: "The quietest of the three" },
-        { title: "Afterglow", c: ["#111113", "#feb546", "#ff7858", "#2b2c31", "#fefbf6", "#929290"], glow: true, pro: "Glows like the real lights", con: "Dark and intense for a talk that's already tense" },
-        { title: "Clay & Shade", c: ["#e7e3da", "#648364", "#c57c5b", "#d3cdc1", "#241f19", "#736f66"], pro: "Soft, raised shapes like the handles", con: "Low contrast, so buttons and cards blend in" }
+        { title: "It says who, not why", body: "The reason stays out of the note, so a fight never starts on a lock screen." },
+        { title: "Nothing is counting down", body: "No read receipt and no timer. Sophie sees that the note was sent, and that's all." },
+        { title: "\"Not right now\" is an answer", body: "It sits right under \"I'm ready.\" He can say he needs time without ignoring her." }
       ]},
 
-    { group: "Designing the Look", type: "ring", heading: "Designing the ring.", alt: "A six-sided ring that starts at the darkest blue on the left and adds a lighter side with each rotation",
+    { group: "Designing the Details", type: "ring", heading: "Designing the ring.", alt: "A six-sided ring that starts at the darkest blue on the left and adds a lighter side with each rotation",
       body: ["The ring in the app works like the Hexchange itself: six sides, one for each stage.", "**The darkest blue marks where you start.** Every rotation fills in the next side, one shade lighter, so you can see how far you've come and the color gets calmer as you go."],
       stages: [
         { name: "Invite", color: "#2341ad", text: "One person asks to talk." },
@@ -95,7 +97,7 @@ addProject({
         before: { label: "Tells you what to say", src: "assets/digital/hexchange/dir-paper.jpg", y: .509 },
         after: { label: "Shows you what's next", src: "assets/home/hexchange-4.jpg", y: .559 } } },
 
-    { group: "Designing the Look", type: "notes", heading: "Designing the last screen.",
+    { group: "Designing the Details", type: "notes", heading: "Designing the last screen.",
       intro: "A hard talk needs a real ending. I had to decide what's worth keeping, and what isn't.",
       src: "assets/home/hexchange-reflect-7.jpg", alt: "The last screen: what you both agreed, a private note, a check-in on Thursday and a Save exchange button",
       first: "assets/home/hexchange-reflect-3.jpg", toggle: "See my first draft", back: "Back to the final",

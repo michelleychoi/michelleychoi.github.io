@@ -2253,8 +2253,21 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .mt-obj .mt-cap h3 { color: #2e4fc2; }
 .mt-cap { text-align: center; } .mt-cap p { text-wrap: wrap; }
 .ask-cap { text-align: center; } .ask-cap h3 { justify-content: center; } .ask-cap p { text-wrap: wrap; }
-#app[data-page="hexchange"] .ask:not(.ask-big) > .s-intro { max-width: 840px; text-wrap: wrap; }
-/* Three ways to ask: the final one is the biggest, the two wireframes sit close together, all three stand on one line (bob 2026-12-31) */
-@media (min-width: 761px) { .ask-row { column-gap: clamp(20px, 4vw, 46px); justify-content: start; align-items: end; } .ask-row > .top { justify-self: end; width: 296px; } .ask-row { grid-template-columns: 236px 236px minmax(296px, 1fr); }
-  #app[data-page="hexchange"] .ask-row > .top .sol-ph { max-width: 296px; } .ask-row > .top .ask-cap { max-width: 296px; } .ask-row .ask-cap { min-height: 148px; } }
-@media (min-width: 761px) and (max-width: 880px) { .ask-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); } .ask-row > .top { width: 100%; } }
+/* Designing how it feels to be asked: the note and the two answers up close */
+#app[data-page="hexchange"] :is(.aq, .hd) > .s-intro { max-width: none; }
+.aq-ui { display: grid; grid-template-columns: minmax(0, 1.8fr) 96px minmax(0, 1fr); align-items: center; margin-top: 34px; padding: clamp(40px, 6vw, 74px) clamp(22px, 5vw, 56px); border-radius: 18px; background: linear-gradient(160deg, #eef1fd, #d9e1fa); font-family: Inter, sans-serif; color: #14193a; }
+.aq-note { display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px 22px 18px; border-radius: 26px; background: #fff; box-shadow: 0 14px 34px rgba(40,60,140,.14); } .aq-note > div { flex: 1; min-width: 0; }
+.aq-ic { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px; background: #2e4fc2; } .aq-ic svg { width: 40px; } .aq-ic path { fill: none; stroke: #fff; stroke-width: 26; }
+.aq-ui p { margin: 0; font-size: 1.02rem; line-height: 1.4; color: #5d607a; } .aq-ui .aq-app { display: flex; justify-content: space-between; font-size: .84rem; margin-bottom: 3px; } .aq-note b { display: block; font-size: 1.36rem; line-height: 1.25; letter-spacing: -.02em; font-weight: 600; margin-bottom: 4px; }
+.aq-ans { display: grid; gap: 14px; text-align: center; font-weight: 600; font-size: 1.08rem; } .aq-ans span { padding: 17px 12px; border-radius: 16px; } .aq-ans .y { background: #4b6ad3; color: #fff; } .aq-ans .n { background: #fff; color: #2e4fc2; }
+.aq-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 4vw, 48px); margin-top: 34px; } :is(.aq-row, .hd-it) h3 { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.3; font-weight: 600; } .aq-row p, .hd-it > p { margin: 0; font-size: .95rem; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+/* Designing the hold: the ring in four states */
+.hd-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3.4vw, 40px); margin-top: 34px; text-align: center; } .hd-ring { position: relative; margin: 0 auto 14px; max-width: 220px; } .hd-ring svg { display: block; width: 100%; } .hd-ring path { fill: none; stroke: #dfe3ee; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; } .hd-ring path + path { stroke: #8ea6f0; } .hd-it.back path + path { stroke: #c9d4f7; stroke-dasharray: 2 5 !important; stroke-width: 9; }
+.hd-ring p { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; font-size: .78rem; color: #5d607a; } .hd-ring b { display: block; font-size: 1.7rem; line-height: 1.15; letter-spacing: -.03em; font-weight: 600; color: #2e4fc2; } .hd-it.sent path + path { animation: ask-pulse 2.4s ease-in-out infinite; }
+@media (max-width: 760px) { .aq-ui, .aq-row { grid-template-columns: minmax(0, 1fr); } .aq-ui { gap: 22px; } .hd-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } }
+@media (prefers-reduced-motion: reduce) { .hd-it path { animation: none !important; } }
+/* Three ways to ask: the final screen is the biggest; flip = it stands on the left, text + the two wireframes (one up, one down) on the right */
+@media (min-width: 761px) { .ask-big.wide { grid-template-columns: minmax(0, 520px) minmax(0, 330px); justify-content: space-between; gap: clamp(32px, 6vw, 90px); }
+  #app[data-page="hexchange"] .wide > .ask-it .sol-ph { max-width: 330px; } .wide > .ask-it .ask-cap { max-width: 330px; }
+  .wide .ask-small { grid-template-columns: repeat(2, minmax(0, 236px)); gap: clamp(20px, 4vw, 48px); margin-top: 34px; } #app[data-page="hexchange"] .wide .ask-small .sol-ph { max-width: 236px; } #app[data-page="hexchange"] .wide .s-intro { max-width: none; }
+  .ask-big.flip { grid-template-columns: minmax(0, 330px) minmax(0, 520px); } .flip > .ask-side { grid-column: 2; grid-row: 1; } .flip > .ask-it { grid-column: 1; grid-row: 1; } .flip .ask-small > :last-child { margin-top: 56px; } }
