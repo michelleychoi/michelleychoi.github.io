@@ -50,7 +50,7 @@ addProject({
         { title: "Calmer as you go", object: "A tester loved the idea of colors \"getting more calming as you rotate.\"", app: "Each finished stage gets a lighter shade of cobalt." }
       ]},
     // early wireframes next to the final screen (bob 2026-12-31): only options that were really compared
-    { group: "Connecting the Two", type: "ask", big: true, heading: "Three ways to connect.",
+    { group: "Connecting the Two", type: "ask", big: true, wide: true, heading: "Three ways to connect.",
       intro: "Before the first talk, the app has to find your Hexchange. I wanted that to take as little work as possible.",
       items: [
         { wire: "steps", title: "Three steps", body: "Find it, turn it, share it. It explains everything, but it's a lot to do before your first talk." },
