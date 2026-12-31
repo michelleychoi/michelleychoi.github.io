@@ -15,7 +15,6 @@ addProject({
   tools: "Figma, Arduino",
   blurb: "An app that helps two people start, and finish, a hard conversation.",
   summary: "Hexchange is a hexagon two people rotate to take turns in a hard conversation. Testing it showed where a physical object stops helping, so I designed a companion app around those gaps, letting every app decision follow something the object already does.",
-  play: { label: "Jump to the screens ↓" },
   cover: { src: "assets/digital/hexchange/cover-michelle.jpg", ratio: "2204/1268", alt: "Hexchange: a hand holding the glowing hexagon, with the line Turn the tension into connection" },
 
   sections: [
