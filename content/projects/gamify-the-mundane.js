@@ -93,8 +93,7 @@ addProject({
         { name: "Soft arcade", colors: ["#5a46f0", "#ff3d8b", "#dcd6ff", "#ffe28a", "#ffe3ee"], note: "Calm and readable, but too pastel to feel like going for it." },
         { name: "Bold arcade", colors: ["#ff3d8b", "#5a46f0", "#ffc81f", "#6f8cff", "#0f100d"], note: "My first hi-fi. Fun, but four loud colors fought for attention." },
         { name: "Sunset", colors: ["#ff5a3c", "#c2305f", "#ffb84d", "#ff9e7a", "#4a1a32"], note: "Warm and flirty, but it read like any other dating app." },
-        { name: "Fresh mint", colors: ["#ff6b5a", "#0f8a5f", "#d8f25a", "#4cc9a8", "#0d3b2c"], note: "Energetic, but green felt more like a fitness app." },
-        { name: "Electric blue", colors: ["#2f5bff", "#1d3fe0", "#ffe14d", "#8fb0ff", "#0f1a52"], note: "Very gamey, but with one main color nothing stood out." }
+        { name: "Fresh mint", colors: ["#ff6b5a", "#0f8a5f", "#d8f25a", "#4cc9a8", "#0d3b2c"], note: "Energetic, but green felt more like a fitness app." }
       ]},
     { group: "Testing with Peers", type: "testing", layout: "C", heading: "What 14 peers taught me.",
       intro: "I tested Go For It with 14 peers. Two pieces of feedback shaped the final game.",
