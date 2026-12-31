@@ -2217,3 +2217,21 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .lofi .ask-scr { background: none; border-radius: 0; } .lofi .ask-scr p { color: #757575 !important; } .lofi .ask-t { color: #0a0a0a; font-weight: 700; } .lofi .ask-av { background: #c9c9c9; color: transparent; } .lofi .ask-pill, .lofi.wait .ask-pill { background: #b5b5b5; box-shadow: inset 0 0 0 calc(3 * var(--u)) #999; color: #1c1c1c; font-weight: 700; border-radius: 99px; }
 .lofi .ask-arc path { stroke: #0a0a0a; stroke-width: 7; } .lofi .ask-obj svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; } .lofi .ask-obj path { fill: #f9f9f9; stroke: #444; stroke-width: 7; stroke-linejoin: round; } .lofi .ask-obj circle { fill: #444; } .lofi.wait .ask-obj path { fill: #cfcfcf; }
 .ask-note { margin-top: 40px !important; }
+
+/* Every Hexchange section gets its own layout, so they stop reading as "three phones in a row" (bob 2026-12-31) */
+.ask-big { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: clamp(44px, 8vw, 104px); align-items: start; }
+#app[data-page="hexchange"] .ask-big > .ask-it .sol-ph { max-width: 290px; } .ask-big > .ask-it .ask-cap { max-width: 290px; }
+.grp-item .ask-side > h2 { margin: 0 0 16px; font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 600; letter-spacing: -.005em; }
+.ask-small { display: grid; grid-template-columns: repeat(2, minmax(0, 190px)); gap: clamp(28px, 5vw, 64px); margin-top: 40px; } #app[data-page="hexchange"] .ask-small .sol-ph { max-width: 190px; margin-left: 0; margin-bottom: 22px; } .ask-small .ask-cap { margin-left: 0; }
+.mt-row { display: grid; grid-template-columns: 236px minmax(0, 1fr) 236px; gap: clamp(20px, 3vw, 40px); margin-top: 38px; }
+.mt-it { display: grid; grid-template-rows: auto 1fr; } #app[data-page="hexchange"] .mt-it .sol-ph { width: 100%; margin: 0 0 26px; }
+.mt-hex { position: relative; display: grid; place-items: center; align-self: center; } #app[data-page="hexchange"] .mt-hex img { position: relative; width: min(100%, 370px); height: auto; border-radius: 0 !important; filter: drop-shadow(0 16px 22px rgba(30,45,110,.2)); }
+.mt-hex i { position: absolute; z-index: 1; left: 50%; top: 50%; width: 190px; height: 190px; translate: -50% -50%; background: radial-gradient(circle closest-side, rgba(80,120,245,.6), rgba(80,120,245,.3) 45%, rgba(80,120,245,0)); animation: ask-glow 3s ease-in-out infinite; }
+.mt-obj { grid-template-rows: 1fr auto; } .mt-obj .mt-cap { max-width: 330px; margin: 0 auto; text-align: center; }
+.mt-cap h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.25; font-weight: 600; } .mt-cap p { margin: 0; font-size: .95rem; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.lk-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px); margin-top: 34px; }
+.lk-im { overflow: hidden; border-radius: 18px; aspect-ratio: 534 / 372; } .lk-im svg { display: block; width: 100%; height: 100%; } .lk-im text { font-family: Inter, sans-serif; font-size: 18.5px; } .lk-im .s { font-weight: 600; letter-spacing: 1.6px; } .lk-im .n { font-size: 80px; font-weight: 500; letter-spacing: -1.5px; } .lk-im .glow { filter: drop-shadow(0 0 9px rgba(255,150,50,.75)); }
+#app[data-page="hexchange"] .lk .lk-t { background: none; box-shadow: none; padding: 22px 0 0; border-radius: 0; color: inherit; }
+.lk-it.pick { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 48px); align-items: center; } .lk-it.pick .lk-t { padding: 0 !important; } .lk-it.pick h3 { font-size: 1.35rem; } .lk .opt-it h3 em { background: #2e4fc2; }
+@media (max-width: 760px) { .ask-big, .mt-row, .lk-row, .lk-it.pick { grid-template-columns: minmax(0, 1fr); } .ask-big > .ask-it { order: 0; } .ask-small { gap: 22px; } .mt-row { gap: 48px; } .mt-row .mt-it:not(.mt-obj) { width: 236px; margin: 0 auto; } .mt-obj { order: 1; } .mt-hex { margin-bottom: 26px; } .lk-it.pick { gap: 22px; } }
+@media (prefers-reduced-motion: reduce) { .mt-hex i { animation: none; } }
