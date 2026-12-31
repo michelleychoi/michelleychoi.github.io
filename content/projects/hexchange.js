@@ -42,29 +42,6 @@ addProject({
         { title: "The hexagon and the app", steps: [{ text: "Sophie rotates it, or holds the ring in the app." }, { text: "The light pulses.", fix: "Elliot gets a note too" }, { text: "Elliot answers when he's ready." }, { text: "They rotate through six sides.", fix: "The ring shows what's left" }, { text: "They reflect together.", fix: "One agreement, saved" }] }
       ]},
 
-    { group: "From Object to App", type: "decisions", heading: "The object makes the decisions.",
-      intro: "I didn't want the app to replace the hexagon, so I started from what the object already does.",
-      items: [
-        { title: "The hexagon is the controller", object: "Rotation is the only input. Grabbing and turning it scored about 4 out of 5 for engagement.", app: "You can ask to talk from your phone, but once the talk starts, only the hexagon moves it forward." },
-        { title: "No pressure to answer", object: "The light pulses and waits until the other person rotates back.", app: "Asking to talk sends a gentle note. It waits too, with no read receipts or countdown." },
-        { title: "Calmer as you go", object: "A tester loved the idea of colors \"getting more calming as you rotate.\"", app: "Each finished stage gets a lighter shade of cobalt." }
-      ]},
-    { group: "From Object to App", type: "ring", heading: "Designing the ring.", alt: "A six-sided ring that starts at the darkest blue on the left and adds a lighter side with each rotation",
-      body: ["The ring in the app works like the Hexchange itself: six sides, one for each stage.", "**The darkest blue marks where you start.** Every rotation fills in the next side, one shade lighter, so you can see how far you've come and the color gets calmer as you go."],
-      stages: [
-        { name: "Invite", color: "#2341ad", text: "One person asks to talk." },
-        { name: "Settle", color: "#4b6bd8", text: "You both name the issue you're here to talk about." },
-        { name: "Speak", color: "#7f9aea", text: "One person talks. The other only listens." },
-        { name: "Mirror", color: "#a2b6f0", text: "The listener says back what they heard." },
-        { name: "Need", color: "#bfcdf6", text: "You each say what you need." },
-        { name: "Reflect", color: "#d8e1fa", text: "You agree on one thing and save it." }
-      ],
-      // y = where the card starts on the screen picture (share of its height)
-      card: { heading: "Guiding the talk, not controlling it.",
-        body: ["My first version had a prompt card with a line to say. Testers had already found written prompts fairly unhelpful, so I took it out. **Now the card only points to the next stage, and the words are up to you.**", "The stages give the conversation a shape: whose turn it is, and what comes next. They never tell you what to talk about."],
-        before: { label: "Tells you what to say", src: "assets/digital/hexchange/dir-paper.jpg", y: .509 },
-        after: { label: "Shows you what's next", src: "assets/home/hexchange-4.jpg", y: .559 } } },
-
     // early wireframes next to the final screen (bob 2026-12-31): only options that were really compared
     { group: "Connecting the Two", type: "ask", heading: "Three ways to connect.",
       intro: "Before the first talk, the app has to find your Hexchange. I wanted that to take as little work as possible.",
@@ -96,6 +73,30 @@ addProject({
         { title: "Afterglow", src: "assets/digital/hexchange/dir-afterglow.jpg", pro: "Glows like the real lights", con: "Dark and intense for a talk that's already tense" },
         { title: "Clay & Shade", src: "assets/digital/hexchange/dir-clay.jpg", pro: "Soft, raised shapes like the handles", con: "Low contrast, so buttons and cards blend in" }
       ]},
+
+    { group: "From Object to App", type: "decisions", heading: "The object makes the decisions.",
+      intro: "I didn't want the app to replace the hexagon, so I started from what the object already does.",
+      items: [
+        { title: "The hexagon is the controller", object: "Rotation is the only input. Grabbing and turning it scored about 4 out of 5 for engagement.", app: "You can ask to talk from your phone, but once the talk starts, only the hexagon moves it forward." },
+        { title: "No pressure to answer", object: "The light pulses and waits until the other person rotates back.", app: "Asking to talk sends a gentle note. It waits too, with no read receipts or countdown." },
+        { title: "Calmer as you go", object: "A tester loved the idea of colors \"getting more calming as you rotate.\"", app: "Each finished stage gets a lighter shade of cobalt." }
+      ]},
+    { group: "From Object to App", type: "ring", heading: "Designing the ring.", alt: "A six-sided ring that starts at the darkest blue on the left and adds a lighter side with each rotation",
+      body: ["The ring in the app works like the Hexchange itself: six sides, one for each stage.", "**The darkest blue marks where you start.** Every rotation fills in the next side, one shade lighter, so you can see how far you've come and the color gets calmer as you go."],
+      stages: [
+        { name: "Invite", color: "#2341ad", text: "One person asks to talk." },
+        { name: "Settle", color: "#4b6bd8", text: "You both name the issue you're here to talk about." },
+        { name: "Speak", color: "#7f9aea", text: "One person talks. The other only listens." },
+        { name: "Mirror", color: "#a2b6f0", text: "The listener says back what they heard." },
+        { name: "Need", color: "#bfcdf6", text: "You each say what you need." },
+        { name: "Reflect", color: "#d8e1fa", text: "You agree on one thing and save it." }
+      ],
+      // y = where the card starts on the screen picture (share of its height)
+      card: { heading: "Guiding the talk, not controlling it.",
+        body: ["My first version had a prompt card with a line to say. Testers had already found written prompts fairly unhelpful, so I took it out. **Now the card only points to the next stage, and the words are up to you.**", "The stages give the conversation a shape: whose turn it is, and what comes next. They never tell you what to talk about."],
+        before: { label: "Tells you what to say", src: "assets/digital/hexchange/dir-paper.jpg", y: .509 },
+        after: { label: "Shows you what's next", src: "assets/home/hexchange-4.jpg", y: .559 } } },
+
     { group: "Reflection", type: "learnings", heading: "What I learned:",
       items: [
         { title: "Let the object lead", body: "The best app decisions came from asking what the hexagon already does well and getting out of its way. The app works best when you can put it face down." },
