@@ -67,7 +67,7 @@ addProject({
       { heading: "Task Generator", src: "assets/digital/gamify/screen-generator-locked-c.png", video: "assets/digital/gamify/loop-gen-4.mp4", poster: "assets/digital/gamify/loop-gen-4-poster.jpg", tag: "Locked state", body: "__**The tab everyone wants.**__ It stays locked unless you're Winner of the Week.", points: ["Blurred form hints at what you're missing", "Progress bar shows how far behind first place you are", "Gives a reason to accept harder cards instead of passing"] }
     ]},
     { group: "Making It a Game", type: "image", heading: "User Flow", bleed: true, intro: "Accept, race the timer, snap proof, climb the leaderboard", introSmall: true,
-      src: "assets/digital/gamify/user-flow-v3.jpg", ratio: "3200/1449" },
+      src: "assets/digital/gamify/user-flow-v4.jpg", ratio: "3200/1449" },
     { group: "Making It a Game", type: "safety", heading: "No one should feel stuck.",
       intro: "Every dare involves a real person, so I made sure no one ever feels stuck doing something they don't want to do.",
       items: [
@@ -95,6 +95,7 @@ addProject({
         { name: "Sunset", colors: ["#ff5a3c", "#c2305f", "#ffb84d", "#ff9e7a", "#4a1a32"], note: "Warm and flirty, but it read like any other dating app." },
         { name: "Fresh mint", colors: ["#ff6b5a", "#0f8a5f", "#d8f25a", "#4cc9a8", "#0d3b2c"], note: "Energetic, but green felt more like a fitness app." }
       ]},
+    { group: "From Low-Fidelity to High-Fidelity", type: "altnote", hand: "My soft arcade version", indent: "19.6%", shots: ["assets/digital/gamify/screen-task-centered-b.png", "assets/digital/gamify/screen-countdown-b.png", "assets/digital/gamify/screen-leaderboard-b.png", "assets/digital/gamify/screen-generator-b.png"] },
     { group: "Testing with Peers", type: "testing", layout: "C", heading: "What 14 peers taught me.",
       intro: "I tested Go For It with 14 peers. Two pieces of feedback shaped the final game.",
       ideas: ["Compliment a stranger's outfit", "Ask someone for a song rec", "Get the barista's name and their go-to order", "Swap Instagrams with someone in your class", "Ask a stranger to rate your fit 1–10", "Start a conversation in the elevator", "Ask someone to grab coffee right now", "High-five someone you don't know"],

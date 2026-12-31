@@ -2149,3 +2149,11 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 #app[data-page="gamify-the-mundane"] .vs-btn.no { background: rgba(255,255,255,.1); box-shadow: inset 1px 1px 1px -.5px rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.14); }
 #app[data-page="gamify-the-mundane"] .vs-btn.no svg { stroke: #fff; }
 #app[data-page="gamify-the-mundane"] .vs-btn.yes { background: linear-gradient(180deg, rgba(130,116,255,.95), rgba(90,70,240,.85)); box-shadow: 0 6px 18px rgba(107,92,255,.5); }
+/* altnote with earlier screens, arrow starts under the 2nd palette (Go For It soft arcade, bob 2026-12-31) */
+.swn.alt-sh { padding-left: var(--alt-in, 0); }
+.alt-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 150px)); gap: 14px; margin: 6px 0 0 var(--alt-x, 182px); }
+.alt-shots img { width: 100%; display: block; border-radius: 16px; box-shadow: 0 0 0 1px rgba(15,16,13,.06), 0 10px 24px rgba(40,30,90,.12); opacity: 0; translate: 0 14px; transition: opacity .5s ease, translate .5s ease; }
+.swn.go .alt-shots img { opacity: 1; translate: none; }
+.swn.go .alt-shots img:nth-child(2) { transition-delay: .1s; } .swn.go .alt-shots img:nth-child(3) { transition-delay: .2s; } .swn.go .alt-shots img:nth-child(4) { transition-delay: .3s; }
+@media (max-width: 760px) { .swn.alt-sh { padding-left: 0; } .alt-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-left: var(--alt-xm, 122px); } }
+@media (prefers-reduced-motion: reduce) { .alt-shots img { opacity: 1; translate: none; } }
