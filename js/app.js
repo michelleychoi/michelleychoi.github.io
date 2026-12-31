@@ -1174,6 +1174,8 @@
         const cap = (it) => `<div class="mt-cap"><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`, phone = (it) => `<div class="mt-it"><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.alt || it.title)}" loading="lazy"></div>${cap(it)}</div>`;
         return `<div class="s-block mt"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="mt-row">${phone(s.left)}<div class="mt-it mt-obj"><div class="mt-hex">${dots}<div class="mt-o"><i></i><img src="${esc(s.object.src)}" alt="${esc(s.object.alt)}" loading="lazy"></div>${dots}</div>${cap(s.object)}</div>${phone(s.right)}</div></div>`;
       }
+      // notes: one phone in the middle, each decision pointing at its part of the screen (y = where, % of the phone's height)
+      case "notes": return `<div class="s-block nt"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="nt-row"><div class="nt-ph"><div class="sol-ph"><img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="lazy"><img class="nt-old" src="${esc(s.first)}" alt="" loading="lazy"></div><button type="button" class="nt-btn" aria-pressed="false" data-on="${esc(s.back)}">${esc(s.toggle)}</button></div>${s.items.map((it, i) => `<div class="nt-it ${i % 2 ? "r" : "l"}" style="--y:${it.y}"><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
       // looks: close-ups of each style instead of phones, the winner wide on top
       case "looks": return `<div class="s-block lk"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="lk-row">${s.items.map((it) => `<div class="lk-it${it.pick ? " pick" : ""}"><div class="lk-im" role="img" aria-label="The ring in the ${esc(it.title)} style" style="background:${esc(it.c[0])}">${lookRing(it)}</div><div class="lk-t opt-it"><h3>${esc(it.title)}${it.pick ? `<em>My pick</em>` : ""}</h3><p class="pro">${txt(it.pro)}</p><p class="con">${txt(it.con)}</p></div></div>`).join("")}</div></div>`;
       case "steps3": return `<div class="s-block st3"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="st3-row">${s.items.map((it, i) => `<div class="st3-it"><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.alt || it.title)}" loading="lazy"></div><h3><i>${i + 1}</i>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
@@ -1443,6 +1445,7 @@
     navPills();
     phases();
     hexCover(); document.querySelectorAll(".ask-it[data-ask]").forEach(askDemo); document.querySelectorAll(".gpc-pin").forEach(gapPin); document.querySelectorAll(".rg").forEach(ringBuild);
+    document.querySelectorAll(".nt-btn").forEach((b) => { const off = b.textContent; b.addEventListener("click", () => { const on = b.closest(".nt").classList.toggle("old"); b.setAttribute("aria-pressed", on); b.textContent = on ? b.dataset.on : off; }); });
     dareCover();
     stlCover();
     liveCovers();
@@ -1540,7 +1543,7 @@
     // Hexchange app (2026-12-29): these sections come in piece by piece instead of as one block. The gaps
     // swipe in as text and phone side by side, or one gap at a time on phones.
     const stacked = matchMedia("(max-width: 760px)").matches;
-    const PIECES = ".ask > h2, .ask > .s-intro, .ask-side > h2, .ask-side > .s-intro, .ask-it, .fl > h2, .fl > .s-intro, .fl-lane, .rg-t, .rg > svg, .stl > li, .brk-t, .brk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, .mt > h2, .mt > .s-intro, .mt-it, .lk > h2, .lk > .s-intro, .lk-it, " + (stacked ? ".gpc-t > h2, .gpc-t > .s-intro, .gpc-list > li" : ".gpc-t, .gpc > .sol-ph");
+    const PIECES = ".ask > h2, .ask > .s-intro, .ask-side > h2, .ask-side > .s-intro, .ask-it, .fl > h2, .fl > .s-intro, .fl-lane, .rg-t, .rg > svg, .stl > li, .brk-t, .brk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, .mt > h2, .mt > .s-intro, .mt-it, .lk > h2, .lk > .s-intro, .lk-it, .nt > h2, .nt > .s-intro, .nt-ph, .nt-it, " + (stacked ? ".gpc-t > h2, .gpc-t > .s-intro, .gpc-list > li" : ".gpc-t, .gpc > .sol-ph");
     const items = [...document.querySelectorAll(".grp > *, .pin-board")].flatMap((el) => { const inner = el.querySelectorAll(PIECES); return inner.length ? [...inner] : [el]; });
     if (!items.length) return;
     if (!("IntersectionObserver" in window)) return;

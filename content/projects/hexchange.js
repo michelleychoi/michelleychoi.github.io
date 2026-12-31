@@ -95,6 +95,17 @@ addProject({
         before: { label: "Tells you what to say", src: "assets/digital/hexchange/dir-paper.jpg", y: .509 },
         after: { label: "Shows you what's next", src: "assets/home/hexchange-4.jpg", y: .559 } } },
 
+    { group: "Designing the Look", type: "notes", heading: "Designing the last screen.",
+      intro: "A hard talk needs a real ending. I had to decide what's worth keeping, and what isn't.",
+      src: "assets/home/hexchange-reflect-7.jpg", alt: "The last screen: what you both agreed, a private note, a check-in on Thursday and a Save exchange button",
+      first: "assets/home/hexchange-reflect-3.jpg", toggle: "See my first draft", back: "Back to the final",
+      items: [
+        { y: 27, title: "One agreement, not a transcript", body: "You keep the one thing you both said yes to. Nobody can scroll back and argue over who said what." },
+        { y: 52, title: "One note that's only yours", body: "What you'll do differently is private. It's a promise to yourself, not something the other person can hold over you." },
+        { y: 67, title: "A check-in you can turn off", body: "The app asks once if the agreement is holding. It's a switch, so it never turns into nagging." },
+        { y: 90, title: "One solid button", body: "In my first draft the card, the switch, and the button were all dark blue. Now only Save stands out." }
+      ]},
+
     { group: "Reflection", type: "learnings", heading: "What I learned:",
       items: [
         { title: "Let the object lead", body: "The best app decisions came from asking what the hexagon already does well and getting out of its way. The app works best when you can put it face down." },
