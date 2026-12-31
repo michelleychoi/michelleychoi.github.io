@@ -1975,17 +1975,18 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .op-dare.top { opacity: 1; z-index: 2; } .op-dare.under { z-index: 1; }
 .op-dare.top.fly { transform: translateX(-125%) rotate(-12deg); transition: transform 1.3s cubic-bezier(.55,0,.35,1); }
 .op-dare.yes.top.fly { transform: translateX(125%) rotate(12deg); }
-.op-deck:has(.tap) .op-dare.under { opacity: 1; transform: translateY(1.5%) scale(.95); }
-.op-deck:has(.fly) .op-dare.under { transform: none; transition: transform 1.1s cubic-bezier(.3,0,.2,1) .2s; }
+/* clear glass card: the next dare stays hidden until the top one leaves, then rises in */
+.op-deck:has(.tap) .op-dare.under { opacity: 0; transform: translateY(3%) scale(.96); }
+.op-deck:has(.fly) .op-dare.under { opacity: 1; transform: none; transition: opacity .6s ease .45s, transform 1s cubic-bezier(.3,0,.2,1) .35s; }
 .op-dare.in { animation: op-in .35s ease; }
 @keyframes op-in { from { opacity: 0; } }
 /* the tap on the X: sits exactly over the X drawn in the card image */
-.op-dare .x { position: absolute; left: 21.64%; top: 74.57%; width: 17.4%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
-  background: linear-gradient(#fff,#fff) 50%/28% 6% no-repeat, linear-gradient(#fff,#fff) 50%/6% 28% no-repeat, #ff3d8b; rotate: 45deg; }
+.op-dare .x { position: absolute; left: 20.51%; top: 74.17%; width: 17.44%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
+  background: linear-gradient(#fff,#fff) 50%/28% 6% no-repeat, linear-gradient(#fff,#fff) 50%/6% 28% no-repeat, rgba(255,255,255,.16); rotate: 45deg; box-shadow: inset 0 0 0 .25cqw rgba(255,255,255,.35); }
 .op-dare.tap .x { opacity: 1; animation: x-tap .65s ease both; }
-.op-dare.tap .x::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 .3cqw #ff3d8b; animation: x-ring .65s ease-out both; }
+.op-dare.tap .x::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 .3cqw rgba(255,255,255,.7); animation: x-ring .65s ease-out both; }
 /* same tap on the check, for the dare that gets a yes */
-.op-dare.yes .x { left: 80.5%; top: 73.97%; rotate: none; background: #6a57ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.4 12.2l2 2 3.7-4.1'/%3E%3C/svg%3E") center/100% no-repeat; }
+.op-dare.yes .x { left: 79.49%; top: 74.17%; rotate: none; box-shadow: none; background: #7a6aff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.4 12.2l2 2 3.7-4.1'/%3E%3C/svg%3E") center/100% no-repeat; }
 .op-dare.yes.tap .x::after { box-shadow: 0 0 0 .3cqw #8f80ff; }
 @keyframes x-tap { 0% { opacity: 0; scale: 1; } 35% { opacity: 1; scale: .82; } 75%, 100% { opacity: 1; scale: 1; } }
 @keyframes x-ring { 0%, 30% { opacity: 0; scale: 1; } 40% { opacity: .8; } 100% { opacity: 0; scale: 1.7; } }
@@ -2136,3 +2137,15 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 }
 @media (max-width: 760px) { .ph-physical .pcard .pc-img { aspect-ratio: 6 / 5; } }
 .ph-physical .pcard:nth-child(1) .ov { background: linear-gradient(to top, rgba(16,14,36,.8) 0%, rgba(16,14,36,.5) 50%, rgba(16,14,36,0) 100%); } /* the squarer sketch crop has pale marks right behind the label */
+
+/* Go For It palette "Pieces" in the dark glass look (bob, 2026-12-31) */
+#app[data-page="gamify-the-mundane"] .vs-parts { background: radial-gradient(90% 60% at 50% 120%, rgba(104,84,255,.55), transparent 70%), #121215; border-radius: 18px; padding: 16px; }
+#app[data-page="gamify-the-mundane"] .vs-chip { background: rgba(255,255,255,.1); color: #fff; border: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+#app[data-page="gamify-the-mundane"] .vs-chip.pink { background: linear-gradient(180deg, rgba(130,116,255,.95), rgba(90,70,240,.85)); color: #fff; }
+#app[data-page="gamify-the-mundane"] .vs-chip.ink { background: rgba(255,190,110,.22); color: #ffc777; box-shadow: inset 0 0 0 1px rgba(255,190,110,.45); }
+#app[data-page="gamify-the-mundane"] .vs-meter i { background: rgba(255,255,255,.1); }
+#app[data-page="gamify-the-mundane"] .vs-meter i.y { background: #4a40a8; } #app[data-page="gamify-the-mundane"] .vs-meter i.m { background: #8f84ff; }
+#app[data-page="gamify-the-mundane"] .vs-meter .mono { color: rgba(255,255,255,.6); }
+#app[data-page="gamify-the-mundane"] .vs-btn.no { background: rgba(255,255,255,.1); box-shadow: inset 1px 1px 1px -.5px rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.14); }
+#app[data-page="gamify-the-mundane"] .vs-btn.no svg { stroke: #fff; }
+#app[data-page="gamify-the-mundane"] .vs-btn.yes { background: linear-gradient(180deg, rgba(130,116,255,.95), rgba(90,70,240,.85)); box-shadow: 0 6px 18px rgba(107,92,255,.5); }

@@ -36,7 +36,7 @@
   const GFI = "assets/digital/gamify/";
   function liveCover(img) {
     if (img.live !== "gfi") return "";
-    const ph = (c, f) => `<div class="gfi-ph ${c}"><img src="${GFI}screen-${f}-b.png" alt="" loading="lazy"></div>`;
+    const ph = (c, f) => `<div class="gfi-ph ${c}"><img src="${GFI}screen-${f}-c.png" alt="" loading="lazy"></div>`;
     return `<div class="gfi-cover" role="img" aria-label="${esc(img.alt || "Go For It cover")}">
       <div class="gfi-t"><b>Go For It.</b><i>Gamify the Mundane Challenge</i></div>
       ${ph("l", "countdown")}${ph("m", "task-centered")}${ph("r", "leaderboard")}</div>`;
@@ -494,7 +494,7 @@
   function onePage() {
     const parts = S.name.trim().split(" "), last = parts.length > 1 ? parts.pop() : "";
     const pic = {
-      "gamify-the-mundane": ["gfi", ["l", "m", "r"].map((c, k) => `<div class="op-ph ${c}">${c === "m" ? `<div class="op-deck"><img src="assets/home/gfi-2-base-b.jpg" alt="">${[3, 2, 1].map((n) => `<div class="op-dare" data-n="${n}"><img src="assets/home/gfi-dare-${n}.webp" alt=""><i class="x"></i></div>`).join("")}</div>` : `<img src="assets/home/gfi-${k + 1}b.jpg" alt="">`}</div>`).join("")],
+      "gamify-the-mundane": ["gfi", ["l", "m", "r"].map((c, k) => `<div class="op-ph ${c}">${c === "m" ? `<div class="op-deck"><img src="assets/home/gfi-2-base-c.jpg" alt="">${[3, 2, 1].map((n) => `<div class="op-dare" data-n="${n}"><img src="assets/home/gfi-dare-c${n}.webp" alt=""><i class="x"></i></div>`).join("")}</div>` : `<img src="assets/home/gfi-${k + 1}c.jpg" alt="">`}</div>`).join("")],
       "hexchange": ["hex", hexPic()],
       "statler-hotel-redesign": ["photo op-stl", STL_PIC]
     };
