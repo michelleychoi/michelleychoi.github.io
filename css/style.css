@@ -2251,5 +2251,5 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 @media (prefers-reduced-motion: reduce) { .nt-old { transition: none !important; } }
 /* the version that won: its name sits in the blue pill (bob 2026-12-31) */ .won { display: inline-block; background: #2e4fc2; color: #fff; padding: 5px 14px 6px; border-radius: 99px; font-weight: 600; } .ask-cap .won { font-size: 1.05rem; margin-top: -4px; }
 .mt-obj .mt-cap h3 { color: #2e4fc2; }
-.mt-cap { text-align: center; } .mt-cap p { text-wrap: balance; }
-.ask-cap { text-align: center; } .ask-cap h3 { justify-content: center; } .ask-cap p { text-wrap: balance; }
+.mt-cap { text-align: center; } .mt-cap p { text-wrap: wrap; }
+.ask-cap { text-align: center; } .ask-cap h3 { justify-content: center; } .ask-cap p { text-wrap: wrap; }

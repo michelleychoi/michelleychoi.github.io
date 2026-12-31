@@ -54,7 +54,7 @@ addProject({
       intro: "Before the first talk, the app has to find your Hexchange. I wanted that to take as little work as possible.",
       items: [
         { wire: "steps", title: "Three steps", body: "Find it, turn it, share it. It explains everything, but it's a lot to do before your first talk." },
-        { wire: "turn", title: "Turn it once", body: "The same move that starts a talk. But turning should mean \"I want to talk,\" not \"set up my device.\"" },
+        { wire: "turn", title: "Turn it once", body: "The same move that starts a talk. But turning should mean \"I want to talk,\" not \"set up my device.\"" },
         { title: "One tap", pick: true, src: "assets/digital/hexchange/screen-connect.jpg", alt: "A card on the home screen says Living room Hexchange, found nearby, with a Connect button", body: "The app finds it for you, and the light on the real one pulses so you know it's yours. No codes or settings." }
       ],
       note: "The connection is a concept for now. Hexchange already runs on Arduino and Grove, so a small plug-in Bluetooth module could link it to the app." },
@@ -66,8 +66,8 @@ addProject({
     { group: "Connecting the Two", type: "ask", heading: "Three ways to ask.", screen: "assets/home/hexchange-home-7.jpg",
       intro: "Asking for a hard talk is the biggest step in the app. I compared three versions to see how each one feels, and only one felt right for it. Try them.",
       items: [
-        { demo: "tap", wire: "home", title: "Tap", body: "A normal button. It's the fastest, but it's easy to send by accident, and you can't take it back." },
-        { demo: "turn", wire: "home", title: "Turn", body: "A copy of the object on screen. It matches, but it's fiddly on glass, and the real one does it better." },
+        { demo: "tap", wire: "home", title: "Tap", body: "A normal button. It's the fastest, but it's easy to send by accident, and you can't take it back." },
+        { demo: "turn", wire: "home", title: "Turn", body: "A copy of the object on screen. It matches, but it's fiddly on glass, and the real one does it better." },
         { demo: "hold", title: "Hold", pick: true, body: "A line that fills around six sides. It's slow enough that you have to mean it, and letting go cancels it." }
       ]},
 
