@@ -64,7 +64,7 @@ addProject({
       object: { title: "They meet here", body: "Once they're both there, one rotation starts the talk. From then on, only the hexagon moves it forward.", src: "assets/home/hexchange-white.webp", alt: "The white Hexchange, glowing softly in the middle" },
       right: { title: "Elliot answers", body: "He rotates it if he's home, or taps that he's ready.", src: "assets/digital/hexchange/screen-answer.jpg", alt: "Elliot's screen: Sophie wants to talk, with an I'm ready button" } },
     { group: "Connecting the Two", type: "ask", heading: "Three ways to ask.", screen: "assets/home/hexchange-home-7.jpg",
-      intro: "Asking for a hard talk is the biggest step in the app. I compared three versions to see how each one feels, and only one felt right for it. Try them.",
+      intro: "Asking for a hard talk is the biggest step for Hexchange and the app in general. I mocked up a few different initiation sequences but ended up sticking with holding to talk, inspired actually by my own home's garage opening app.",
       items: [
         { demo: "tap", wire: "home", title: "Tap", body: "A normal button. It's the fastest, but it's easy to send by accident, and you can't take it back." },
         { demo: "turn", wire: "home", title: "Turn", body: "A copy of the object on screen. It matches, but it's fiddly on glass, and the real one does it better." },
