@@ -72,7 +72,7 @@ addProject({
       ]},
 
     { group: "Designing the Details", type: "asked", heading: "Designing how it feels to be asked.",
-      intro: "Sophie had to work up the nerve to ask. Elliot has to open it without feeling cornered.",
+      intro: "We've all been there. We hate confrontation, and a little notification is easier than bringing it up face to face.",
       alt: "Elliot's lock screen note: Sophie wants to talk, there's no rush, with two buttons on it: I need more time, and I'm ready",
       note: { app: "Hexchange", when: "now", title: "Sophie wants to talk", text: "There's no rush. Answer when you're ready.", live: "Living room Hexchange is pulsing" }, yes: "I'm ready", no: "I need more time",
       items: [
