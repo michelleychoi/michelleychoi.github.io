@@ -2253,4 +2253,4 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .mt-obj .mt-cap h3 { color: #2e4fc2; }
 .mt-cap { text-align: center; } .mt-cap p { text-wrap: wrap; }
 .ask-cap { text-align: center; } .ask-cap h3 { justify-content: center; } .ask-cap p { text-wrap: wrap; }
-#app[data-page="hexchange"] .ask:not(.ask-big) > .s-intro { max-width: none; text-wrap: pretty; }
+#app[data-page="hexchange"] .ask:not(.ask-big) > .s-intro { max-width: 840px; text-wrap: wrap; }
