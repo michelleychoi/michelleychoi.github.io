@@ -1170,8 +1170,9 @@
       }
       // meet: one person's phone on each side, the real Hexchange between them
       case "meet": {
+        const dots = `<span class="mt-dots" aria-hidden="true"><b></b><b></b><b></b></span>`; // small by the phone, big by the Hexchange
         const cap = (it) => `<div class="mt-cap"><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`, phone = (it) => `<div class="mt-it"><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.alt || it.title)}" loading="lazy"></div>${cap(it)}</div>`;
-        return `<div class="s-block mt"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="mt-row">${phone(s.left)}<div class="mt-it mt-obj"><div class="mt-hex"><i></i><img src="${esc(s.object.src)}" alt="${esc(s.object.alt)}" loading="lazy"></div>${cap(s.object)}</div>${phone(s.right)}</div></div>`;
+        return `<div class="s-block mt"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="mt-row">${phone(s.left)}<div class="mt-it mt-obj"><div class="mt-hex">${dots}<div class="mt-o"><i></i><img src="${esc(s.object.src)}" alt="${esc(s.object.alt)}" loading="lazy"></div>${dots}</div>${cap(s.object)}</div>${phone(s.right)}</div></div>`;
       }
       // looks: close-ups of each style instead of phones, the winner wide on top
       case "looks": return `<div class="s-block lk"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="lk-row">${s.items.map((it) => `<div class="lk-it${it.pick ? " pick" : ""}"><div class="lk-im" role="img" aria-label="The ring in the ${esc(it.title)} style" style="background:${esc(it.c[0])}">${lookRing(it)}</div><div class="lk-t opt-it"><h3>${esc(it.title)}${it.pick ? `<em>My pick</em>` : ""}</h3><p class="pro">${txt(it.pro)}</p><p class="con">${txt(it.con)}</p></div></div>`).join("")}</div></div>`;
