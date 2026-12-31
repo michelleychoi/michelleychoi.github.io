@@ -42,6 +42,23 @@ addProject({
         { title: "The hexagon and the app", steps: [{ text: "Sophie rotates it, or holds the ring in the app." }, { text: "The light pulses.", fix: "Elliot gets a note too" }, { text: "Elliot answers when he's ready." }, { text: "They rotate through six sides.", fix: "The ring shows what's left" }, { text: "They reflect together.", fix: "One agreement, saved" }] }
       ]},
 
+    // early wireframes next to the final screen (bob 2026-12-31): only options that were really compared
+    { group: "Prototyping the Features", type: "ask", heading: "Three ways to ask.", screen: "assets/home/hexchange-home-7.jpg",
+      intro: "Asking for a hard talk is the biggest step in the app. I compared three versions to see how each one feels, and only one felt right for it. Try them.",
+      items: [
+        { demo: "tap", wire: "home", title: "Tap", body: "A normal button. It's the fastest, but it's easy to send by accident, and you can't take it back." },
+        { demo: "turn", wire: "home", title: "Turn", body: "A copy of the object on screen. It matches, but it's fiddly on glass, and the real one does it better." },
+        { demo: "hold", title: "Hold", pick: true, body: "A line that fills around six sides. It's slow enough that you have to mean it, and letting go cancels it." }
+      ]},
+    { group: "Prototyping the Features", type: "ask", heading: "Three ways to connect.",
+      intro: "Before the first talk, the app has to find your Hexchange. I wanted that to take as little work as possible.",
+      items: [
+        { wire: "steps", title: "Three steps", body: "Find it, turn it, share it. It explains everything, but it's a lot to do before your first talk." },
+        { wire: "turn", title: "Turn it once", body: "The same move that starts a talk. But turning should mean \"I want to talk,\" not \"set up my device.\"" },
+        { title: "One tap", pick: true, src: "assets/digital/hexchange/screen-connect.jpg", alt: "A card on the home screen says Living room Hexchange, found nearby, with a Connect button", body: "The app finds it for you, and the light on the real one pulses so you know it's yours. No codes or settings." }
+      ],
+      note: "The connection is a concept for now. Hexchange already runs on Arduino and Grove, so a small plug-in Bluetooth module could link it to the app." },
+
     { group: "From Object to App", type: "decisions", heading: "The object makes the decisions.",
       intro: "I didn't want the app to replace the hexagon, so I started from what the object already does.",
       items: [
@@ -65,15 +82,6 @@ addProject({
         before: { label: "Tells you what to say", src: "assets/digital/hexchange/dir-paper.jpg", y: .509 },
         after: { label: "Shows you what's next", src: "assets/home/hexchange-4.jpg", y: .559 } } },
 
-    { group: "Connecting the Two", type: "connect", heading: "One tap to connect.",
-      intro: "The first time you open the app near a Hexchange, it finds the object for you. No codes and no settings menu.",
-      points: [
-        { lead: "It finds you.", text: "The card slides up when your Hexchange is close." },
-        { lead: "You know it's yours.", text: "The light on the real one pulses at the same time." },
-        { lead: "One button.", text: "Tap Connect and you're on the home screen." }
-      ],
-      src: "assets/digital/hexchange/screen-connect.jpg", alt: "A card on the home screen says Living room Hexchange, found nearby, with a Connect button",
-      note: "The connection is a concept for now. Hexchange already runs on Arduino and Grove, so a small plug-in Bluetooth module could link it to the app." },
     { group: "Connecting the Two", type: "steps3", heading: "Ask from anywhere, talk at the Hexchange.",
       intro: "The app stands in for the first rotation when someone isn't home. The talk itself still happens around the hexagon.",
       items: [
@@ -89,14 +97,6 @@ addProject({
         { title: "Afterglow", src: "assets/digital/hexchange/dir-afterglow.jpg", pro: "Glows like the real lights", con: "Dark and intense for a talk that's already tense" },
         { title: "Clay & Shade", src: "assets/digital/hexchange/dir-clay.jpg", pro: "Soft, raised shapes like the handles", con: "Low contrast, so buttons and cards blend in" }
       ]},
-    { group: "Designing the Look", type: "ask", heading: "Three ways to ask.", screen: "assets/home/hexchange-home-7.jpg",
-      intro: "Asking for a hard talk is the biggest step in the app. I built it three ways to compare how each one feels. Try them.",
-      items: [
-        { demo: "tap", title: "Tap", body: "A normal button. It's the fastest, but it's easy to send by accident, and you can't take it back." },
-        { demo: "turn", title: "Turn", body: "A copy of the object on screen. It matches, but it's fiddly on glass, and the real one does it better." },
-        { demo: "hold", title: "Hold", pick: true, body: "A line that fills around six sides. It's slow enough that you have to mean it, and letting go cancels it." }
-      ]},
-
     { group: "Reflection", type: "learnings", heading: "What I learned:",
       items: [
         { title: "Let the object lead", body: "The best app decisions came from asking what the hexagon already does well and getting out of its way. The app works best when you can put it face down." },
