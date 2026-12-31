@@ -79,12 +79,12 @@ addProject({
         { title: "Afterglow", src: "assets/digital/hexchange/dir-afterglow.jpg", pro: "Glows like the real lights", con: "Dark and intense for a talk that's already tense" },
         { title: "Clay & Shade", src: "assets/digital/hexchange/dir-clay.jpg", pro: "Soft, raised shapes like the handles", con: "Low contrast, so buttons and cards blend in" }
       ]},
-    { group: "Designing the Look", type: "options", heading: "Getting the ring right.",
-      intro: "The ring is the heart of the app, so it took a few rounds.",
+    { group: "Designing the Look", type: "ask", heading: "Three ways to ask.", screen: "assets/home/hexchange-home-7.jpg",
+      intro: "Asking for a hard talk is the biggest step in the app. I built it three ways to compare how each one feels. Try them.",
       items: [
-        { title: "Separate lines", src: "assets/digital/hexchange/ring-1.jpg", pro: "Simple, and each side is easy to count", con: "Awkward corners where the stages meet" },
-        { title: "Gaps between stages", src: "assets/digital/hexchange/ring-2.jpg", pro: "Each stage gets its own shade", con: "Feels broken, like the conversation stopped" },
-        { title: "One continuous line", pick: true, src: "assets/digital/hexchange/ring-3.jpg", pro: "Flows from one stage to the next, deep to light", con: "Stages are less separate, so the pills below name them" }
+        { demo: "tap", title: "Tap", body: "A normal button. It's the fastest, but it's easy to send by accident, and you can't take it back." },
+        { demo: "turn", title: "Turn", body: "A copy of the object on screen. It matches, but it's fiddly on glass, and the real one does it better." },
+        { demo: "hold", title: "Hold", pick: true, body: "A line that fills around six sides. It's slow enough that you have to mean it, and letting go cancels it." }
       ]},
 
     { group: "Reflection", type: "learnings", heading: "What I learned:",

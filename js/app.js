@@ -525,6 +525,53 @@
   // Hexchange cover: hovering walks through the app (home > Speak > Reflect, looping); at rest it sits on home, the Hold screen (bob 2026-12-30, was Speak).
   // Where there is no mouse it plays through once when the cover scrolls into view. (bob 2026-12-27)
   const HEX_STEP = 2800, HEX_FIRST = 1350; // bob wanted it slower (was 1700); HEX_FIRST = the hold ring filling fast (.85s in CSS) before the first slide (bob 2026-12-30)
+  const ASK_UI = {
+    tap: `<div class="ask-scr"><span class="ask-av">E</span><b class="ask-t">Talk with Elliot</b><p aria-live="polite"></p><button class="ask-btn ask-pill" type="button"></button></div>`,
+    turn: `<div class="ask-scr"><button class="ask-btn ask-obj" type="button" aria-label="Turn the Hexchange to ask Elliot to talk"><span><img src="assets/home/hexchange-white.webp" alt="" draggable="false"><i></i></span></button><svg class="ask-arc" viewBox="0 0 342 306" aria-hidden="true"><path d="M252 46 A112 112 0 0 1 285 108"/><path d="M273 99 L286 110 L294 95"/></svg><p aria-live="polite"></p></div>`,
+    hold: `<div class="ask-scr"><button class="ask-btn" type="button" aria-label="Hold to ask Elliot to talk"><svg viewBox="0 0 236 236" aria-hidden="true"><path d="M22.96,118 Q22.96,111.14 26.92,104.28 L60.58,45.98 Q68.5,32.26 84.34,32.26 L151.66,32.26 Q167.5,32.26 175.42,45.98 L209.08,104.28 Q217,118 209.08,131.72 L175.42,190.02 Q167.5,203.74 151.66,203.74 L84.34,203.74 Q68.5,203.74 60.58,190.02 L26.92,131.72 Q22.96,124.86 22.96,118"/><path pathLength="600" stroke-dasharray="100 700" d="M22.96,118 Q22.96,111.14 26.92,104.28 L60.58,45.98 Q68.5,32.26 84.34,32.26 L151.66,32.26 Q167.5,32.26 175.42,45.98 L209.08,104.28 Q217,118 209.08,131.72 L175.42,190.02 Q167.5,203.74 151.66,203.74 L84.34,203.74 Q68.5,203.74 60.58,190.02 L26.92,131.72 Q22.96,124.86 22.96,118"/></svg><span class="ask-in"><b></b><span></span></span></button><p aria-live="polite"></p></div>`
+  };
+  // Three ways to ask, one per phone: a plain button (tap), the object itself (turn), the ring that fills (hold).
+  function askDemo(it) {
+    const kind = it.dataset.ask, btn = it.querySelector(".ask-btn"), note = it.querySelector(".ask-scr p"), GOT = "The light at home is pulsing, and Elliot got a gentle note.";
+    let done = false, t = null;
+    const send = (show, back) => { done = true; btn.classList.remove("down"); it.classList.add("wait"); show(); clearTimeout(t); t = setTimeout(() => { done = false; it.classList.remove("wait"); back(); }, 4200); };
+    btn.addEventListener("contextmenu", (e) => e.preventDefault());
+    const ends = (f) => ["pointerup", "pointercancel", "lostpointercapture", "blur"].forEach((n) => btn.addEventListener(n, f));
+    const grab = (e) => { try { btn.setPointerCapture(e.pointerId); } catch (_) {} };
+
+    if (kind === "tap") {
+      const rest = () => { btn.textContent = "Ask to talk"; note.textContent = "He'll get a gentle note."; }; rest();
+      btn.addEventListener("click", () => { if (!done) send(() => { btn.textContent = "Sent"; note.textContent = "The light at home is pulsing."; }, rest); });
+      return;
+    }
+
+    if (kind === "turn") {
+      const obj = btn.querySelector("span"); let a = 0, at = null;
+      const set = (v, ease) => { a = v; obj.style.transition = ease ? "transform .45s cubic-bezier(.22,1,.36,1)" : "none"; obj.style.transform = `rotate(${v}deg)`; };
+      const say = (s) => { note.textContent = s; }, rest = () => say("Turn it one side to ask Elliot to talk.");
+      const ang = (e) => { const r = btn.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+      const sent = () => { at = null; set(60, true); send(() => say(GOT), () => { set(0, true); rest(); }); };
+      btn.addEventListener("pointerdown", (e) => { if (done || e.button) return; clearTimeout(t); grab(e); btn.classList.add("down"); at = ang(e); say("Keep turning."); });
+      btn.addEventListener("pointermove", (e) => { if (at === null) return; const n = ang(e); let d = n - at; if (d > 180) d -= 360; if (d < -180) d += 360; at = n; set(Math.max(0, a + d)); if (a >= 55) sent(); });
+      ends(() => { if (at === null) return; at = null; btn.classList.remove("down"); set(0, true); say("Not quite a full side, so nothing was sent."); t = setTimeout(rest, 2800); });
+      btn.addEventListener("click", (e) => { if (!done && !e.detail) sent(); }); // keyboard
+      rest(); return;
+    }
+
+    const line = btn.querySelectorAll("path")[1], box = btn.querySelector(".ask-in"), START = 100, FULL = 602, FILL = 1900; let v = START, dir = 0, last = 0, raf = 0;
+    const say = (b, s, n, sm) => { box.querySelector("b").innerHTML = b; box.querySelector("span").textContent = s; note.textContent = n; box.classList.toggle("sm", !!sm); };
+    const rest = () => say("Hold", "to ask Elliot to talk", "The light at home starts to pulse, and Elliot gets a gentle note.");
+    const tick = (now) => { const dt = Math.min(50, now - last); last = now; v += dir > 0 ? dt * (FULL - START) / FILL : -dt * 1.6;
+      if (v >= FULL) { v = FULL; dir = 0; send(() => say("Waiting<br>for Elliot", "", GOT, true), () => { rest(); go(-1); }); } else if (v <= START) { v = START; dir = 0; }
+      line.setAttribute("stroke-dasharray", `${v} 700`); raf = dir ? requestAnimationFrame(tick) : 0; };
+    const go = (d) => { dir = d; if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    const down = () => { if (done) return; clearTimeout(t); btn.classList.add("down"); say("Keep holding", "to ask Elliot to talk", "Let go any time before the line closes.", true); go(1); };
+    const up = () => { if (done || !btn.classList.contains("down")) return; btn.classList.remove("down"); say("Hold", "to ask Elliot to talk", "You let go, so nothing was sent."); go(-1); t = setTimeout(rest, 3200); };
+    btn.addEventListener("pointerdown", (e) => { if (e.button) return; grab(e); down(); }); ends(up);
+    btn.addEventListener("keydown", (e) => { if (e.key !== " " && e.key !== "Enter") return; e.preventDefault(); if (!e.repeat) down(); });
+    btn.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") up(); });
+    rest();
+  }
   function hexCover() {
     const card = document.querySelector(".op-hex"), strip = card && card.querySelector(".op-strip"); if (!strip) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -1054,6 +1101,7 @@
       case "mistake": return `<div class="s-block mk"><div class="mk-t"><h2>${esc(s.heading)}</h2>${s.body.map((p) => `<p>${txt(p)}</p>`).join("")}</div><div class="mk-s">${[s.before, s.after].map((it) => `<figure><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.label)}" loading="lazy"></div><figcaption><b>${esc(it.label)}</b>${esc(it.text)}</figcaption></figure>`).join(`<i class="mk-a" aria-hidden="true">→</i>`)}</div></div>`;
       // connect: words beside one phone, with a small note underneath; steps3: three numbered phones in a row (Hexchange 2026-12-29)
       case "connect": return `<div class="s-block cnx"><div class="cnx-t"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><ul>${s.points.map((p) => `<li><b>${esc(p.lead)}</b>${txt(p.text)}</li>`).join("")}</ul></div><div class="sol-ph"><img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="lazy"></div>${s.note ? `<p class="cnx-note">${txt(s.note)}</p>` : ""}</div>`;
+      case "ask": return `<div class="s-block ask"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="ask-row">${s.items.map((it) => `<div class="ask-it" data-ask="${esc(it.demo)}"><div class="sol-ph"><img src="${esc(s.screen)}" alt="" loading="lazy">${ASK_UI[it.demo]}</div><div class="ask-cap"><h3>${esc(it.title)}${it.pick ? "<em>My pick</em>" : ""}</h3><p>${txt(it.body)}</p></div></div>`).join("")}</div></div>`;
       case "steps3": return `<div class="s-block st3"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="st3-row">${s.items.map((it, i) => `<div class="st3-it"><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.alt || it.title)}" loading="lazy"></div><h3><i>${i + 1}</i>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
       // options: versions side by side with a pro and a con each, the winner marked
       case "options": return `<div class="s-block opt"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="opt-row">${s.items.map((it) => `<div class="opt-it${it.pick ? " pick" : ""}">${s.phones ? `<div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy"></div>` : `<img class="opt-img" src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy">`}<h3>${esc(it.title)}${it.pick ? `<em>My pick</em>` : ""}</h3><p class="pro">${txt(it.pro)}</p><p class="con">${txt(it.con)}</p></div>`).join("")}</div></div>`;
@@ -1320,7 +1368,7 @@
     wire();
     navPills();
     phases();
-    hexCover();
+    hexCover(); document.querySelectorAll(".ask-it").forEach(askDemo);
     dareCover();
     stlCover();
     liveCovers();
@@ -1418,7 +1466,7 @@
     // Hexchange app (2026-12-29): these sections come in piece by piece instead of as one block. Each gap is its own
     // swipe (text from one side, phone from the other); side by side it is one row, stacked the two parts arrive separately.
     const stacked = matchMedia("(max-width: 760px)").matches;
-    const PIECES = ".fl > h2, .fl > .s-intro, .fl-lane, .mk-t, .mk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, " + (stacked ? ".gp-row > *" : ".gp-row");
+    const PIECES = ".ask > h2, .ask > .s-intro, .ask-it, .fl > h2, .fl > .s-intro, .fl-lane, .mk-t, .mk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, " + (stacked ? ".gp-row > *" : ".gp-row");
     const items = [...document.querySelectorAll(".grp > *, .pin-board")].flatMap((el) => { const inner = el.querySelectorAll(PIECES); return inner.length ? [...inner] : [el]; });
     if (!items.length) return;
     if (!("IntersectionObserver" in window)) return;
