@@ -49,10 +49,21 @@ addProject({
         { title: "No pressure to answer", object: "The light pulses and waits until the other person rotates back.", app: "Asking to talk sends a gentle note. It waits too, with no read receipts or countdown." },
         { title: "Calmer as you go", object: "A tester loved the idea of colors \"getting more calming as you rotate.\"", app: "Each finished stage gets a lighter shade of cobalt." }
       ]},
-    { group: "From Object to App", type: "mistake", heading: "I brought back something testers didn't want.",
-      body: ["Testers found the written prompts on my earlier prototype fairly unhelpful, so the final hexagon dropped them. Then I put a prompt card right in the middle of my first app screens.", "I took it out. Now the card only says what comes next and what to do with the hexagon, and **the words are up to the two people talking.**"],
-      before: { label: "Before", text: "A prompt tells you what to say", src: "assets/digital/hexchange/dir-paper.jpg" },
-      after: { label: "After", text: "The card tells you what to do next", src: "assets/home/hexchange-4.jpg" } },
+    { group: "From Object to App", type: "ring", heading: "Designing the ring.", alt: "A six-sided ring that starts at the darkest blue on the left and adds a lighter side with each rotation",
+      body: ["The ring in the app works like the Hexchange itself: six sides, one for each stage.", "**The darkest blue marks where you start.** Every rotation fills in the next side, one shade lighter, so you can see how far you've come and the color gets calmer as you go."],
+      stages: [
+        { name: "Invite", color: "#2341ad", text: "One person asks to talk." },
+        { name: "Settle", color: "#4b6bd8", text: "You both name the issue you're here to talk about." },
+        { name: "Speak", color: "#7f9aea", text: "One person talks. The other only listens." },
+        { name: "Mirror", color: "#a2b6f0", text: "The listener says back what they heard." },
+        { name: "Need", color: "#bfcdf6", text: "You each say what you need." },
+        { name: "Reflect", color: "#d8e1fa", text: "You agree on one thing and save it." }
+      ],
+      // y = where the card starts on the screen picture (share of its height)
+      card: { heading: "Guiding the talk, not controlling it.",
+        body: ["My first version had a prompt card with a line to say. Testers had already found written prompts fairly unhelpful, so I took it out. **Now the card only points to the next stage, and the words are up to you.**", "The stages give the conversation a shape: whose turn it is, and what comes next. They never tell you what to talk about."],
+        before: { label: "Tells you what to say", src: "assets/digital/hexchange/dir-paper.jpg", y: .509 },
+        after: { label: "Shows you what's next", src: "assets/home/hexchange-4.jpg", y: .559 } } },
 
     { group: "Connecting the Two", type: "connect", heading: "One tap to connect.",
       intro: "The first time you open the app near a Hexchange, it finds the object for you. No codes and no settings menu.",

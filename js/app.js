@@ -530,6 +530,15 @@
     turn: `<div class="ask-scr"><button class="ask-btn ask-obj" type="button" aria-label="Turn the Hexchange to ask Elliot to talk"><span><img src="assets/home/hexchange-white.webp" alt="" draggable="false"><i></i></span></button><svg class="ask-arc" viewBox="0 0 342 306" aria-hidden="true"><path d="M252 46 A112 112 0 0 1 285 108"/><path d="M273 99 L286 110 L294 95"/></svg><p aria-live="polite"></p></div>`,
     hold: `<div class="ask-scr"><button class="ask-btn" type="button" aria-label="Hold to ask Elliot to talk"><svg viewBox="0 0 236 236" aria-hidden="true"><path d="M22.96,118 Q22.96,111.14 26.92,104.28 L60.58,45.98 Q68.5,32.26 84.34,32.26 L151.66,32.26 Q167.5,32.26 175.42,45.98 L209.08,104.28 Q217,118 209.08,131.72 L175.42,190.02 Q167.5,203.74 151.66,203.74 L84.34,203.74 Q68.5,203.74 60.58,190.02 L26.92,131.72 Q22.96,124.86 22.96,118"/><path pathLength="600" stroke-dasharray="100 700" d="M22.96,118 Q22.96,111.14 26.92,104.28 L60.58,45.98 Q68.5,32.26 84.34,32.26 L151.66,32.26 Q167.5,32.26 175.42,45.98 L209.08,104.28 Q217,118 209.08,131.72 L175.42,190.02 Q167.5,203.74 151.66,203.74 L84.34,203.74 Q68.5,203.74 60.58,190.02 L26.92,131.72 Q22.96,124.86 22.96,118"/></svg><span class="ask-in"><b></b><span></span></span></button><p aria-live="polite"></p></div>`
   };
+  // Designing the ring: starts at the darkest side and adds one lighter side per rotation, then rests full and starts over.
+  function ringBuild(root) {
+    const names = JSON.parse(root.dataset.names), sd = [...root.querySelectorAll(".sd")], lb = [...root.querySelectorAll(".rg-l")], big = root.querySelector(".rg-n"), sm = root.querySelector(".rg-k"); let t = null;
+    const show = (n) => { root.classList.toggle("off", !n); sd.forEach((e, i) => e.classList.toggle("on", i < n)); lb.forEach((e, i) => e.classList.toggle("on", i < n)); big.textContent = n ? names[n - 1] : ""; sm.textContent = n ? `Stage ${n} of 6` : ""; };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return show(6);
+    const go = (n) => { show(n); t = setTimeout(() => go(n === 6 ? 0 : n + 1), n === 6 ? 3400 : n ? 1500 : 450); };
+    new IntersectionObserver((es) => { const on = es[es.length - 1].isIntersecting; clearTimeout(t); t = null; if (on) go(1); }, { threshold: .4 }).observe(root.querySelector("svg"));
+  }
+
   // Scrolling opens the gaps one by one while the section holds still. Clicking a gap jumps to it.
   // Phones: every gap is open with its own screen. Windows too short for the section: plain click version.
   function gapPin(pin) {
@@ -1124,8 +1133,12 @@
       }
       // flow: the same talk step by step, before and after; stuck: true marks where it breaks, fix: true where the app steps in
       case "flow": return `<div class="s-block fl"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p>${s.lanes.map((l, n) => `<div class="fl-lane${n ? " fl-new" : ""}"><b class="fl-h">${esc(l.title)}</b><ol>${l.steps.map((t) => `<li class="${t.stuck ? "stuck" : t.fix ? "fix" : ""}"><p>${txt(t.text)}</p>${t.stuck || t.fix ? `<span>${esc(t.stuck || t.fix)}</span>` : ""}</li>`).join("")}</ol></div>`).join("")}</div>`;
-      // mistake: a before and an after screen with what changed between them
-      case "mistake": return `<div class="s-block mk"><div class="mk-t"><h2>${esc(s.heading)}</h2>${s.body.map((p) => `<p>${txt(p)}</p>`).join("")}</div><div class="mk-s">${[s.before, s.after].map((it) => `<figure><div class="sol-ph"><img src="${esc(it.src)}" alt="${esc(it.label)}" loading="lazy"></div><figcaption><b>${esc(it.label)}</b>${esc(it.text)}</figcaption></figure>`).join(`<i class="mk-a" aria-hidden="true">→</i>`)}</div></div>`;
+      // ring: the six stages around the hexagon, dark to light from the start, then one change shown as two cropped cards; ringBuild() fills it in (bob 2026-12-31)
+      case "ring": {
+        const RP = "M22.96,118 Q22.96,111.14 26.92,104.28 L60.58,45.98 Q68.5,32.26 84.34,32.26 L151.66,32.26 Q167.5,32.26 175.42,45.98 L209.08,104.28 Q217,118 209.08,131.72 L175.42,190.02 Q167.5,203.74 151.66,203.74 L84.34,203.74 Q68.5,203.74 60.58,190.02 L26.92,131.72 Q22.96,124.86 22.96,118", AT = [[32, 66, "end"], [118, 15, "middle"], [204, 66, "start"], [204, 179, "start"], [118, 229, "middle"], [32, 179, "end"]], c = s.card;
+        const crop = (it) => `<figure><div class="brk-c"><img src="${esc(it.src)}" style="top:${-it.y * 602.8}%" alt="${esc(it.label)}" loading="lazy"></div><figcaption>${esc(it.label)}</figcaption></figure>`;
+        return `<div class="s-block rgs"><div class="rg" data-names="${esc(JSON.stringify(s.stages.map((g) => g.name)))}"><div class="rg-t"><h2>${esc(s.heading)}</h2>${s.body.map((p) => `<p>${txt(p)}</p>`).join("")}</div><svg viewBox="-42 0 320 238" role="img" aria-label="${esc(s.alt)}"><path d="${RP}" stroke="#e6e5e4"/>${s.stages.map((g, i) => `<path class="sd" d="${RP}" pathLength="600" stroke="${esc(g.color)}" stroke-dashoffset="${-100 * i}"/>`).join("")}${AT.map(([x, y, t], i) => `<text class="rg-l" x="${x}" y="${y}" text-anchor="${t}">${esc(s.stages[i].name)}</text>`).join("")}<text class="rg-s" x="5" y="122.5" text-anchor="end">Start →</text><text class="rg-n" x="118" y="123"></text><text class="rg-k" x="118" y="142"></text></svg></div><ol class="stl">${s.stages.map((g) => `<li><i style="background:${esc(g.color)}"></i><h3>${esc(g.name)}</h3><p>${txt(g.text)}</p></li>`).join("")}</ol><div class="brk"><div class="brk-r"><div class="brk-t"><h2>${esc(c.heading)}</h2>${c.body.map((p) => `<p>${txt(p)}</p>`).join("")}</div><div class="brk-s">${crop(c.before)}<i aria-hidden="true">→</i>${crop(c.after)}</div></div></div></div>`;
+      }
       // connect: words beside one phone, with a small note underneath; steps3: three numbered phones in a row (Hexchange 2026-12-29)
       case "connect": return `<div class="s-block cnx"><div class="cnx-t"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><ul>${s.points.map((p) => `<li><b>${esc(p.lead)}</b>${txt(p.text)}</li>`).join("")}</ul></div><div class="sol-ph"><img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="lazy"></div>${s.note ? `<p class="cnx-note">${txt(s.note)}</p>` : ""}</div>`;
       case "ask": return `<div class="s-block ask"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="ask-row">${s.items.map((it) => `<div class="ask-it" data-ask="${esc(it.demo)}"><div class="sol-ph"><img src="${esc(s.screen)}" alt="" loading="lazy">${ASK_UI[it.demo]}</div><div class="ask-cap"><h3>${esc(it.title)}${it.pick ? "<em>My pick</em>" : ""}</h3><p>${txt(it.body)}</p></div></div>`).join("")}</div></div>`;
@@ -1395,7 +1408,7 @@
     wire();
     navPills();
     phases();
-    hexCover(); document.querySelectorAll(".ask-it").forEach(askDemo); document.querySelectorAll(".gpc-pin").forEach(gapPin);
+    hexCover(); document.querySelectorAll(".ask-it").forEach(askDemo); document.querySelectorAll(".gpc-pin").forEach(gapPin); document.querySelectorAll(".rg").forEach(ringBuild);
     dareCover();
     stlCover();
     liveCovers();
@@ -1493,7 +1506,7 @@
     // Hexchange app (2026-12-29): these sections come in piece by piece instead of as one block. The gaps
     // swipe in as text and phone side by side, or one gap at a time on phones.
     const stacked = matchMedia("(max-width: 760px)").matches;
-    const PIECES = ".ask > h2, .ask > .s-intro, .ask-it, .fl > h2, .fl > .s-intro, .fl-lane, .mk-t, .mk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, " + (stacked ? ".gpc-t > h2, .gpc-t > .s-intro, .gpc-list > li" : ".gpc-t, .gpc > .sol-ph");
+    const PIECES = ".ask > h2, .ask > .s-intro, .ask-it, .fl > h2, .fl > .s-intro, .fl-lane, .rg-t, .rg > svg, .stl > li, .brk-t, .brk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, " + (stacked ? ".gpc-t > h2, .gpc-t > .s-intro, .gpc-list > li" : ".gpc-t, .gpc > .sol-ph");
     const items = [...document.querySelectorAll(".grp > *, .pin-board")].flatMap((el) => { const inner = el.querySelectorAll(PIECES); return inner.length ? [...inner] : [el]; });
     if (!items.length) return;
     if (!("IntersectionObserver" in window)) return;
