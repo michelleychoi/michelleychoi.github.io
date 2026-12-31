@@ -81,7 +81,7 @@ addProject({
       ]},
 
     { group: "The Details", type: "ring", heading: "Designing the ring", alt: "A six-sided ring that starts at the darkest blue on the left and adds a lighter side with each rotation",
-      body: ["The ring in the app works like the Hexchange itself: six sides, one for each stage.", "**The darkest blue marks where you start.** Every rotation fills in the next side, one shade lighter, so you can see how far you've come and the color gets calmer as you go."],
+      body: ["The ring in the app follows the Hexchange itself: six sides, one for each stage.", "**The darkest blue marks where you start.** Every rotation fills in the next side, one shade lighter, so you can see how far you've come and the color gets calmer as you go."],
       stages: [
         { name: "Invite", color: "#2341ad", text: "One person asks to talk." },
         { name: "Settle", color: "#4b6bd8", text: "You both name the issue you're here to talk about." },
