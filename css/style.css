@@ -2235,3 +2235,4 @@ b.ul { background: linear-gradient(color-mix(in srgb, currentColor 55%, transpar
 .lk-it.pick { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 48px); align-items: center; } .lk-it.pick .lk-t { padding: 0 !important; } .lk-it.pick h3 { font-size: 1.35rem; } .lk .opt-it h3 em { background: #2e4fc2; }
 @media (max-width: 760px) { .ask-big, .mt-row, .lk-row, .lk-it.pick { grid-template-columns: minmax(0, 1fr); } .ask-big > .ask-it { order: 0; } .ask-small { gap: 22px; } .mt-row { gap: 48px; } .mt-row .mt-it:not(.mt-obj) { width: 236px; margin: 0 auto; } .mt-obj { order: 1; } .mt-hex { margin-bottom: 26px; } .lk-it.pick { gap: 22px; } }
 @media (prefers-reduced-motion: reduce) { .mt-hex i { animation: none; } }
+/* short intros run the full width so they stay on one line (bob 2026-12-31) */ #app[data-page="hexchange"] :is(.fl, .dc, .mt) > .s-intro { max-width: none; }
