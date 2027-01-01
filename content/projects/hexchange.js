@@ -99,12 +99,12 @@ addProject({
     { group: "The Details", type: "notes", heading: "The last screen",
       intro: "A hard talk needs a real ending. I had to decide what's worth keeping, and what isn't.",
       src: "assets/home/hexchange-reflect-7.jpg", alt: "The last screen: what you both agreed, a private note, a check-in on Thursday and a Save exchange button",
-      first: "assets/home/hexchange-reflect-3.jpg", toggle: "See my first draft", back: "Back to the final",
+      first: "last", toggle: "See the prototype", back: "Back to the final",
       items: [
-        { y: 27, title: "One agreement, not a transcript", body: "You keep the one thing you both said yes to. Nobody can scroll back and argue over who said what." },
-        { y: 52, title: "One note that's only yours", body: "What you'll do differently is private. It's a promise to yourself, not something the other person can hold over you." },
-        { y: 67, title: "A check-in you can turn off", body: "The app asks once if the agreement is holding. It's a switch, so it never turns into nagging." },
-        { y: 90, title: "One solid button", body: "In my first draft the card, the switch, and the button were all dark blue. Now only Save stands out." }
+        { y: 27, title: "One agreement, not a transcript", body: "You keep the one thing you both said yes to. Nobody can scroll back and argue over who said what.", was: { y: 46, title: "The whole talk, saved", body: "The prototype kept every line, like a chat. That leaves a lot to scroll back through and argue over." } },
+        { y: 52, title: "One note that's only yours", body: "What you'll do differently is private. It's a promise to yourself, not something the other person can hold over you.", was: { y: 63, title: "Two notes, side by side", body: "You could read each other's, so you'd write for the other person instead of yourself." } },
+        { y: 67, title: "A check-in you can turn off", body: "The app asks once if the agreement is holding. It's a switch, so it never turns into nagging.", was: { y: 80, title: "A reminder every day", body: "It came on its own, and there was no way to turn it off." } },
+        { y: 90, title: "One solid button", body: "The prototype had two that looked the same. Now Save is the only thing left to do.", was: { y: 90, title: "Two equal buttons", body: "Share and Save looked the same, so neither one felt like the end." } }
       ]},
 
     { group: "Reflection", type: "learnings", heading: "What I learned:",
