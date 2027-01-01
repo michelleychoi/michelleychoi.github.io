@@ -1201,6 +1201,18 @@
       }
       case "testing": return testing(s);
       case "solution": return solution(s);
+      // wrong: what the app shows when the talk doesn't go to plan, one big tile + two small ones (no phones)
+      case "wrong": {
+        const sides = (n) => ["#2341ad", "#4b6bd8", "#7f9aea", "#a2b6f0", "#bfcdf6", "#d8e1fa"].slice(0, n).map((c, i) => `<path pathLength="600" d="${WF_HEX}" style="stroke:${c};stroke-dasharray:101 600;stroke-dashoffset:${-100 * i}"/>`).join("");
+        const ui = {
+          time: (u) => `<div class="wr-ring"><svg viewBox="-118 -118 236 236"><path d="${WF_HEX}"/></svg><p><b>${esc(u.big)}</b>${esc(u.small)}</p></div>`,
+          wait: (u) => `<div class="wr-card"><b>${esc(u.title)}</b><p>${esc(u.text)}</p><div class="aq-ans"><span class="n">${esc(u.no)}</span><span class="y">${esc(u.yes)}</span></div></div>`,
+          pause: (u) => `<div class="wr-card wr-pause"><svg viewBox="-118 -118 236 236"><path d="${WF_HEX}"/>${sides(3)}</svg><div><b>${esc(u.title)}</b><p>${esc(u.text)}</p></div></div>`
+        };
+        return `<div class="s-block wr"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><div class="wr-grid">${s.items.map((it) => `<div class="wr-it ${it.ui.kind}"><div class="wr-ui" aria-hidden="true">${ui[it.ui.kind](it.ui)}</div><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
+      }
+      // works: what I'd measure (left) next to the apps that already exist (right)
+      case "works": return `<div class="s-block wk"><div class="wk-m"><h2>${esc(s.heading)}</h2><p class="s-intro">${txt(s.intro)}</p><ol>${s.items.map((it) => `<li><svg viewBox="-118 -118 236 236" aria-hidden="true"><path d="${WF_HEX}"/></svg><div><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div></li>`).join("")}</ol></div><div class="wk-a"><h3 class="wk-h">${esc(s.apps.heading)}</h3><ul>${s.apps.items.map((it) => `<li><b>${esc(it.name)}</b><p>${txt(it.does)}</p><p class="us">${txt(it.us)}</p></li>`).join("")}</ul></div></div>`;
       case "learnings": return `<div class="s-block">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.intro ? `<p class="s-intro">${txt(s.intro)}</p>` : ""}<div class="lrn">${s.items.map((it) => `<div><h3>${esc(it.title)}</h3><p>${txt(it.body)}</p></div>`).join("")}</div></div>`;
       case "cols":
         // short labeled lists side by side (e.g. lighting layers)
@@ -1548,7 +1560,7 @@
     // Hexchange app (2026-12-29): these sections come in piece by piece instead of as one block. The gaps
     // swipe in as text and phone side by side, or one gap at a time on phones.
     const stacked = matchMedia("(max-width: 760px)").matches;
-    const PIECES = ".ask > h2, .ask > .s-intro, .ask-side > h2, .ask-side > .s-intro, .ask-it, .fl > h2, .fl > .s-intro, .fl-lane, .rg-t, .rg > svg, .stl > li, .brk-t, .brk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, .mt > h2, .mt > .s-intro, .mt-it, .lk > h2, .lk > .s-intro, .lk-it, .nt > h2, .nt > .s-intro, .nt-ph, .nt-it, .aq > h2, .aq > .s-intro, .aq-ui, .aq-row > div, .hd > h2, .hd > .s-intro, .hd-it, " + (stacked ? ".gpc-t > h2, .gpc-t > .s-intro, .gpc-list > li" : ".gpc-t, .gpc > .sol-ph");
+    const PIECES = ".ask > h2, .ask > .s-intro, .ask-side > h2, .ask-side > .s-intro, .ask-it, .fl > h2, .fl > .s-intro, .fl-lane, .rg-t, .rg > svg, .stl > li, .brk-t, .brk-s, .opt > h2, .opt > .s-intro, .opt-it, .cnx-t, .cnx > .sol-ph, .cnx-note, .st3 > h2, .st3 > .s-intro, .st3-it, .mt > h2, .mt > .s-intro, .mt-it, .lk > h2, .lk > .s-intro, .lk-it, .nt > h2, .nt > .s-intro, .nt-ph, .nt-it, .aq > h2, .aq > .s-intro, .aq-ui, .aq-row > div, .hd > h2, .hd > .s-intro, .hd-it, .wr > h2, .wr > .s-intro, .wr-it, .wk-m > h2, .wk-m > .s-intro, .wk-m li, .wk-a, " + (stacked ? ".gpc-t > h2, .gpc-t > .s-intro, .gpc-list > li" : ".gpc-t, .gpc > .sol-ph");
     const items = [...document.querySelectorAll(".grp > *, .pin-board")].flatMap((el) => { const inner = el.querySelectorAll(PIECES); return inner.length ? [...inner] : [el]; });
     if (!items.length) return;
     if (!("IntersectionObserver" in window)) return;
